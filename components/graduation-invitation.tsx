@@ -1,7 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Calendar, Clock, MailOpen, MapPin, Navigation, Phone } from 'lucide-react';
+import {
+    Calendar,
+    Clock,
+    MailOpen,
+    MapPin,
+    Navigation,
+    Phone,
+    Volume2,
+    VolumeX,
+} from 'lucide-react';
 import { ClayCountdown } from '@/components/clay-countdown';
 import { ClayEnvelope3D } from '@/components/clay-envelope-3d';
 import { ClayParkingDrawer } from '@/components/clay-parking-drawer';
@@ -30,8 +39,10 @@ export function GraduationInvitation({
 }) {
     const [opened, setOpened] = useState(false);
     const [showContent, setShowContent] = useState(false);
+    const [playing, setPlaying] = useState(false);
     const [phone] = useState(() => getContactPhone());
     const confettiRef = useRef<HTMLCanvasElement>(null);
+    const audioRef = useRef<HTMLAudioElement>(null);
 
     const formattedPhone = phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
@@ -105,13 +116,37 @@ export function GraduationInvitation({
     const handleOpen = () => {
         if (opened) return;
         setOpened(true);
+        const audio = audioRef.current;
+        if (audio) {
+            audio.volume = 0.55;
+            audio
+                .play()
+                .then(() => setPlaying(true))
+                .catch(() => setPlaying(false));
+        }
         setTimeout(() => setShowContent(true), 1250);
+    };
+
+    const toggleAudio = () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        if (playing) {
+            audio.pause();
+            setPlaying(false);
+        } else {
+            audio.volume = 0.55;
+            audio
+                .play()
+                .then(() => setPlaying(true))
+                .catch(() => setPlaying(false));
+        }
     };
 
     const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
         <main className="relative flex min-h-svh flex-col items-center justify-center bg-[#F7F2EA] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
+            <audio ref={audioRef} src="/audio/bgm.mp3" loop preload="auto" />
             <GraduationBackdrop3D />
 
             <canvas
@@ -177,9 +212,24 @@ export function GraduationInvitation({
                                 {UI_COPY.ht}
                             </span>
                         </div>
-                        <span className="text-[13px] font-medium text-[#665C51]">
-                            {EVENT_INFO.dateLabel}
-                        </span>
+                        <div className="flex items-center gap-3">
+                            <span className="hidden text-[13px] font-medium text-[#665C51] sm:inline">
+                                {EVENT_INFO.dateLabel}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={toggleAudio}
+                                aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+                                className="sm-surface inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-[#211C17] transition hover:border-[#B4532A] hover:text-[#B4532A]"
+                            >
+                                {playing ? (
+                                    <Volume2 className="h-3.5 w-3.5 text-[#B4532A]" />
+                                ) : (
+                                    <VolumeX className="h-3.5 w-3.5 text-[#665C51]" />
+                                )}
+                                <span>{playing ? 'Đang phát' : 'Phát nhạc'}</span>
+                            </button>
+                        </div>
                     </header>
 
                     <article className="sm-card p-5 sm:p-9">
@@ -256,19 +306,19 @@ export function GraduationInvitation({
 
                                 <ul className="divide-y divide-[#211C17]/12 border-y border-[#211C17]/12 text-left">
                                     <li className="flex items-center justify-between gap-4 py-3">
-                                        <span className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
+                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
                                             <Clock
                                                 className="h-4 w-4 text-[#B4532A]"
                                                 strokeWidth={1.8}
                                             />
                                             <span>{UI_COPY.tl}</span>
                                         </span>
-                                        <span className="text-[15px] font-semibold text-[#211C17] tabular-nums">
+                                        <span className="text-right text-[15px] font-semibold text-[#211C17] tabular-nums">
                                             {EVENT_INFO.timeRange} · {EVENT_INFO.dateLabel}
                                         </span>
                                     </li>
                                     <li className="flex items-center justify-between gap-4 py-3">
-                                        <span className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
+                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
                                             <MapPin
                                                 className="h-4 w-4 text-[#B4532A]"
                                                 strokeWidth={1.8}
