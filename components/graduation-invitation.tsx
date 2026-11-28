@@ -147,15 +147,13 @@ export function GraduationInvitation({
         }
     };
 
-    const handleCalendarClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const handleCalendarClick = () => {
         if (!isMobile) return;
-        e.preventDefault();
-        window.location.href = '/event.ics';
         window.setTimeout(() => {
             if (document.visibilityState === 'visible') {
                 window.open(buildGoogleCalendarUrl(), '_blank', 'noopener,noreferrer');
             }
-        }, 1400);
+        }, 900);
     };
 
     const envelopeHeading = `${UI_COPY.eh}${guestName}`;
@@ -370,7 +368,7 @@ export function GraduationInvitation({
                                             <a
                                                 href={
                                                     isMobile
-                                                        ? '/event.ics'
+                                                        ? '/api/calendar'
                                                         : buildGoogleCalendarUrl()
                                                 }
                                                 onClick={handleCalendarClick}
