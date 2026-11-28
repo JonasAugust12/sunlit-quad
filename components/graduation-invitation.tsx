@@ -147,6 +147,17 @@ export function GraduationInvitation({
         }
     };
 
+    const handleCalendarClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        if (!isMobile) return;
+        e.preventDefault();
+        window.location.href = '/event.ics';
+        window.setTimeout(() => {
+            if (document.visibilityState === 'visible') {
+                window.open(buildGoogleCalendarUrl(), '_blank', 'noopener,noreferrer');
+            }
+        }, 1400);
+    };
+
     const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
@@ -362,6 +373,7 @@ export function GraduationInvitation({
                                                         ? '/event.ics'
                                                         : buildGoogleCalendarUrl()
                                                 }
+                                                onClick={handleCalendarClick}
                                                 target={isMobile ? undefined : '_blank'}
                                                 rel={isMobile ? undefined : 'noopener noreferrer'}
                                                 className="sm-btn-secondary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-semibold sm:text-[15px]"
