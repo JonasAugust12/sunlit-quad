@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { EVENT_INFO } from '@/lib/guests';
+import { EVENT_INFO, UI_COPY } from '@/lib/guests';
 
 function getTimeLeft() {
     const diff = new Date(EVENT_INFO.isoStart).getTime() - Date.now();
@@ -24,22 +24,19 @@ export function ClayCountdown() {
 
     if (!timeLeft) return null;
 
-    const units = [
-        { k: 'days', l: 'ngày' },
-        { k: 'hours', l: 'giờ' },
-        { k: 'minutes', l: 'phút' },
-        { k: 'seconds', l: 'giây' },
-    ] as const;
+    const keys = ['days', 'hours', 'minutes', 'seconds'] as const;
 
     return (
         <div className="sm-surface px-4 py-3">
             <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
-                {units.map((item) => (
-                    <div key={item.k} className="border-r border-[#211C17]/10 last:border-r-0">
+                {keys.map((k, idx) => (
+                    <div key={k} className="border-r border-[#211C17]/10 last:border-r-0">
                         <div className="font-serif text-xl font-medium text-[#211C17] sm:text-2xl">
-                            {String(timeLeft[item.k]).padStart(2, '0')}
+                            {String(timeLeft[k]).padStart(2, '0')}
                         </div>
-                        <div className="text-[12px] font-medium text-[#665C51]">{item.l}</div>
+                        <div className="text-[12px] font-medium text-[#665C51]">
+                            {UI_COPY.cu[idx]}
+                        </div>
                     </div>
                 ))}
             </div>

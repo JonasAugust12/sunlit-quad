@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import { UI_COPY } from '@/lib/guests';
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -15,9 +16,8 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-    title: 'Thư Mời Tốt Nghiệp · 06/12/2026 | ĐH Khoa Học Tự Nhiên',
-    description:
-        'Thân mời bạn đến chung vui lễ tốt nghiệp lúc 10:30 – 12:00 ngày 06/12/2026 tại Trường ĐH Khoa học Tự nhiên - ĐHQG TP.HCM (227 Nguyễn Văn Cừ).',
+    title: UI_COPY.rt,
+    description: UI_COPY.rd,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

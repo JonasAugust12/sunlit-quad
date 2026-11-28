@@ -2,29 +2,27 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Calendar, Clock, MailOpen, MapPin, Navigation, Phone } from 'lucide-react';
-import { ClayBlossomMark } from '@/components/clay-blossom-mark';
 import { ClayCountdown } from '@/components/clay-countdown';
 import { ClayEnvelope3D } from '@/components/clay-envelope-3d';
 import { ClayParkingDrawer } from '@/components/clay-parking-drawer';
 import { GraduateMascot } from '@/components/graduate-mascot';
 import { GraduationBackdrop3D } from '@/components/graduation-backdrop-3d';
 import { BlurText, Magnet } from '@/components/reactbits-effects';
-import { EVENT_INFO, getContactPhone } from '@/lib/guests';
+import { EVENT_INFO, UI_COPY, getContactPhone } from '@/lib/guests';
 
 function buildGoogleCalendarUrl() {
     const params = new URLSearchParams({
         action: 'TEMPLATE',
-        text: 'Lễ Tốt Nghiệp · HCMUS 2026',
+        text: EVENT_INFO.title,
         dates: '20261206T033000Z/20261206T050000Z',
-        details:
-            'Thân mời bạn đến chung vui và chụp ảnh kỷ niệm trong ngày lễ tốt nghiệp tại Trường Đại học Khoa học Tự nhiên - ĐHQG TP.HCM.',
+        details: EVENT_INFO.calendarDetails,
         location: `${EVENT_INFO.venueName}, ${EVENT_INFO.address}`,
     });
     return `https://calendar.google.com/calendar/render?${params}`;
 }
 
 export function GraduationInvitation({
-    guestName = 'bạn',
+    guestName = UI_COPY.dg,
     isGroup = false,
 }: {
     guestName?: string;
@@ -110,7 +108,7 @@ export function GraduationInvitation({
         setTimeout(() => setShowContent(true), 1250);
     };
 
-    const envelopeHeading = `Thư mời tốt nghiệp gửi ${guestName}`;
+    const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
         <main className="relative flex min-h-svh flex-col items-center justify-center bg-[#F7F2EA] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
@@ -126,7 +124,7 @@ export function GraduationInvitation({
                 <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center">
                     <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#665C51]">
                         <span className="h-2 w-2 rounded-full bg-[#B4532A]" aria-hidden="true" />
-                        <span>Lễ tốt nghiệp · 06/12/2026</span>
+                        <span>{UI_COPY.ee}</span>
                     </div>
 
                     <div className="relative flex w-full justify-center">
@@ -150,9 +148,7 @@ export function GraduationInvitation({
                         <h1 className="font-serif text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-balance text-[#211C17] sm:text-[36px]">
                             <BlurText text={envelopeHeading} />
                         </h1>
-                        <p className="text-[15px] text-[#665C51] sm:text-base">
-                            Chạm nhẹ để mở thiệp nhé
-                        </p>
+                        <p className="text-[15px] text-[#665C51] sm:text-base">{UI_COPY.ehi}</p>
 
                         <div className="pt-1">
                             <Magnet>
@@ -162,7 +158,7 @@ export function GraduationInvitation({
                                     className="sm-btn-primary inline-flex min-h-[46px] cursor-pointer touch-manipulation items-center gap-2.5 px-7 py-2.5 text-[15px] font-semibold"
                                 >
                                     <MailOpen className="h-4 w-4" strokeWidth={1.8} />
-                                    <span>Mở thiệp</span>
+                                    <span>{UI_COPY.ob}</span>
                                 </button>
                             </Magnet>
                         </div>
@@ -171,14 +167,18 @@ export function GraduationInvitation({
             ) : (
                 <div className="relative z-10 w-full max-w-[1040px] animate-[saltmarshEnter_0.55s_cubic-bezier(0.22,1,0.36,1)_both]">
                     <header className="mb-5 flex items-center justify-between border-b border-[#211C17]/14 pb-3.5">
-                        <div className="flex items-center gap-2.5">
-                            <ClayBlossomMark className="h-6 w-6 shrink-0" />
+                        <div className="flex items-center gap-3">
+                            <img
+                                src="/images/hcmus-logo.png"
+                                alt={UI_COPY.sl}
+                                className="h-8 w-auto object-contain"
+                            />
                             <span className="font-serif text-[19px] font-medium tracking-[-0.015em] text-[#211C17]">
-                                Lễ tốt nghiệp · 2026
+                                {UI_COPY.ht}
                             </span>
                         </div>
                         <span className="text-[13px] font-medium text-[#665C51]">
-                            Chủ Nhật, 06/12/2026
+                            {EVENT_INFO.dateLabel}
                         </span>
                     </header>
 
@@ -189,7 +189,7 @@ export function GraduationInvitation({
                                     <div className="group relative h-44 w-full overflow-hidden rounded-[8px] sm:h-52">
                                         <img
                                             src="/images/campus.jpg"
-                                            alt="Trường Đại học Khoa học Tự nhiên"
+                                            alt={EVENT_INFO.venueName}
                                             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                                         />
                                     </div>
@@ -198,24 +198,31 @@ export function GraduationInvitation({
                                         <div className="mt-4 overflow-hidden rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] p-2">
                                             <img
                                                 src="/mascots/archery-squad.webp"
-                                                alt="Hội bạn bắn cung chibi"
+                                                alt={guestName}
                                                 className="h-auto w-full rounded-[6px] object-cover"
                                             />
                                         </div>
                                     ) : (
                                         <div className="mt-4 flex items-center justify-between rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] px-4 py-2.5">
-                                            <div className="text-left">
-                                                <p className="text-[13px] font-semibold text-[#B4532A]">
-                                                    Cử nhân 2026
-                                                </p>
-                                                <p className="mt-0.5 text-[14px] font-medium text-[#211C17]">
-                                                    ĐH Khoa học Tự nhiên
-                                                </p>
-                                                <p className="text-[13px] text-[#665C51]">
-                                                    227 Nguyễn Văn Cừ, Q.5
-                                                </p>
+                                            <div className="flex items-center gap-3 text-left">
+                                                <img
+                                                    src="/images/hcmus-logo.png"
+                                                    alt={UI_COPY.sl}
+                                                    className="h-10 w-auto shrink-0 object-contain"
+                                                />
+                                                <div>
+                                                    <p className="text-[13px] font-semibold text-[#B4532A]">
+                                                        {UI_COPY.gl}
+                                                    </p>
+                                                    <p className="mt-0.5 text-[14px] font-medium text-[#211C17]">
+                                                        {UI_COPY.sl}
+                                                    </p>
+                                                    <p className="text-[13px] text-[#665C51]">
+                                                        {EVENT_INFO.shortAddress}
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <GraduateMascot size={104} variant="gown" />
+                                            <GraduateMascot size={96} variant="gown" />
                                         </div>
                                     )}
                                 </div>
@@ -228,23 +235,22 @@ export function GraduationInvitation({
                                             className="h-2 w-2 rounded-full bg-[#B4532A]"
                                             aria-hidden="true"
                                         />
-                                        <span>Trân trọng kính mời</span>
+                                        <span>{UI_COPY.kk}</span>
                                     </div>
 
                                     <h1 className="font-serif text-[32px] leading-[1.08] font-medium tracking-[-0.025em] text-balance text-[#211C17] sm:text-[46px]">
                                         <BlurText
-                                            text={`Thân mời ${guestName} đến chung vui.`}
+                                            text={`${UI_COPY.hp}${guestName}${UI_COPY.hs}`}
                                             delayMs={45}
                                         />
                                     </h1>
 
                                     <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.65] text-[#665C51] sm:text-[17px] lg:mx-0">
-                                        Bốn năm đại học sắp khép lại với thật nhiều kỷ niệm. Mình
-                                        rất mong có{' '}
+                                        {UI_COPY.lb}
                                         <strong className="font-semibold text-[#211C17]">
                                             {guestName}
-                                        </strong>{' '}
-                                        đến chung vui và lưu giữ khoảnh khắc đáng nhớ này.
+                                        </strong>
+                                        {UI_COPY.la}
                                     </p>
                                 </div>
 
@@ -255,7 +261,7 @@ export function GraduationInvitation({
                                                 className="h-4 w-4 text-[#B4532A]"
                                                 strokeWidth={1.8}
                                             />
-                                            <span>Thời gian</span>
+                                            <span>{UI_COPY.tl}</span>
                                         </span>
                                         <span className="text-[15px] font-semibold text-[#211C17] tabular-nums">
                                             {EVENT_INFO.timeRange} · {EVENT_INFO.dateLabel}
@@ -267,10 +273,10 @@ export function GraduationInvitation({
                                                 className="h-4 w-4 text-[#B4532A]"
                                                 strokeWidth={1.8}
                                             />
-                                            <span>Địa điểm</span>
+                                            <span>{UI_COPY.pl}</span>
                                         </span>
                                         <span className="text-right text-[15px] font-semibold text-[#211C17]">
-                                            ĐH KHTN · 227 Nguyễn Văn Cừ, Q.5
+                                            {EVENT_INFO.shortVenue}
                                         </span>
                                     </li>
                                 </ul>
@@ -290,7 +296,7 @@ export function GraduationInvitation({
                                                     className="h-4 w-4 shrink-0"
                                                     strokeWidth={1.8}
                                                 />
-                                                <span>Chỉ đường</span>
+                                                <span>{UI_COPY.db}</span>
                                             </a>
                                         </Magnet>
 
@@ -305,7 +311,7 @@ export function GraduationInvitation({
                                                     className="h-4 w-4 shrink-0 text-[#B4532A]"
                                                     strokeWidth={1.8}
                                                 />
-                                                <span>Lưu vào lịch</span>
+                                                <span>{UI_COPY.cb}</span>
                                             </a>
                                         </Magnet>
                                     </div>
@@ -318,7 +324,10 @@ export function GraduationInvitation({
                                             className="h-4 w-4 shrink-0 text-[#B4532A]"
                                             strokeWidth={1.8}
                                         />
-                                        <span>Liên hệ mình: {formattedPhone}</span>
+                                        <span>
+                                            {UI_COPY.cp}
+                                            {formattedPhone}
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -330,8 +339,12 @@ export function GraduationInvitation({
                     </article>
 
                     <footer className="mt-4 flex items-center justify-between px-1 text-[13px] text-[#665C51]">
-                        <span>Hẹn gặp {guestName} lúc 10:30 sáng 06/12/2026</span>
-                        <span>227 Nguyễn Văn Cừ, TP.HCM</span>
+                        <span>
+                            {UI_COPY.fp}
+                            {guestName}
+                            {UI_COPY.fd}
+                        </span>
+                        <span>{UI_COPY.fpl}</span>
                     </footer>
                 </div>
             )}
