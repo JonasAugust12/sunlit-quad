@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HCMUS//Graduation 2026//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hcmus-graduation-20261206@sunlit-quad
+DTSTAMP:20261128T170000Z
+DTSTART:20261206T033000Z
+DTEND:20261206T050000Z
+SUMMARY:Lễ Tốt Nghiệp · HCMUS 2026
+LOCATION:Trường Đại học Khoa học Tự nhiên - ĐHQG TP.HCM, 227 Nguyễn Văn Cừ, Chợ Quán, Hồ Chí Minh
+DESCRIPTION:Thân mời bạn đến chung vui và chụp ảnh kỷ niệm trong ngày lễ tốt nghiệp tại Trường Đại học Khoa học Tự nhiên - ĐHQG TP.HCM.
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Sắp đến giờ Lễ Tốt Nghiệp · HCMUS 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

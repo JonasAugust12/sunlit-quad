@@ -40,6 +40,11 @@ export function GraduationInvitation({
     const [opened, setOpened] = useState(false);
     const [showContent, setShowContent] = useState(false);
     const [playing, setPlaying] = useState(false);
+    const [isMobile] = useState(() =>
+        typeof navigator !== 'undefined'
+            ? /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+            : false,
+    );
     const [phone] = useState(() => getContactPhone());
     const confettiRef = useRef<HTMLCanvasElement>(null);
     const audioRef = useRef<HTMLAudioElement>(null);
@@ -352,9 +357,13 @@ export function GraduationInvitation({
 
                                         <Magnet className="w-full">
                                             <a
-                                                href={buildGoogleCalendarUrl()}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                href={
+                                                    isMobile
+                                                        ? '/event.ics'
+                                                        : buildGoogleCalendarUrl()
+                                                }
+                                                target={isMobile ? undefined : '_blank'}
+                                                rel={isMobile ? undefined : 'noopener noreferrer'}
                                                 className="sm-btn-secondary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-semibold sm:text-[15px]"
                                             >
                                                 <Calendar
