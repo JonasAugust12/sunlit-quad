@@ -195,10 +195,10 @@ export function GraduationInvitation({
                     </header>
 
                     <article className="clay-cloud rounded-[32px] p-5 sm:rounded-[40px] sm:p-9">
-                        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-9">
-                            <div className="order-1 flex flex-col items-center gap-4 lg:order-2 lg:col-span-5">
-                                <div className="clay-slate relative w-full max-w-[360px] rounded-[32px] p-4 sm:p-5">
-                                    <div className="relative h-28 w-full overflow-hidden rounded-[22px] border-2 border-white/70 sm:h-32">
+                        <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
+                            <div className="order-1 flex flex-col lg:order-2 lg:col-span-5">
+                                <div className="clay-slate relative flex h-full w-full flex-col justify-between rounded-[32px] p-4 sm:p-5">
+                                    <div className="relative h-32 w-full overflow-hidden rounded-[22px] border-2 border-white/70 sm:h-40 lg:h-48">
                                         <img
                                             src="/images/campus.jpg"
                                             alt="Trường Đại học Khoa học Tự nhiên"
@@ -215,7 +215,7 @@ export function GraduationInvitation({
                                                     className="h-auto w-full rounded-[20px] object-cover"
                                                 />
                                             </div>
-                                            <span className="clay-gold mt-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold text-[#1A2234]">
+                                            <span className="clay-gold mt-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-extrabold text-[#1A2234]">
                                                 <Users className="h-3.5 w-3.5" strokeWidth={2.3} />
                                                 <span>
                                                     Team Bắn Cung · Hân, Thư, Minh, Kiệt, Bảo
@@ -223,16 +223,25 @@ export function GraduationInvitation({
                                             </span>
                                         </div>
                                     ) : (
-                                        <div className="-mt-10 flex flex-col items-center px-2">
-                                            <div className="clay-cloud flex flex-col items-center rounded-[28px] px-4 pb-3 pt-1.5">
-                                                <GraduateMascot size={118} variant="gown" />
+                                        <div className="-mt-12 flex flex-col items-center px-2">
+                                            <div className="clay-cloud flex flex-col items-center rounded-[30px] px-5 pb-3 pt-2">
+                                                <GraduateMascot size={126} variant="gown" />
                                             </div>
                                         </div>
                                     )}
+
+                                    <div className="clay-cloud mt-4 rounded-[20px] px-4 py-2.5 text-center">
+                                        <p className="text-[11px] font-extrabold tracking-wider text-[#1E3A5F] uppercase">
+                                            Class of 2026 · HCMUS
+                                        </p>
+                                        <p className="mt-0.5 text-xs font-semibold text-[#4F5B70]">
+                                            227 Nguyễn Văn Cừ, Chợ Quán, TP.HCM
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div className="order-2 space-y-4 text-center lg:order-1 lg:col-span-7 lg:text-left">
+                            <div className="order-2 flex flex-col justify-between space-y-4 text-center lg:order-1 lg:col-span-7 lg:text-left">
                                 <div className="clay-gold inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#1A2234] uppercase">
                                     <GraduationCap className="h-3.5 w-3.5" strokeWidth={2.4} />
                                     <span>Trân trọng kính mời</span>
