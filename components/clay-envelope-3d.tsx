@@ -43,49 +43,39 @@ function createCardTexture(guestName: string): THREE.CanvasTexture {
     canvas.height = 512;
     const ctx = canvas.getContext('2d')!;
 
-    ctx.fillStyle = '#FAFBFD';
+    ctx.fillStyle = '#F7F2EA';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = '#CFD9E6';
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.roundRect(24, 24, canvas.width - 48, canvas.height - 48, 28);
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(33, 28, 23, 0.18)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-    ctx.fillStyle = '#EDC064';
-    ctx.beginPath();
-    ctx.roundRect(264, 68, 240, 44, 22);
-    ctx.fill();
-
-    ctx.fillStyle = '#1A2234';
-    ctx.font = '800 18px Nunito, system-ui, sans-serif';
+    ctx.fillStyle = '#B4532A';
+    ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('CLASS OF 2026', 384, 91);
+    ctx.fillText('HCMUS · 06.12.2026', 384, 92);
 
-    ctx.fillStyle = '#1A2234';
-    ctx.font = '900 46px Nunito, system-ui, sans-serif';
-    ctx.fillText('Thư Mời Tốt Nghiệp', 384, 178);
+    ctx.fillStyle = '#211C17';
+    ctx.font = '500 48px Fraunces, Georgia, serif';
+    ctx.fillText('Thư Mời Tốt Nghiệp', 384, 174);
 
-    ctx.fillStyle = '#1E3A5F';
+    ctx.fillStyle = '#B4532A';
     if (guestName.length > 18) {
-        ctx.font = '800 28px Nunito, system-ui, sans-serif';
+        ctx.font = '500 28px Fraunces, Georgia, serif';
         ctx.fillText('Thân mời', 384, 232);
         ctx.fillText(guestName, 384, 268);
     } else {
-        ctx.font = '800 36px Nunito, system-ui, sans-serif';
+        ctx.font = '500 36px Fraunces, Georgia, serif';
         ctx.fillText(`Thân mời ${guestName}`, 384, 250);
     }
 
-    ctx.fillStyle = '#E39682';
-    ctx.beginPath();
-    ctx.arc(384, 305, 7, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = 'rgba(33, 28, 23, 0.25)';
+    ctx.fillRect(344, 306, 80, 2);
 
-    ctx.fillStyle = '#4F5B70';
-    ctx.font = '700 24px Nunito, system-ui, sans-serif';
-    ctx.fillText('10:30 – 12:00 · 06/12/2026', 384, 362);
-    ctx.font = '600 20px Nunito, system-ui, sans-serif';
+    ctx.fillStyle = '#665C51';
+    ctx.font = '500 22px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText('10:30 – 12:00 · Chủ Nhật, 06/12/2026', 384, 362);
     ctx.fillText('ĐH Khoa học Tự nhiên · 227 Nguyễn Văn Cừ', 384, 404);
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -147,23 +137,23 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         );
         camera.position.set(0, 0.25, 6.2);
 
-        const hemi = new THREE.HemisphereLight(0xffffff, 0xc9d6e8, 1.35);
+        const hemi = new THREE.HemisphereLight(0xfffaf3, 0xd8cbb8, 1.4);
         scene.add(hemi);
 
-        const keyLight = new THREE.DirectionalLight(0xfff9f0, 1.45);
+        const keyLight = new THREE.DirectionalLight(0xfff7ec, 1.45);
         keyLight.position.set(-3.5, 4.5, 5.0);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(1024, 1024);
         keyLight.shadow.radius = 4;
         scene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0x9ec5e8, 0.55);
+        const rimLight = new THREE.DirectionalLight(0xe08a5c, 0.45);
         rimLight.position.set(3.5, -1.5, 2.5);
         scene.add(rimLight);
 
         const shadowPlane = new THREE.Mesh(
             new THREE.PlaneGeometry(12, 12),
-            new THREE.ShadowMaterial({ opacity: 0.14, color: 0x1e3a5f }),
+            new THREE.ShadowMaterial({ opacity: 0.14, color: 0x211c17 }),
         );
         shadowPlane.position.set(0, -1.42, -0.5);
         shadowPlane.rotation.x = -Math.PI / 2.2;
@@ -173,54 +163,54 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         const root = new THREE.Group();
         scene.add(root);
 
-        const clayBodyMat = new THREE.MeshPhysicalMaterial({
-            color: 0x9ec5e8,
-            roughness: 0.62,
+        const paperBackMat = new THREE.MeshPhysicalMaterial({
+            color: 0xe6dac7,
+            roughness: 0.72,
             metalness: 0,
-            sheen: 0.25,
-            sheenColor: new THREE.Color(0xffffff),
+            sheen: 0.18,
+            sheenColor: new THREE.Color(0xfffaf3),
         });
 
-        const clayPocketMat = new THREE.MeshPhysicalMaterial({
-            color: 0xb6d4ee,
-            roughness: 0.6,
+        const paperPocketMat = new THREE.MeshPhysicalMaterial({
+            color: 0xeee5d7,
+            roughness: 0.7,
             metalness: 0,
-            sheen: 0.25,
-            sheenColor: new THREE.Color(0xffffff),
+            sheen: 0.2,
+            sheenColor: new THREE.Color(0xfffaf3),
         });
 
-        const clayFlapMat = new THREE.MeshPhysicalMaterial({
-            color: 0xc9d6e8,
-            roughness: 0.58,
+        const paperFlapMat = new THREE.MeshPhysicalMaterial({
+            color: 0xf2eadc,
+            roughness: 0.68,
             metalness: 0,
-            sheen: 0.3,
-            sheenColor: new THREE.Color(0xffffff),
+            sheen: 0.22,
+            sheenColor: new THREE.Color(0xfffaf3),
         });
 
-        const backGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(2.9, 1.9, 0.22), {
-            depth: 0.08,
+        const backGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(2.9, 1.9, 0.14), {
+            depth: 0.06,
             bevelEnabled: true,
-            bevelThickness: 0.06,
-            bevelSize: 0.06,
-            bevelSegments: 5,
+            bevelThickness: 0.04,
+            bevelSize: 0.04,
+            bevelSegments: 4,
         });
         backGeo.center();
-        const backMesh = new THREE.Mesh(backGeo, clayBodyMat);
-        backMesh.position.z = -0.06;
+        const backMesh = new THREE.Mesh(backGeo, paperBackMat);
+        backMesh.position.z = -0.05;
         backMesh.castShadow = true;
         backMesh.receiveShadow = true;
         root.add(backMesh);
 
-        const frontGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(2.9, 1.45, 0.2), {
-            depth: 0.08,
+        const frontGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(2.9, 1.45, 0.14), {
+            depth: 0.06,
             bevelEnabled: true,
-            bevelThickness: 0.06,
-            bevelSize: 0.06,
-            bevelSegments: 5,
+            bevelThickness: 0.04,
+            bevelSize: 0.04,
+            bevelSegments: 4,
         });
         frontGeo.center();
-        const frontMesh = new THREE.Mesh(frontGeo, clayPocketMat);
-        frontMesh.position.set(0, -0.22, 0.14);
+        const frontMesh = new THREE.Mesh(frontGeo, paperPocketMat);
+        frontMesh.position.set(0, -0.22, 0.13);
         frontMesh.castShadow = true;
         frontMesh.receiveShadow = true;
         root.add(frontMesh);
@@ -228,14 +218,14 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         const cardTex = createCardTexture(guestName);
         const cardMat = new THREE.MeshPhysicalMaterial({
             map: cardTex,
-            roughness: 0.55,
+            roughness: 0.65,
             metalness: 0,
         });
         const cardEdgeMat = new THREE.MeshPhysicalMaterial({
-            color: 0xfafbfd,
-            roughness: 0.6,
+            color: 0xf7f2ea,
+            roughness: 0.7,
         });
-        const cardGeo = new THREE.BoxGeometry(2.55, 1.7, 0.05);
+        const cardGeo = new THREE.BoxGeometry(2.55, 1.7, 0.04);
         const cardMesh = new THREE.Mesh(cardGeo, [
             cardEdgeMat,
             cardEdgeMat,
@@ -249,39 +239,39 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         root.add(cardMesh);
 
         const flapPivot = new THREE.Group();
-        flapPivot.position.set(0, 0.94, 0.2);
+        flapPivot.position.set(0, 0.94, 0.18);
         root.add(flapPivot);
 
         const flapGeo = new THREE.ExtrudeGeometry(makeFlapShape(2.86, 1.18), {
-            depth: 0.04,
+            depth: 0.03,
             bevelEnabled: true,
-            bevelThickness: 0.04,
-            bevelSize: 0.04,
-            bevelSegments: 4,
+            bevelThickness: 0.03,
+            bevelSize: 0.03,
+            bevelSegments: 3,
         });
-        const flapMesh = new THREE.Mesh(flapGeo, clayFlapMat);
-        flapMesh.position.z = -0.02;
+        const flapMesh = new THREE.Mesh(flapGeo, paperFlapMat);
+        flapMesh.position.z = -0.015;
         flapMesh.castShadow = true;
         flapPivot.add(flapMesh);
 
         const sealGroup = new THREE.Group();
-        sealGroup.position.set(0, -0.96, 0.08);
+        sealGroup.position.set(0, -0.96, 0.07);
         flapPivot.add(sealGroup);
 
         const sealDisc = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.24, 0.26, 0.08, 24),
-            new THREE.MeshPhysicalMaterial({ color: 0xd9534f, roughness: 0.48, sheen: 0.25 }),
+            new THREE.CylinderGeometry(0.24, 0.26, 0.07, 24),
+            new THREE.MeshPhysicalMaterial({ color: 0xb4532a, roughness: 0.52, sheen: 0.2 }),
         );
         sealDisc.rotation.x = Math.PI / 2;
         sealDisc.castShadow = true;
         sealGroup.add(sealDisc);
 
         const sealGem = new THREE.Mesh(
-            new THREE.SphereGeometry(0.11, 16, 16),
-            new THREE.MeshPhysicalMaterial({ color: 0xedc064, roughness: 0.42 }),
+            new THREE.CylinderGeometry(0.11, 0.11, 0.05, 20),
+            new THREE.MeshPhysicalMaterial({ color: 0xe08a5c, roughness: 0.48 }),
         );
-        sealGem.scale.set(1, 1, 0.55);
-        sealGem.position.z = 0.04;
+        sealGem.rotation.x = Math.PI / 2;
+        sealGem.position.z = 0.03;
         sealGroup.add(sealGem);
 
         const pointerTarget = { x: 0, y: 0 };
@@ -326,7 +316,7 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
 
             const flapEase = Math.min(1, openProgress * 1.45);
             flapPivot.rotation.x = flapEase * (Math.PI * 0.92);
-            flapPivot.position.z = flapEase > 0.45 ? -0.14 : 0.2;
+            flapPivot.position.z = flapEase > 0.45 ? -0.14 : 0.18;
             sealGroup.scale.setScalar(Math.max(0.001, 1 - flapEase * 1.6));
 
             const cardEase = Math.max(0, (openProgress - 0.22) / 0.78);
@@ -335,10 +325,10 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
             cardMesh.position.z = 0.04 + smoothCard * 0.45;
             cardMesh.rotation.x = -smoothCard * 0.12;
 
-            const floatY = noMotion ? 0 : Math.sin(elapsed * 1.6) * 0.06;
+            const floatY = noMotion ? 0 : Math.sin(elapsed * 1.4) * 0.05;
             root.position.y = floatY - smoothCard * 0.25;
-            root.rotation.y = pointerCurr.x * 0.18 + Math.sin(elapsed * 0.7) * 0.04;
-            root.rotation.x = -pointerCurr.y * 0.1 + 0.08;
+            root.rotation.y = pointerCurr.x * 0.16 + Math.sin(elapsed * 0.65) * 0.035;
+            root.rotation.x = -pointerCurr.y * 0.09 + 0.07;
 
             renderer.render(scene, camera);
         };
@@ -373,8 +363,8 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
                     onOpen();
                 }
             }}
-            aria-label="Chạm để mở phong bì 3D"
-            className="relative h-[300px] w-full max-w-[460px] cursor-pointer touch-manipulation select-none outline-none focus-visible:rounded-3xl focus-visible:ring-3 focus-visible:ring-[#1E3A5F] sm:h-[360px]"
+            aria-label="Chạm để mở phong bì"
+            className="relative h-[290px] w-full max-w-[460px] cursor-pointer touch-manipulation select-none outline-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-[#B4532A] sm:h-[340px]"
         />
     );
 }

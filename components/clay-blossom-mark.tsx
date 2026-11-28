@@ -1,28 +1,12 @@
-export function ClayBlossomMark({ className = 'h-8 w-8' }: { className?: string }) {
+export function ClayBlossomMark({ className = 'h-7 w-7' }: { className?: string }) {
     return (
-        <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-            <rect
-                x="14"
-                y="26"
-                width="36"
-                height="20"
-                rx="8"
-                fill="#1E3A5F"
-                stroke="#FFFFFF"
-                strokeOpacity="0.6"
-                strokeWidth="1.5"
-            />
-            <polygon
-                points="32,10 58,24 32,36 6,24"
-                fill="#2B4C7E"
-                stroke="#FFFFFF"
-                strokeOpacity="0.7"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-            />
-            <circle cx="32" cy="23" r="3.5" fill="#EDC064" />
-            <path d="M50 26 L52 42" stroke="#D9534F" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="52" cy="43" r="3" fill="#D9534F" />
+        <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
+            <circle cx="16" cy="9" r="5" fill="#B4532A" />
+            <circle cx="23" cy="14" r="5" fill="#211C17" opacity="0.85" />
+            <circle cx="20.5" cy="22" r="5" fill="#B4532A" />
+            <circle cx="11.5" cy="22" r="5" fill="#211C17" opacity="0.85" />
+            <circle cx="9" cy="14" r="5" fill="#B4532A" />
+            <circle cx="16" cy="16" r="3.5" fill="#F7F2EA" />
         </svg>
     );
 }

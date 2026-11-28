@@ -25,26 +25,21 @@ export function ClayCountdown() {
     if (!timeLeft) return null;
 
     const units = [
-        { k: 'days', l: 'Ngày' },
-        { k: 'hours', l: 'Giờ' },
-        { k: 'minutes', l: 'Phút' },
-        { k: 'seconds', l: 'Giây' },
+        { k: 'days', l: 'ngày' },
+        { k: 'hours', l: 'giờ' },
+        { k: 'minutes', l: 'phút' },
+        { k: 'seconds', l: 'giây' },
     ] as const;
 
     return (
-        <div className="clay-inset rounded-[24px] p-3">
-            <div className="grid grid-cols-4 gap-2 tabular-nums">
+        <div className="sm-surface px-4 py-3">
+            <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
                 {units.map((item) => (
-                    <div
-                        key={item.k}
-                        className="clay-cloud flex flex-col items-center rounded-2xl py-2"
-                    >
-                        <span className="text-xl font-black text-[#1E3A5F] sm:text-2xl">
+                    <div key={item.k} className="border-r border-[#211C17]/10 last:border-r-0">
+                        <div className="font-serif text-xl font-medium text-[#211C17] sm:text-2xl">
                             {String(timeLeft[item.k]).padStart(2, '0')}
-                        </span>
-                        <span className="text-[10px] font-bold tracking-wider text-[#4F5B70] uppercase">
-                            {item.l}
-                        </span>
+                        </div>
+                        <div className="text-[12px] font-medium text-[#665C51]">{item.l}</div>
                     </div>
                 ))}
             </div>

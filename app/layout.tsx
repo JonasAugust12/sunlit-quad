@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
-import { Nunito } from 'next/font/google';
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const nunito = Nunito({
-    variable: '--font-nunito',
+const plusJakarta = Plus_Jakarta_Sans({
+    variable: '--font-sans',
     subsets: ['latin', 'vietnamese'],
-    weight: ['400', '500', '600', '700', '800', '900'],
+    weight: ['400', '500', '600', '700'],
+});
+
+const fraunces = Fraunces({
+    variable: '--font-display',
+    subsets: ['latin', 'vietnamese'],
+    weight: ['400', '500', '600'],
 });
 
 export const metadata: Metadata = {
@@ -16,7 +22,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
-        <html lang="vi" className={`${nunito.variable} h-full antialiased`}>
+        <html
+            lang="vi"
+            className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}
+        >
             <body className="min-h-full font-sans">{children}</body>
         </html>
     );
