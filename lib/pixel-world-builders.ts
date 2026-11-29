@@ -718,3 +718,171 @@ export function createBubbleOrb(radius = 0.24, tint = 0xdff2ff) {
 
     return bubble;
 }
+
+export function createGradStudent(options: {
+    skinColor: number;
+    hairColor: number;
+    scale?: number;
+    mirrorWave?: boolean;
+}) {
+    const student = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({
+        color: options.skinColor,
+        roughness: 0.72,
+        flatShading: true,
+    });
+    const hairMat = new THREE.MeshStandardMaterial({
+        color: options.hairColor,
+        roughness: 0.82,
+        flatShading: true,
+    });
+    const gownMat = new THREE.MeshStandardMaterial({
+        color: 0x1b1e26,
+        roughness: 0.7,
+        flatShading: true,
+    });
+    const itBlueMat = new THREE.MeshStandardMaterial({
+        color: 0x0b58c8,
+        roughness: 0.55,
+        flatShading: true,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4bd3e,
+        roughness: 0.45,
+        flatShading: true,
+    });
+    const eyeMat = new THREE.MeshStandardMaterial({
+        color: 0x14171f,
+        roughness: 0.5,
+        flatShading: true,
+    });
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.48, 0.2), gownMat);
+    torso.position.y = 0.4;
+    torso.castShadow = true;
+    student.add(torso);
+
+    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.22, 0.12), gownMat);
+    legL.position.set(-0.08, 0.11, 0);
+    student.add(legL);
+    const legR = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.22, 0.12), gownMat);
+    legR.position.set(0.08, 0.11, 0);
+    student.add(legR);
+
+    const stoleL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.22), itBlueMat);
+    stoleL.position.set(-0.085, 0.42, 0.005);
+    student.add(stoleL);
+    const stoleR = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.22), itBlueMat);
+    stoleR.position.set(0.085, 0.42, 0.005);
+    student.add(stoleR);
+
+    const trimL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.23), goldMat);
+    trimL.position.set(-0.085, 0.24, 0.005);
+    student.add(trimL);
+    const trimR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.23), goldMat);
+    trimR.position.set(0.085, 0.24, 0.005);
+    student.add(trimR);
+
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0.66, 0);
+    headPivot.rotation.x = -0.34;
+    student.add(headPivot);
+
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), skinMat);
+    head.position.y = 0.12;
+    head.castShadow = true;
+    headPivot.add(head);
+
+    const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.12), hairMat);
+    hairBack.position.set(0, 0.16, -0.08);
+    headPivot.add(hairBack);
+
+    const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.07, 0.26), hairMat);
+    hairTop.position.set(0, 0.23, 0);
+    headPivot.add(hairTop);
+
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.02), eyeMat);
+    eyeL.position.set(-0.055, 0.13, 0.122);
+    headPivot.add(eyeL);
+    const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.02), eyeMat);
+    eyeR.position.set(0.055, 0.13, 0.122);
+    headPivot.add(eyeR);
+
+    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.035, 0.32), gownMat);
+    capBoard.position.set(0, 0.28, 0);
+    capBoard.rotation.y = Math.PI / 4;
+    headPivot.add(capBoard);
+
+    const capTassel = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.1, 0.035), goldMat);
+    capTassel.position.set(0.14, 0.22, 0.12);
+    headPivot.add(capTassel);
+
+    const side = options.mirrorWave ? -1 : 1;
+    const waveArmPivot = new THREE.Group();
+    waveArmPivot.position.set(side * 0.21, 0.58, 0);
+    waveArmPivot.rotation.z = side * 2.55;
+    waveArmPivot.rotation.x = -0.25;
+    student.add(waveArmPivot);
+
+    const waveSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.32, 0.11), gownMat);
+    waveSleeve.position.y = -0.14;
+    waveArmPivot.add(waveSleeve);
+
+    const waveHand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), skinMat);
+    waveHand.position.y = -0.32;
+    waveArmPivot.add(waveHand);
+
+    const restArm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.11), gownMat);
+    restArm.position.set(-side * 0.21, 0.44, 0);
+    restArm.rotation.z = -side * 0.12;
+    student.add(restArm);
+
+    const restHand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), skinMat);
+    restHand.position.set(-side * 0.23, 0.27, 0);
+    student.add(restHand);
+
+    student.scale.setScalar(options.scale ?? 1);
+    return { group: student, waveArmPivot, headPivot, side };
+}
+
+export function createItCodeBadge(scale = 1) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        ctx.fillStyle = '#152238';
+        ctx.fillRect(0, 0, 128, 64);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(4, 4, 120, 56);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 30px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('</>', 64, 33);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+
+    const frontMat = new THREE.MeshBasicMaterial({ map: tex });
+    const sideMat = new THREE.MeshStandardMaterial({
+        color: 0x0b58c8,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.25,
+        roughness: 0.5,
+        flatShading: true,
+    });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.28, 0.06), [
+        sideMat,
+        sideMat,
+        sideMat,
+        sideMat,
+        frontMat,
+        sideMat,
+    ]);
+    mesh.scale.setScalar(scale);
+    return { mesh, tex };
+}

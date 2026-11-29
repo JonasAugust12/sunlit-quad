@@ -17,9 +17,11 @@ import {
     createGradBear,
     createGradBouquet,
     createGradCap,
+    createGradStudent,
     createGroundTexture,
     createHcmusCampusGroup,
     createHcmusSignTexture,
+    createItCodeBadge,
 } from '@/lib/pixel-world-builders';
 
 type SceneMode = 'desktop' | 'tablet' | 'mobile';
@@ -270,6 +272,60 @@ export function GraduationBackdrop3D() {
             };
         });
 
+        const studentConfigs = [
+            {
+                skinColor: 0xf4cfb4,
+                hairColor: 0x1e1a18,
+                mirrorWave: false,
+                desktopPos: new THREE.Vector3(-2.8, -1.5, -2.1),
+                mobilePos: new THREE.Vector3(-1.45, -1.52, -2.0),
+                yaw: 0.22,
+                phase: 0.0,
+            },
+            {
+                skinColor: 0xedc2a3,
+                hairColor: 0x2c221e,
+                mirrorWave: true,
+                desktopPos: new THREE.Vector3(-1.75, -1.5, -2.35),
+                mobilePos: new THREE.Vector3(-0.65, -1.52, -2.15),
+                yaw: 0.12,
+                phase: 0.9,
+            },
+            {
+                skinColor: 0xf6d5bd,
+                hairColor: 0x161414,
+                mirrorWave: false,
+                desktopPos: new THREE.Vector3(-0.7, -1.5, -2.2),
+                mobilePos: new THREE.Vector3(0.15, -1.52, -1.95),
+                yaw: -0.08,
+                phase: 1.7,
+            },
+            {
+                skinColor: 0xe6b898,
+                hairColor: 0x241c18,
+                mirrorWave: true,
+                desktopPos: new THREE.Vector3(0.25, -1.5, -2.05),
+                mobilePos: new THREE.Vector3(1.0, -1.52, -1.85),
+                yaw: -0.2,
+                phase: 2.5,
+            },
+        ];
+
+        const students = studentConfigs.map((cfg) => {
+            const s = createGradStudent({
+                skinColor: cfg.skinColor,
+                hairColor: cfg.hairColor,
+                mirrorWave: cfg.mirrorWave,
+                scale: 1.05,
+            });
+            s.group.rotation.y = cfg.yaw;
+            worldGroup.add(s.group);
+            return { ...s, ...cfg };
+        });
+
+        const itBadge = createItCodeBadge(0.95);
+        worldGroup.add(itBadge.mesh);
+
         const tossCaps = Array.from({ length: 4 }, (_, idx) => {
             const cap = createGradCap(0.72);
             cap.group.visible = false;
@@ -373,6 +429,12 @@ export function GraduationBackdrop3D() {
                     bb.mesh.visible = idx < 8;
                     bb.mesh.scale.setScalar(0.72);
                 });
+                students.forEach((st) => {
+                    st.group.position.copy(st.mobilePos);
+                    st.group.scale.setScalar(0.86);
+                });
+                itBadge.mesh.position.set(-0.65, -0.15, -2.05);
+                itBadge.mesh.scale.setScalar(0.75);
             } else if (nextMode === 'tablet') {
                 camera.fov = 44;
                 camera.position.set(0, 1.35, 10.8);
@@ -398,6 +460,12 @@ export function GraduationBackdrop3D() {
                     bb.mesh.visible = idx < 14;
                     bb.mesh.scale.setScalar(0.88);
                 });
+                students.forEach((st) => {
+                    st.group.position.copy(st.desktopPos);
+                    st.group.scale.setScalar(0.96);
+                });
+                itBadge.mesh.position.set(-1.25, -0.05, -2.2);
+                itBadge.mesh.scale.setScalar(0.88);
             } else {
                 camera.fov = 40;
                 camera.position.set(0, 1.35, 11.2);
@@ -423,6 +491,12 @@ export function GraduationBackdrop3D() {
                     bb.mesh.visible = true;
                     bb.mesh.scale.setScalar(1);
                 });
+                students.forEach((st) => {
+                    st.group.position.copy(st.desktopPos);
+                    st.group.scale.setScalar(1.05);
+                });
+                itBadge.mesh.position.set(-1.25, 0.05, -2.2);
+                itBadge.mesh.scale.setScalar(0.95);
             }
 
             camera.updateProjectionMatrix();
@@ -603,6 +677,16 @@ export function GraduationBackdrop3D() {
                     bb.mesh.rotation.y = elapsed * 0.25 + bb.phase;
                 });
 
+                students.forEach((st) => {
+                    st.waveArmPivot.rotation.z =
+                        st.side * (2.52 + Math.sin(elapsed * 2.8 + st.phase) * 0.22);
+                    st.headPivot.rotation.x = -0.34 + Math.sin(elapsed * 1.1 + st.phase) * 0.045;
+                });
+
+                itBadge.mesh.position.y =
+                    (mode === 'mobile' ? -0.15 : 0.05) + Math.sin(elapsed * 1.4) * 0.1;
+                itBadge.mesh.rotation.y = Math.sin(elapsed * 0.8) * 0.18;
+
                 tossTimer -= dt;
                 if (!tossActive && tossTimer <= 0) {
                     tossActive = true;
@@ -712,6 +796,7 @@ export function GraduationBackdrop3D() {
             facadeTitleTex.dispose();
             hcmusSignTex.dispose();
             groundTex.dispose();
+            itBadge.tex.dispose();
 
             confettiGeo.dispose();
             confettiMat.dispose();
