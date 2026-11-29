@@ -8,6 +8,7 @@ interface ClayEnvelope3DProps {
     guestName: string;
     isOpen: boolean;
     onOpen: () => void;
+    onInteract?: () => void;
 }
 
 function makeRoundedRectShape(w: number, h: number, r: number) {
@@ -85,10 +86,11 @@ function createCardTexture(guestName: string): THREE.CanvasTexture {
     return tex;
 }
 
-export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProps) {
+export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEnvelope3DProps) {
     const mountRef = useRef<HTMLDivElement>(null);
     const openRef = useRef(isOpen);
     const onOpenRef = useRef(onOpen);
+    const onInteractRef = useRef(onInteract);
 
     useEffect(() => {
         openRef.current = isOpen;
@@ -97,6 +99,10 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
     useEffect(() => {
         onOpenRef.current = onOpen;
     }, [onOpen]);
+
+    useEffect(() => {
+        onInteractRef.current = onInteract;
+    }, [onInteract]);
 
     useEffect(() => {
         const container = mountRef.current;
@@ -375,6 +381,7 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
 
         const onContainerPointerDown = (e: PointerEvent) => {
             if (openRef.current) return;
+            onInteractRef.current?.();
             if (noMotion) {
                 onOpenRef.current();
                 return;

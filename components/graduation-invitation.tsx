@@ -160,6 +160,7 @@ export function GraduationInvitation({
     const [phone] = useState(() => getContactPhone());
     const confettiRef = useRef<HTMLCanvasElement>(null);
     const audioRef = useRef<HTMLAudioElement>(null);
+    const userMutedRef = useRef(false);
 
     const formattedPhone = phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
@@ -230,17 +231,21 @@ export function GraduationInvitation({
         };
     }, [showContent, launchFireworks]);
 
+    const startAudio = useCallback(() => {
+        if (userMutedRef.current) return;
+        const audio = audioRef.current;
+        if (!audio || !audio.paused) return;
+        audio.volume = 0.55;
+        audio
+            .play()
+            .then(() => setPlaying(true))
+            .catch(() => setPlaying(false));
+    }, []);
+
     const handleOpen = () => {
         if (opened) return;
         setOpened(true);
-        const audio = audioRef.current;
-        if (audio) {
-            audio.volume = 0.55;
-            audio
-                .play()
-                .then(() => setPlaying(true))
-                .catch(() => setPlaying(false));
-        }
+        startAudio();
         setTimeout(() => {
             setInterlude(true);
             window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
@@ -255,9 +260,11 @@ export function GraduationInvitation({
         const audio = audioRef.current;
         if (!audio) return;
         if (playing) {
+            userMutedRef.current = true;
             audio.pause();
             setPlaying(false);
         } else {
+            userMutedRef.current = false;
             audio.volume = 0.55;
             audio
                 .play()
@@ -403,6 +410,7 @@ export function GraduationInvitation({
                                 guestName={guestName}
                                 isOpen={opened}
                                 onOpen={handleOpen}
+                                onInteract={startAudio}
                             />
                         </div>
                         <div
