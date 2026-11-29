@@ -357,15 +357,15 @@ export function GraduationBackdrop3D() {
         const world = new THREE.Group();
         scene.add(world);
 
-        const sashLabel = `${
+        const school = UI_COPY.mt.replace(/\s*\|\s*/, '').split(' ')[0] || '';
+        const name =
             UI_COPY.cp
                 .replace(/[^A-ZÀ-Ỹa-zà-ỹ\s]/g, '')
                 .trim()
                 .split(/\s+/)
                 .pop()
-                ?.toUpperCase() ?? ''
-        } · ${UI_COPY.cb1.slice(0, 5)}`.trim();
-        const customSash = createGraduationSash(sashLabel || 'HCMUS 2026', 0.92);
+                ?.toUpperCase() ?? '';
+        const customSash = createGraduationSash(`${name} · ${school}`, 0.92);
 
         const props: Array<{
             obj: THREE.Object3D;
