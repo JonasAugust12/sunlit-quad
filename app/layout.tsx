@@ -46,6 +46,9 @@ export const metadata: Metadata = {
         description: UI_COPY.rd,
         images: ['/images/campus.jpg'],
     },
+    facebook: {
+        appId: '966242223397117',
+    },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
