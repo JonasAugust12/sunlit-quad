@@ -79,7 +79,7 @@ export function ClayParkingDrawer() {
                                 </span>
                             </span>
                             <span className="text-[11px] font-medium text-[#525D6D]">
-                                Kéo xoay bản đồ
+                                Kéo xoay · Cuộn hoặc +/- để zoom
                             </span>
                         </div>
                         <PixelParkingMap3D />
