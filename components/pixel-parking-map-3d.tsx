@@ -220,17 +220,31 @@ export function PixelParkingMap3D() {
             mapGroup.add(dash);
         }
 
-        const advRoad = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.028, 0.92), roadMat);
-        advRoad.position.set(-1.9, 0.04, 3.85);
+        const advRoad = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.028, 0.92), roadMat);
+        advRoad.position.set(0, 0.04, 3.85);
         advRoad.rotation.y = 0.14;
         advRoad.receiveShadow = true;
         mapGroup.add(advRoad);
 
+        for (let i = -5; i <= 5; i++) {
+            const advDash = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.014, 0.07), laneMat);
+            advDash.position.set(i * 1.15, 0.056, 3.85 - Math.sin(0.14) * i * 1.15);
+            advDash.rotation.y = 0.14;
+            mapGroup.add(advDash);
+        }
+
         const medianMat = new THREE.MeshStandardMaterial({ color: 0x5f8d68, roughness: 0.8 });
         const motoLaneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.82 });
 
-        const medianWest = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 10.6), medianMat);
-        medianWest.position.set(-0.46, 0.085, 0);
+        const medianNorthLen = 8.4;
+        const medianNorthZ = -1.1;
+        const medianNorthShiftX = Math.sin(0.17) * medianNorthZ;
+
+        const medianWest = new THREE.Mesh(
+            new THREE.BoxGeometry(0.14, 0.06, medianNorthLen),
+            medianMat,
+        );
+        medianWest.position.set(-0.46 + medianNorthShiftX, 0.085, medianNorthZ);
         medianWest.rotation.y = 0.17;
         mapGroup.add(medianWest);
 
@@ -240,8 +254,11 @@ export function PixelParkingMap3D() {
         motoLaneWest.receiveShadow = true;
         mapGroup.add(motoLaneWest);
 
-        const medianEast = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 10.6), medianMat);
-        medianEast.position.set(0.96, 0.085, 0);
+        const medianEast = new THREE.Mesh(
+            new THREE.BoxGeometry(0.14, 0.06, medianNorthLen),
+            medianMat,
+        );
+        medianEast.position.set(0.96 + medianNorthShiftX, 0.085, medianNorthZ);
         medianEast.rotation.y = 0.17;
         mapGroup.add(medianEast);
 
@@ -252,33 +269,35 @@ export function PixelParkingMap3D() {
         mapGroup.add(motoLaneEast);
 
         const shortcutPath = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.024, 1.85), shortcutMat);
-        shortcutPath.position.set(-2.75, 0.026, 1.15);
+        shortcutPath.position.set(-3.05, 0.026, 1.15);
         shortcutPath.rotation.y = -0.18;
         mapGroup.add(shortcutPath);
 
+        const overpassZ = -2.25;
+        const overpassCenterX = 0.25 + Math.sin(0.17) * overpassZ;
         const overpassGroup = new THREE.Group();
-        overpassGroup.position.set(0.25, 0.06, -2.25);
+        overpassGroup.position.set(overpassCenterX, 0.06, overpassZ);
         overpassGroup.rotation.y = 0.17;
 
-        const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.12, 0.42), pureWhiteMat);
+        const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.12, 0.42), pureWhiteMat);
         bridgeDeck.position.y = 0.72;
         bridgeDeck.castShadow = true;
         overpassGroup.add(bridgeDeck);
 
-        const railFront = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.14, 0.04), blueMat);
+        const railFront = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.14, 0.04), blueMat);
         railFront.position.set(0, 0.84, 0.19);
         overpassGroup.add(railFront);
-        const railBack = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.14, 0.04), blueMat);
+        const railBack = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.14, 0.04), blueMat);
         railBack.position.set(0, 0.84, -0.19);
         overpassGroup.add(railBack);
 
-        [-1.22, 1.22].forEach((px) => {
+        [-1.38, 1.38].forEach((px) => {
             const pier = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.34), concreteMat);
             pier.position.set(px, 0.36, 0);
             pier.castShadow = true;
             overpassGroup.add(pier);
 
-            const ramp = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.1, 0.36), concreteMat);
+            const ramp = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.36), concreteMat);
             ramp.position.set(px + Math.sign(px) * 0.28, 0.38, 0);
             ramp.rotation.z = -Math.sign(px) * 0.72;
             overpassGroup.add(ramp);
@@ -286,11 +305,11 @@ export function PixelParkingMap3D() {
         mapGroup.add(overpassGroup);
 
         const lhpPad = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.024, 2.55), blockMat);
-        lhpPad.position.set(-2.65, 0.012, -3.2);
+        lhpPad.position.set(-3.1, 0.012, -3.2);
         mapGroup.add(lhpPad);
 
         const lhpGroup = new THREE.Group();
-        lhpGroup.position.set(-2.65, 0.02, -3.2);
+        lhpGroup.position.set(-3.1, 0.02, -3.2);
         lhpGroup.rotation.y = 0.17;
         const lhpMain = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.48, 2.2), lhpYellowMat);
         lhpMain.position.set(-0.22, 0.24, 0);
@@ -326,11 +345,11 @@ export function PixelParkingMap3D() {
         mapGroup.add(lhpGroup);
 
         const hcmusPad = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.024, 2.65), blockMat);
-        hcmusPad.position.set(-2.35, 0.012, -0.35);
+        hcmusPad.position.set(-2.75, 0.012, -0.35);
         mapGroup.add(hcmusPad);
 
         const hcmusGroup = new THREE.Group();
-        hcmusGroup.position.set(-2.35, 0.02, -0.35);
+        hcmusGroup.position.set(-2.75, 0.02, -0.35);
         hcmusGroup.rotation.y = 0.17;
         const hcmusHall = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.72, 2.25), creamMat);
         hcmusHall.position.set(-0.22, 0.36, 0);
@@ -368,7 +387,7 @@ export function PixelParkingMap3D() {
         mapGroup.add(hcmusGroup);
 
         const pinGroup = new THREE.Group();
-        pinGroup.position.set(-2.35, 1.65, -0.35);
+        pinGroup.position.set(-2.75, 1.65, -0.35);
         const pinPoints = [
             new THREE.Vector2(0, -0.32),
             new THREE.Vector2(0.08, -0.15),
@@ -397,15 +416,15 @@ export function PixelParkingMap3D() {
         });
         const pinPulse = new THREE.Mesh(pinPulseGeo, pinPulseMat);
         pinPulse.rotation.x = -Math.PI / 2;
-        pinPulse.position.set(-2.35, 0.09, -0.35);
+        pinPulse.position.set(-2.75, 0.09, -0.35);
         mapGroup.add(pinPulse);
 
         const hcmuePad = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.024, 1.8), blockMat);
-        hcmuePad.position.set(-3.1, 0.012, 2.45);
+        hcmuePad.position.set(-3.35, 0.012, 2.45);
         mapGroup.add(hcmuePad);
 
         const hcmueGroup = new THREE.Group();
-        hcmueGroup.position.set(-3.1, 0.02, 2.45);
+        hcmueGroup.position.set(-3.35, 0.02, 2.45);
         const hcmueMain = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.68, 0.88), pureWhiteMat);
         hcmueMain.position.y = 0.34;
         hcmueMain.castShadow = true;
@@ -481,30 +500,30 @@ export function PixelParkingMap3D() {
         const routeConfigs = [
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(-2.1, 0.18, -2.75),
-                    new THREE.Vector3(-1.32, 0.18, -2.1),
-                    new THREE.Vector3(-1.25, 0.18, -0.85),
-                    new THREE.Vector3(-1.45, 0.18, -0.35),
+                    new THREE.Vector3(-2.45, 0.18, -2.75),
+                    new THREE.Vector3(-1.72, 0.18, -2.1),
+                    new THREE.Vector3(-1.62, 0.18, -0.85),
+                    new THREE.Vector3(-1.82, 0.18, -0.35),
                 ]),
                 color: 0xf59e0b,
             },
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(-3.0, 0.18, 1.95),
-                    new THREE.Vector3(-2.82, 0.18, 1.15),
-                    new THREE.Vector3(-2.62, 0.18, 0.35),
-                    new THREE.Vector3(-2.4, 0.18, -0.15),
+                    new THREE.Vector3(-3.25, 0.18, 1.95),
+                    new THREE.Vector3(-3.08, 0.18, 1.15),
+                    new THREE.Vector3(-2.92, 0.18, 0.35),
+                    new THREE.Vector3(-2.75, 0.18, -0.15),
                 ]),
                 color: 0x0284c7,
             },
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(2.3, 0.18, -2.48),
-                    new THREE.Vector3(1.68, 0.94, -2.38),
-                    new THREE.Vector3(0.25, 0.96, -2.25),
-                    new THREE.Vector3(-1.18, 0.94, -2.12),
-                    new THREE.Vector3(-1.35, 0.18, -1.4),
-                    new THREE.Vector3(-1.48, 0.18, -0.45),
+                    new THREE.Vector3(2.25, 0.18, -2.55),
+                    new THREE.Vector3(1.52, 0.94, -2.42),
+                    new THREE.Vector3(-0.13, 0.96, -2.25),
+                    new THREE.Vector3(-1.72, 0.94, -2.08),
+                    new THREE.Vector3(-1.78, 0.18, -1.35),
+                    new THREE.Vector3(-1.85, 0.18, -0.45),
                 ]),
                 color: 0xe11d48,
             },
@@ -558,7 +577,7 @@ export function PixelParkingMap3D() {
                     '#d99b26',
                     2.75,
                 ),
-                pos: [-2.65, 1.85, -3.2] as [number, number, number],
+                pos: [-3.1, 1.85, -3.2] as [number, number, number],
             },
             {
                 ...createCrispLabel(
@@ -569,7 +588,7 @@ export function PixelParkingMap3D() {
                     '#1b222c',
                     2.85,
                 ),
-                pos: [-2.35, 2.45, -0.35] as [number, number, number],
+                pos: [-2.75, 2.45, -0.35] as [number, number, number],
             },
             {
                 ...createCrispLabel(
@@ -580,7 +599,7 @@ export function PixelParkingMap3D() {
                     '#0284c7',
                     2.55,
                 ),
-                pos: [-3.1, 1.5, 2.45] as [number, number, number],
+                pos: [-3.35, 1.5, 2.45] as [number, number, number],
             },
             {
                 ...createCrispLabel(
@@ -595,7 +614,7 @@ export function PixelParkingMap3D() {
             },
             {
                 ...createCrispLabel('Cầu vượt đi bộ', null, '#eef4fd', '#0b58c8', '#0b58c8', 1.85),
-                pos: [0.25, 1.38, -2.25] as [number, number, number],
+                pos: [-0.13, 1.38, -2.25] as [number, number, number],
             },
             {
                 ...createCrispLabel('Đ. Nguyễn Văn Cừ', null, '#1b222c', '#faf6ee', '#1b222c', 2.0),
