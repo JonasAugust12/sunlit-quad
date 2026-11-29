@@ -248,7 +248,7 @@ export function GraduationInvitation({
         setTimeout(() => {
             setInterlude(false);
             setShowContent(true);
-        }, 3850);
+        }, 4450);
     };
 
     const toggleAudio = () => {
@@ -298,13 +298,27 @@ export function GraduationInvitation({
                         <PixelSparkle />
                     </div>
 
-                    <div className="relative inline-flex animate-[saltmarshEnter_0.55s_0.1s_ease_both] items-center justify-center">
-                        <div className="relative flex items-center gap-2.5 border-y-2 border-[#F4BD3E] bg-[#B9292F] px-7 py-2 text-[#FAF6EE] shadow-[0_12px_28px_rgba(185,41,47,0.45),4px_4px_0_#1B222C] sm:px-9 sm:py-2.5">
-                            <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
-                            <span className="font-serif text-[24px] tracking-[0.12em] text-[#FAF6EE] sm:text-[30px]">
-                                {UI_COPY.sh}
-                            </span>
-                            <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
+                    <div className="relative inline-flex animate-[saltmarshEnter_0.55s_0.1s_ease_both] items-center justify-center drop-shadow-[0_12px_24px_rgba(185,41,47,0.42)]">
+                        <div
+                            className="bg-[#F4BD3E] p-[3px]"
+                            style={{
+                                clipPath:
+                                    'polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%)',
+                            }}
+                        >
+                            <div
+                                className="flex items-center gap-2.5 bg-[#B9292F] px-9 py-2 text-[#FAF6EE] sm:px-11 sm:py-2.5"
+                                style={{
+                                    clipPath:
+                                        'polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%)',
+                                }}
+                            >
+                                <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
+                                <span className="font-serif text-[24px] tracking-[0.12em] text-[#FAF6EE] sm:text-[30px]">
+                                    {UI_COPY.sh}
+                                </span>
+                                <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
+                            </div>
                         </div>
                     </div>
                 </div>

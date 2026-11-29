@@ -565,7 +565,7 @@ export function GraduationBackdrop3D() {
 
         let grandBurstTimer = 0;
         const onCelebrationBurst = () => {
-            grandBurstTimer = 2.0;
+            grandBurstTimer = 2.65;
             tossActive = true;
             tossElapsed = 0;
             tossCaps.forEach((tc) => {
@@ -709,19 +709,26 @@ export function GraduationBackdrop3D() {
                     grandBurstTimer = Math.max(0, grandBurstTimer - dt);
                 }
 
-                students.forEach((st) => {
+                students.forEach((st, idx) => {
                     if (!st.group.visible) return;
+                    const baseY = mode === 'mobile' ? st.mobilePos.y : st.desktopPos.y;
                     st.waveArmPivot.rotation.z =
                         st.side * (2.56 + Math.sin(elapsed * 2.9 + st.phase) * 0.22);
                     st.headPivot.rotation.x = -0.38 + Math.sin(elapsed * 1.1 + st.phase) * 0.045;
                     st.headPivot.rotation.y =
                         st.headYaw + Math.sin(elapsed * 0.85 + st.phase) * 0.16;
                     if (grandBurstTimer > 0) {
-                        const bt = 2.0 - grandBurstTimer;
-                        const lift = 4.6 * bt - 2.3 * bt * bt;
+                        const bt = 2.65 - grandBurstTimer;
+                        const jumpDelay = (idx % 7) * 0.09;
+                        const jt = Math.max(0, bt - jumpDelay);
+                        const jumpArc = Math.abs(Math.sin(jt * (4.8 + (idx % 3) * 0.65)));
+                        st.group.position.y = baseY + jumpArc * (0.28 + (idx % 4) * 0.05);
+                        const capT = Math.max(0, bt - (idx % 5) * 0.06);
+                        const lift = 4.5 * capT - 2.0 * capT * capT;
                         st.capPivot.position.y = 0.94 + Math.max(0, lift);
-                        st.capPivot.rotation.set(bt * 5.2, bt * 3.8, bt * 2.1);
+                        st.capPivot.rotation.set(capT * 5.2, capT * 3.8, capT * 2.1);
                     } else {
+                        st.group.position.y = baseY;
                         const tossCycle = (elapsed + st.tossDelay) % st.tossPeriod;
                         if (tossCycle < 1.55) {
                             const lift = 4.0 * tossCycle - 2.55 * tossCycle * tossCycle;
