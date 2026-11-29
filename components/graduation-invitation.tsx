@@ -249,8 +249,8 @@ export function GraduationInvitation({
                     <article className="sm-card p-5 sm:p-9">
                         <div className="grid items-stretch gap-7 lg:grid-cols-12 lg:gap-10">
                             <div className="order-1 flex flex-col lg:order-2 lg:col-span-5">
-                                <div className="sm-surface flex h-full flex-col justify-between p-4 sm:p-5">
-                                    <div className="group relative h-44 w-full overflow-hidden rounded-[8px] sm:h-52">
+                                <div className="sm-surface flex h-full flex-col gap-4 p-4 sm:p-5">
+                                    <div className="group relative h-48 w-full overflow-hidden rounded-[8px] sm:h-56 lg:min-h-[260px] lg:flex-1">
                                         <img
                                             src="/images/campus.jpg"
                                             alt={EVENT_INFO.venueName}
@@ -259,7 +259,7 @@ export function GraduationInvitation({
                                     </div>
 
                                     {isGroup ? (
-                                        <div className="mt-4 overflow-hidden rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] p-2">
+                                        <div className="overflow-hidden rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] p-2">
                                             <img
                                                 src="/mascots/archery-squad.webp"
                                                 alt={guestName}
@@ -267,7 +267,7 @@ export function GraduationInvitation({
                                             />
                                         </div>
                                     ) : (
-                                        <div className="mt-4 flex items-center justify-between rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] px-4 py-2.5">
+                                        <div className="flex items-center justify-between rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] px-4 py-3">
                                             <div className="flex items-center gap-3 text-left">
                                                 <img
                                                     src="/images/hcmus-logo.png"

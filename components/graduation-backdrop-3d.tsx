@@ -365,7 +365,8 @@ export function GraduationBackdrop3D() {
                 .split(/\s+/)
                 .pop()
                 ?.toUpperCase() ?? '';
-        const customSash = createGraduationSash(`${name} · ${school}`, 0.92);
+        const customSashTop = createGraduationSash(`${name} · ${school}`, 0.85);
+        const customSashBottom = createGraduationSash(`${name} · ${school}`, 0.96);
 
         const props: Array<{
             obj: THREE.Object3D;
@@ -375,60 +376,102 @@ export function GraduationBackdrop3D() {
             spin: [number, number, number];
         }> = [
             {
-                obj: createGraduationBear(0.95),
-                base: [-5.3, 1.9, -0.9],
+                obj: createGraduationBear(0.98),
+                base: [-6.1, 2.3, -0.7],
                 speed: 0.9,
                 phase: 0.3,
                 spin: [0.06, 0.25, 0.05],
             },
             {
-                obj: createGraduationBouquet(0.95),
-                base: [5.3, 1.7, -0.8],
+                obj: createGraduationBear(0.84),
+                base: [6.4, -0.2, -1.2],
+                speed: 0.95,
+                phase: 2.4,
+                spin: [0.05, -0.22, 0.04],
+            },
+            {
+                obj: createGraduationBouquet(0.98),
+                base: [6.1, 2.3, -0.7],
                 speed: 0.85,
                 phase: 1.7,
                 spin: [0.08, -0.22, 0.07],
             },
             {
-                obj: createLaurelWreath(1.05),
-                base: [-5.0, -1.9, -1.1],
+                obj: createGraduationBouquet(0.82),
+                base: [-6.4, -0.1, -1.3],
+                speed: 0.92,
+                phase: 3.1,
+                spin: [0.07, 0.2, -0.05],
+            },
+            {
+                obj: createLaurelWreath(1.08),
+                base: [-5.8, -2.3, -0.9],
                 speed: 0.95,
                 phase: 2.8,
                 spin: [0.08, 0.24, -0.06],
             },
             {
-                obj: customSash.mesh,
-                base: [5.1, -1.8, -0.9],
+                obj: createLaurelWreath(0.88),
+                base: [3.6, 3.0, -1.8],
+                speed: 0.88,
+                phase: 0.8,
+                spin: [-0.07, 0.2, 0.08],
+            },
+            {
+                obj: customSashBottom.mesh,
+                base: [5.9, -2.2, -0.8],
                 speed: 0.8,
                 phase: 4.0,
                 spin: [0.06, 0.18, 0.05],
             },
             {
-                obj: createGraduationCap(0.9),
-                base: [-3.1, 2.7, -1.6],
+                obj: customSashTop.mesh,
+                base: [-3.6, -3.0, -1.9],
+                speed: 0.84,
+                phase: 1.5,
+                spin: [-0.05, -0.16, 0.04],
+            },
+            {
+                obj: createGraduationCap(0.95),
+                base: [-3.4, 2.9, -1.5],
                 speed: 1.0,
                 phase: 0.9,
                 spin: [0.14, 0.26, 0.08],
             },
             {
-                obj: createDiplomaScroll(0.9),
-                base: [3.2, 2.6, -1.5],
+                obj: createGraduationCap(0.82),
+                base: [7.1, 0.9, -1.6],
+                speed: 1.08,
+                phase: 2.9,
+                spin: [0.12, -0.24, 0.09],
+            },
+            {
+                obj: createDiplomaScroll(0.92),
+                base: [1.9, 2.9, -1.7],
                 speed: 0.9,
                 phase: 2.2,
                 spin: [0.16, 0.2, -0.14],
             },
             {
-                obj: createGraduationCap(0.78),
-                base: [2.8, -2.7, -1.8],
+                obj: createDiplomaScroll(0.84),
+                base: [-7.0, 0.9, -1.6],
+                speed: 0.96,
+                phase: 1.1,
+                spin: [-0.14, 0.18, 0.16],
+            },
+            {
+                obj: createGraduationCap(0.8),
+                base: [2.4, -2.9, -1.7],
                 speed: 1.05,
                 phase: 3.5,
                 spin: [0.1, -0.24, 0.1],
             },
             {
                 obj: createDiplomaScroll(0.8),
-                base: [-2.9, -2.6, -1.7],
-                speed: 0.95,
-                phase: 1.1,
-                spin: [-0.14, 0.18, 0.16],
+                base: [-1.8, -2.8, -1.8],
+                speed: 0.92,
+                phase: 4.4,
+                spin: [0.12, 0.22, -0.12],
             },
         ];
 
@@ -437,7 +480,7 @@ export function GraduationBackdrop3D() {
             world.add(p.obj);
         }
 
-        const COUNT = 120;
+        const COUNT = 210;
         const pos = new Float32Array(COUNT * 3);
         const col = new Float32Array(COUNT * 3);
         const palette = [
@@ -523,7 +566,8 @@ export function GraduationBackdrop3D() {
             mq.removeEventListener('change', onMq);
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('resize', onResize);
-            customSash.tex.dispose();
+            customSashTop.tex.dispose();
+            customSashBottom.tex.dispose();
             ptGeo.dispose();
             ptMat.dispose();
             renderer.dispose();
