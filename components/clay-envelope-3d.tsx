@@ -51,31 +51,31 @@ function createCardTexture(guestName: string): THREE.CanvasTexture {
     ctx.lineWidth = 3;
     ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-    ctx.fillStyle = '#B4532A';
-    ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillStyle = '#0B58C8';
+    ctx.font = '700 18px "Chakra Petch", "Segoe UI", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(UI_COPY.cb1, 384, 92);
 
-    ctx.fillStyle = '#211C17';
-    ctx.font = '500 48px Fraunces, Georgia, serif';
+    ctx.fillStyle = '#1B222C';
+    ctx.font = '700 44px "Chakra Petch", "Segoe UI", system-ui, sans-serif';
     ctx.fillText(UI_COPY.ct, 384, 174);
 
-    ctx.fillStyle = '#B4532A';
+    ctx.fillStyle = '#0B58C8';
     if (guestName.length > 18) {
-        ctx.font = '500 28px Fraunces, Georgia, serif';
+        ctx.font = '600 28px "Chakra Petch", "Segoe UI", system-ui, sans-serif';
         ctx.fillText(UI_COPY.ci.trim(), 384, 232);
         ctx.fillText(guestName, 384, 268);
     } else {
-        ctx.font = '500 36px Fraunces, Georgia, serif';
+        ctx.font = '600 34px "Chakra Petch", "Segoe UI", system-ui, sans-serif';
         ctx.fillText(`${UI_COPY.ci}${guestName}`, 384, 250);
     }
 
-    ctx.fillStyle = 'rgba(33, 28, 23, 0.25)';
+    ctx.fillStyle = 'rgba(11, 88, 200, 0.28)';
     ctx.fillRect(344, 306, 80, 2);
 
-    ctx.fillStyle = '#665C51';
-    ctx.font = '500 22px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillStyle = '#525D6D';
+    ctx.font = '600 21px "Chakra Petch", "Segoe UI", system-ui, sans-serif';
     ctx.fillText(UI_COPY.ce, 384, 362);
     ctx.fillText(UI_COPY.cv, 384, 404);
 
