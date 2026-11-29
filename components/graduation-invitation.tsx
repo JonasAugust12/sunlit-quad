@@ -149,6 +149,7 @@ export function GraduationInvitation({
     selfPronoun?: string;
 }) {
     const [opened, setOpened] = useState(false);
+    const [interlude, setInterlude] = useState(false);
     const [showContent, setShowContent] = useState(false);
     const [playing, setPlaying] = useState(false);
     const [isMobile] = useState(() =>
@@ -240,7 +241,14 @@ export function GraduationInvitation({
                 .then(() => setPlaying(true))
                 .catch(() => setPlaying(false));
         }
-        setTimeout(() => setShowContent(true), 1250);
+        setTimeout(() => {
+            setInterlude(true);
+            window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
+        }, 850);
+        setTimeout(() => {
+            setInterlude(false);
+            setShowContent(true);
+        }, 2850);
     };
 
     const toggleAudio = () => {
@@ -280,7 +288,17 @@ export function GraduationInvitation({
                 aria-hidden="true"
             />
 
-            {!showContent ? (
+            {interlude ? (
+                <div className="pointer-events-none relative z-20 flex min-h-[75dvh] w-full flex-col items-center justify-start pt-10 text-center">
+                    <div className="pixel-surface inline-flex animate-[saltmarshEnter_0.45s_ease_both] items-center gap-2.5 rounded-full px-5 py-2 shadow-lg">
+                        <PixelCapOrnament />
+                        <span className="font-serif text-[22px] tracking-wide text-[#0B58C8] sm:text-[26px]">
+                            {UI_COPY.cb1}
+                        </span>
+                        <PixelSparkle />
+                    </div>
+                </div>
+            ) : !showContent ? (
                 <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center lg:max-w-[620px] xl:max-w-[700px] 2xl:max-w-[760px]">
                     <PixelSpeakerButton
                         playing={playing}

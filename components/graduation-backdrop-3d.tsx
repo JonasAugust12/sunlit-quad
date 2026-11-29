@@ -275,10 +275,10 @@ export function GraduationBackdrop3D() {
         const skinPalette = [0xf4cfb4, 0xedc2a3, 0xf6d5bd, 0xe6b898];
         const hairPalette = [0x1e1a18, 0x2c221e, 0x161414, 0x241c18];
         const rowZDesktop = [-1.55, -2.0, -2.45, -2.9, -3.35];
-        const rowZMobile = [-1.55, -1.9, -2.25, -2.6, -2.95];
+        const rowZMobile = [-1.45, -1.85, -2.25, -2.65, -3.05];
         const desktopRows = 5;
         const desktopPerRow = 14;
-        const mobileCols = [4, 5, 6, 7, 8, 9];
+        const mobileCols = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
         let cumulativeTossDelay = 0;
         const studentConfigs = Array.from({ length: desktopRows * desktopPerRow }, (_, idx) => {
@@ -290,7 +290,7 @@ export function GraduationBackdrop3D() {
             const mColIdx = mobileCols.indexOf(col);
             const mobileVisible = mColIdx !== -1;
             const xMobile = mobileVisible
-                ? -2.15 + mColIdx * 0.82 + (row % 2) * 0.24 + (Math.random() - 0.5) * 0.1
+                ? -2.65 + mColIdx * 0.62 + (row % 2) * 0.22 + (Math.random() - 0.5) * 0.1
                 : 0;
             const zMobile = rowZMobile[row] + (Math.random() - 0.5) * 0.1;
 
@@ -563,10 +563,25 @@ export function GraduationBackdrop3D() {
             applyResponsiveScene(getSceneMode(w));
         };
 
+        let grandBurstTimer = 0;
+        const onCelebrationBurst = () => {
+            grandBurstTimer = 2.0;
+            tossActive = true;
+            tossElapsed = 0;
+            tossCaps.forEach((tc) => {
+                tc.group.visible = true;
+            });
+            confettiState.forEach((cf) => {
+                cf.burstY = -0.7;
+                cf.burstVy = 3.8 + Math.random() * 3.0;
+            });
+        };
+
         window.addEventListener('pointermove', onPointerMove, { passive: true });
         window.addEventListener('pointerdown', onPointerDown, { passive: true });
         window.addEventListener('pointerup', onPointerUp, { passive: true });
         window.addEventListener('resize', onResize);
+        window.addEventListener('hcmus-celebration-burst', onCelebrationBurst);
 
         let raf = 0;
         const clock = new THREE.Clock();
@@ -690,6 +705,10 @@ export function GraduationBackdrop3D() {
                     bb.mesh.rotation.y = elapsed * 0.25 + bb.phase;
                 });
 
+                if (grandBurstTimer > 0) {
+                    grandBurstTimer = Math.max(0, grandBurstTimer - dt);
+                }
+
                 students.forEach((st) => {
                     if (!st.group.visible) return;
                     st.waveArmPivot.rotation.z =
@@ -697,14 +716,25 @@ export function GraduationBackdrop3D() {
                     st.headPivot.rotation.x = -0.38 + Math.sin(elapsed * 1.1 + st.phase) * 0.045;
                     st.headPivot.rotation.y =
                         st.headYaw + Math.sin(elapsed * 0.85 + st.phase) * 0.16;
-                    const tossCycle = (elapsed + st.tossDelay) % st.tossPeriod;
-                    if (tossCycle < 1.55) {
-                        const lift = 4.0 * tossCycle - 2.55 * tossCycle * tossCycle;
+                    if (grandBurstTimer > 0) {
+                        const bt = 2.0 - grandBurstTimer;
+                        const lift = 4.6 * bt - 2.3 * bt * bt;
                         st.capPivot.position.y = 0.94 + Math.max(0, lift);
-                        st.capPivot.rotation.set(tossCycle * 4.4, tossCycle * 3.2, tossCycle * 1.7);
+                        st.capPivot.rotation.set(bt * 5.2, bt * 3.8, bt * 2.1);
                     } else {
-                        st.capPivot.position.y = 0.94;
-                        st.capPivot.rotation.set(0, 0, 0);
+                        const tossCycle = (elapsed + st.tossDelay) % st.tossPeriod;
+                        if (tossCycle < 1.55) {
+                            const lift = 4.0 * tossCycle - 2.55 * tossCycle * tossCycle;
+                            st.capPivot.position.y = 0.94 + Math.max(0, lift);
+                            st.capPivot.rotation.set(
+                                tossCycle * 4.4,
+                                tossCycle * 3.2,
+                                tossCycle * 1.7,
+                            );
+                        } else {
+                            st.capPivot.position.y = 0.94;
+                            st.capPivot.rotation.set(0, 0, 0);
+                        }
                     }
                 });
 
@@ -815,6 +845,7 @@ export function GraduationBackdrop3D() {
             window.removeEventListener('pointerdown', onPointerDown);
             window.removeEventListener('pointerup', onPointerUp);
             window.removeEventListener('resize', onResize);
+            window.removeEventListener('hcmus-celebration-burst', onCelebrationBurst);
 
             skyTex.dispose();
             facadeTileTex.dispose();
