@@ -274,7 +274,9 @@ export function GraduationBackdrop3D() {
         });
 
         const skinPalette = [0xf4cfb4, 0xedc2a3, 0xf6d5bd, 0xe6b898];
-        const hairPalette = [0x1e1a18, 0x2c221e, 0x161414, 0x241c18];
+        const hairPalette = [0x181515, 0x2c201b, 0x4d3224, 0x6b4c3b];
+        const hairStyles = ['short', 'side-part', 'long', 'ponytail', 'bob'] as const;
+        const handProps = ['none', 'none', 'diploma', 'flower'] as const;
         const rowZDesktop = [-1.55, -2.0, -2.45, -2.9, -3.35];
         const rowZMobile = [-1.45, -1.85, -2.25, -2.65, -3.05];
         const desktopRows = 5;
@@ -296,10 +298,18 @@ export function GraduationBackdrop3D() {
             const zMobile = rowZMobile[row] + (Math.random() - 0.5) * 0.1;
 
             cumulativeTossDelay += 0.5 + Math.random() * 0.5;
+            const hairStyle = hairStyles[(idx * 3 + row) % hairStyles.length];
+            const isFemale =
+                hairStyle === 'long' || hairStyle === 'ponytail' || hairStyle === 'bob';
 
             return {
                 skinColor: skinPalette[idx % skinPalette.length],
                 hairColor: hairPalette[(idx + row) % hairPalette.length],
+                hairStyle,
+                hasGlasses: idx % 3 === 1,
+                hasBlush: isFemale || idx % 5 === 0,
+                handProp: handProps[(idx + row) % handProps.length],
+                heightScale: 0.93 + ((idx * 7) % 15) * 0.01,
                 mirrorWave: (idx + row) % 2 === 1,
                 desktopPos: new THREE.Vector3(xDesktop, -1.5, zDesktop),
                 mobilePos: new THREE.Vector3(xMobile, -1.52, zMobile),
@@ -316,8 +326,12 @@ export function GraduationBackdrop3D() {
             const s = createGradStudent({
                 skinColor: cfg.skinColor,
                 hairColor: cfg.hairColor,
+                hairStyle: cfg.hairStyle,
+                hasGlasses: cfg.hasGlasses,
+                hasBlush: cfg.hasBlush,
+                handProp: cfg.handProp,
                 mirrorWave: cfg.mirrorWave,
-                scale: 1.05,
+                scale: 1.05 * cfg.heightScale,
             });
             s.group.rotation.y = cfg.yaw;
             worldGroup.add(s.group);
@@ -436,7 +450,7 @@ export function GraduationBackdrop3D() {
                 students.forEach((st) => {
                     st.group.visible = st.mobileVisible;
                     st.group.position.copy(st.mobilePos);
-                    st.group.scale.setScalar(0.84);
+                    st.group.scale.setScalar(0.84 * st.heightScale);
                 });
                 itBadge.mesh.position.set(-0.65, -0.15, -2.05);
                 itBadge.mesh.scale.setScalar(0.75);
@@ -468,7 +482,7 @@ export function GraduationBackdrop3D() {
                 students.forEach((st) => {
                     st.group.visible = true;
                     st.group.position.copy(st.desktopPos);
-                    st.group.scale.setScalar(0.96);
+                    st.group.scale.setScalar(0.96 * st.heightScale);
                 });
                 itBadge.mesh.position.set(-1.25, -0.05, -2.2);
                 itBadge.mesh.scale.setScalar(0.88);
@@ -500,7 +514,7 @@ export function GraduationBackdrop3D() {
                 students.forEach((st) => {
                     st.group.visible = true;
                     st.group.position.copy(st.desktopPos);
-                    st.group.scale.setScalar(1.05);
+                    st.group.scale.setScalar(1.05 * st.heightScale);
                 });
                 itBadge.mesh.position.set(-1.25, 0.05, -2.2);
                 itBadge.mesh.scale.setScalar(0.95);

@@ -722,6 +722,10 @@ export function createBubbleOrb(radius = 0.24, tint = 0xdff2ff) {
 export function createGradStudent(options: {
     skinColor: number;
     hairColor: number;
+    hairStyle?: 'short' | 'side-part' | 'long' | 'ponytail' | 'bob';
+    hasGlasses?: boolean;
+    hasBlush?: boolean;
+    handProp?: 'none' | 'diploma' | 'flower';
     scale?: number;
     mirrorWave?: boolean;
 }) {
@@ -756,13 +760,37 @@ export function createGradStudent(options: {
         roughness: 0.5,
         flatShading: true,
     });
+    const blushMat = new THREE.MeshStandardMaterial({
+        color: 0xf29494,
+        roughness: 0.8,
+        flatShading: true,
+    });
+    const paperMat = new THREE.MeshStandardMaterial({
+        color: 0xfbf4e4,
+        roughness: 0.72,
+        flatShading: true,
+    });
+    const flowerMat = new THREE.MeshStandardMaterial({
+        color: 0xf4bd3e,
+        roughness: 0.6,
+        flatShading: true,
+    });
+    const stemMat = new THREE.MeshStandardMaterial({
+        color: 0x459449,
+        roughness: 0.75,
+        flatShading: true,
+    });
 
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.48, 0.2), gownMat);
+    const hairStyle = options.hairStyle ?? 'short';
+    const isLongHair = hairStyle === 'long' || hairStyle === 'ponytail' || hairStyle === 'bob';
+    const torsoW = isLongHair ? 0.29 : 0.33;
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, 0.48, 0.2), gownMat);
     torso.position.y = 0.4;
     torso.castShadow = true;
     student.add(torso);
 
-    const collar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.09, 0.22), redStoleMat);
+    const collar = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.02, 0.09, 0.22), redStoleMat);
     collar.position.y = 0.61;
     student.add(collar);
 
@@ -805,12 +833,68 @@ export function createGradStudent(options: {
     hairTop.position.set(0, 0.23, 0);
     headPivot.add(hairTop);
 
+    if (hairStyle === 'side-part') {
+        const bang = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.05), hairMat);
+        bang.position.set(-0.04, 0.2, 0.125);
+        bang.rotation.z = 0.15;
+        headPivot.add(bang);
+    } else if (hairStyle === 'long') {
+        const longBack = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.1), hairMat);
+        longBack.position.set(0, -0.02, -0.1);
+        headPivot.add(longBack);
+        const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.12), hairMat);
+        sideL.position.set(-0.13, 0.04, 0.02);
+        headPivot.add(sideL);
+        const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.12), hairMat);
+        sideR.position.set(0.13, 0.04, 0.02);
+        headPivot.add(sideR);
+    } else if (hairStyle === 'bob') {
+        const bobBack = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.11), hairMat);
+        bobBack.position.set(0, 0.05, -0.095);
+        headPivot.add(bobBack);
+        const bobL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.12), hairMat);
+        bobL.position.set(-0.13, 0.08, 0.03);
+        headPivot.add(bobL);
+        const bobR = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.12), hairMat);
+        bobR.position.set(0.13, 0.08, 0.03);
+        headPivot.add(bobR);
+    } else if (hairStyle === 'ponytail') {
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.26, 0.1), hairMat);
+        tail.position.set(0, 0.04, -0.16);
+        tail.rotation.x = 0.25;
+        headPivot.add(tail);
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.04, 0.11), redStoleMat);
+        tie.position.set(0, 0.15, -0.14);
+        headPivot.add(tie);
+    }
+
     const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.02), eyeMat);
     eyeL.position.set(-0.055, 0.13, 0.122);
     headPivot.add(eyeL);
     const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.02), eyeMat);
     eyeR.position.set(0.055, 0.13, 0.122);
     headPivot.add(eyeR);
+
+    if (options.hasBlush) {
+        const blushL = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.025, 0.015), blushMat);
+        blushL.position.set(-0.08, 0.085, 0.12);
+        headPivot.add(blushL);
+        const blushR = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.025, 0.015), blushMat);
+        blushR.position.set(0.08, 0.085, 0.12);
+        headPivot.add(blushR);
+    }
+
+    if (options.hasGlasses) {
+        const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.06, 0.02), eyeMat);
+        frameL.position.set(-0.058, 0.13, 0.132);
+        headPivot.add(frameL);
+        const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.06, 0.02), eyeMat);
+        frameR.position.set(0.058, 0.13, 0.132);
+        headPivot.add(frameR);
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.018, 0.02), eyeMat);
+        bridge.position.set(0, 0.135, 0.132);
+        headPivot.add(bridge);
+    }
 
     const capPivot = new THREE.Group();
     capPivot.position.set(0, 0.94, 0.05);
@@ -856,6 +940,25 @@ export function createGradStudent(options: {
     const restHand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), skinMat);
     restHand.position.set(-side * 0.23, 0.27, 0);
     student.add(restHand);
+
+    if (options.handProp === 'diploma') {
+        const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.24, 8), paperMat);
+        roll.rotation.x = Math.PI / 2;
+        roll.position.set(-side * 0.23, 0.27, 0.1);
+        student.add(roll);
+        const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.05, 8), redStoleMat);
+        rib.rotation.x = Math.PI / 2;
+        rib.position.set(-side * 0.23, 0.27, 0.1);
+        student.add(rib);
+    } else if (options.handProp === 'flower') {
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.2, 0.03), stemMat);
+        stem.position.set(-side * 0.23, 0.34, 0.06);
+        stem.rotation.x = 0.25;
+        student.add(stem);
+        const bloom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.065, 0), flowerMat);
+        bloom.position.set(-side * 0.23, 0.44, 0.1);
+        student.add(bloom);
+    }
 
     student.scale.setScalar(options.scale ?? 1);
     return { group: student, waveArmPivot, headPivot, capPivot, side };
