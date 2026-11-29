@@ -2,580 +2,752 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPixelatedPass } from 'three/examples/jsm/postprocessing/RenderPixelatedPass.js';
 import { UI_COPY } from '@/lib/guests';
 
-function createGraduationCap(scale = 1) {
+function createSunsetSkyTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 4;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#231c3d');
+        grad.addColorStop(0.28, '#4a3568');
+        grad.addColorStop(0.56, '#8b527a');
+        grad.addColorStop(0.8, '#d98468');
+        grad.addColorStop(1, '#f3cca2');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+function createVoxelCap(scale = 1) {
     const cap = new THREE.Group();
-    const espressoMat = new THREE.MeshPhysicalMaterial({
-        color: 0x211c17,
-        roughness: 0.65,
-        metalness: 0,
-        sheen: 0.18,
-        sheenColor: new THREE.Color(0xf7f2ea),
+    const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x241e29,
+        roughness: 0.78,
+        flatShading: true,
     });
-    const terracottaMat = new THREE.MeshPhysicalMaterial({
-        color: 0xb4532a,
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf0b84d,
         roughness: 0.55,
-        metalness: 0,
-    });
-    const brassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd49b4b,
-        roughness: 0.45,
-        metalness: 0.12,
+        flatShading: true,
     });
 
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.2, 20), espressoMat);
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.42), darkMat);
     crown.position.y = -0.06;
     cap.add(crown);
 
-    const board = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.055, 0.68), espressoMat);
-    board.position.y = 0.06;
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.72), darkMat);
+    board.position.y = 0.07;
     board.rotation.y = Math.PI / 4;
     cap.add(board);
 
-    const button = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), brassMat);
-    button.position.y = 0.095;
+    const button = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.05, 0.09), goldMat);
+    button.position.y = 0.12;
     cap.add(button);
 
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), terracottaMat);
-    cord.position.set(0.28, -0.05, 0.28);
-    cord.rotation.z = -0.22;
+    const cord = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.04), goldMat);
+    cord.position.set(0.3, -0.04, 0.28);
+    cord.rotation.z = -0.2;
     cap.add(cord);
 
-    const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.14, 12), terracottaMat);
-    tassel.position.set(0.32, -0.22, 0.28);
+    const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.1), goldMat);
+    tassel.position.set(0.34, -0.24, 0.28);
     cap.add(tassel);
 
     cap.scale.setScalar(scale);
     return cap;
 }
 
-function createDiplomaScroll(scale = 1) {
+function createVoxelDiploma(scale = 1) {
     const scroll = new THREE.Group();
-    const sandMat = new THREE.MeshPhysicalMaterial({
-        color: 0xeee5d7,
-        roughness: 0.68,
-        sheen: 0.15,
+    const paperMat = new THREE.MeshStandardMaterial({
+        color: 0xf7ebd7,
+        roughness: 0.75,
+        flatShading: true,
     });
-    const ribbonMat = new THREE.MeshPhysicalMaterial({
-        color: 0xb4532a,
-        roughness: 0.55,
+    const ribbonMat = new THREE.MeshStandardMaterial({
+        color: 0xc94a38,
+        roughness: 0.6,
+        flatShading: true,
     });
 
-    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.72, 18), sandMat);
-    tube.rotation.z = Math.PI / 2;
-    scroll.add(tube);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.2, 0.2), paperMat);
+    scroll.add(body);
 
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.12, 18), ribbonMat);
-    band.rotation.z = Math.PI / 2;
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.24), ribbonMat);
     scroll.add(band);
+
+    const tieL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.06), ribbonMat);
+    tieL.position.set(-0.04, -0.16, 0.08);
+    tieL.rotation.z = 0.35;
+    scroll.add(tieL);
+
+    const tieR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.06), ribbonMat);
+    tieR.position.set(0.04, -0.16, 0.08);
+    tieR.rotation.z = -0.35;
+    scroll.add(tieR);
 
     scroll.scale.setScalar(scale);
     return scroll;
 }
 
-function createGraduationBear(scale = 1) {
-    const bear = new THREE.Group();
-    const furMat = new THREE.MeshPhysicalMaterial({
-        color: 0xc89d74,
-        roughness: 0.75,
-        sheen: 0.25,
+function createVoxelBookStack(scale = 1) {
+    const stack = new THREE.Group();
+    const pageMat = new THREE.MeshStandardMaterial({
+        color: 0xf5ead8,
+        roughness: 0.8,
+        flatShading: true,
     });
-    const muzzleMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf3e4d0,
-        roughness: 0.72,
-    });
-    const darkMat = new THREE.MeshPhysicalMaterial({
-        color: 0x211c17,
-        roughness: 0.45,
-    });
-    const gownMat = new THREE.MeshPhysicalMaterial({
-        color: 0x211c17,
-        roughness: 0.65,
-    });
-    const sashMat = new THREE.MeshPhysicalMaterial({
-        color: 0xb4532a,
-        roughness: 0.55,
+    const colors = [0x4c7c72, 0xc75c46, 0x5c5385];
+    const sizes: [number, number, number][] = [
+        [0.64, 0.13, 0.48],
+        [0.56, 0.12, 0.44],
+        [0.5, 0.11, 0.4],
+    ];
+    const offsets = [0, 0.13, 0.25];
+    const rotations = [0.06, -0.12, 0.18];
+
+    sizes.forEach(([w, h, d], idx) => {
+        const book = new THREE.Group();
+        const coverMat = new THREE.MeshStandardMaterial({
+            color: colors[idx],
+            roughness: 0.72,
+            flatShading: true,
+        });
+        const cover = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), coverMat);
+        book.add(cover);
+
+        const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.03, d - 0.06), pageMat);
+        pages.position.x = 0.03;
+        book.add(pages);
+
+        book.position.y = offsets[idx] - 0.1;
+        book.rotation.y = rotations[idx];
+        stack.add(book);
     });
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), furMat);
+    stack.scale.setScalar(scale);
+    return stack;
+}
+
+function createVoxelCoffeeMug(scale = 1) {
+    const mug = new THREE.Group();
+    const ceramicMat = new THREE.MeshStandardMaterial({
+        color: 0xf4e4d1,
+        roughness: 0.65,
+        flatShading: true,
+    });
+    const coffeeMat = new THREE.MeshStandardMaterial({
+        color: 0x3b261d,
+        roughness: 0.5,
+        flatShading: true,
+    });
+    const steamMat = new THREE.MeshStandardMaterial({
+        color: 0xfff5ea,
+        roughness: 0.85,
+        transparent: true,
+        opacity: 0.82,
+        flatShading: true,
+    });
+
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.36), ceramicMat);
+    mug.add(body);
+
+    const coffee = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.28), coffeeMat);
+    coffee.position.y = 0.18;
+    mug.add(coffee);
+
+    const handleTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 0.08), ceramicMat);
+    handleTop.position.set(0.22, 0.1, 0);
+    mug.add(handleTop);
+
+    const handleSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.08), ceramicMat);
+    handleSide.position.set(0.26, 0.0, 0);
+    mug.add(handleSide);
+
+    const handleBot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 0.08), ceramicMat);
+    handleBot.position.set(0.22, -0.1, 0);
+    mug.add(handleBot);
+
+    const steamPuffs: THREE.Mesh[] = [];
+    for (let i = 0; i < 3; i++) {
+        const puff = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), steamMat);
+        puff.position.set((i - 1) * 0.08, 0.3 + i * 0.12, 0);
+        mug.add(puff);
+        steamPuffs.push(puff);
+    }
+
+    mug.scale.setScalar(scale);
+    return { group: mug, steamPuffs };
+}
+
+function createVoxelBear(scale = 1) {
+    const bear = new THREE.Group();
+    const furMat = new THREE.MeshStandardMaterial({
+        color: 0xc99668,
+        roughness: 0.78,
+        flatShading: true,
+    });
+    const muzzleMat = new THREE.MeshStandardMaterial({
+        color: 0xf5e2cb,
+        roughness: 0.75,
+        flatShading: true,
+    });
+    const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x241e29,
+        roughness: 0.6,
+        flatShading: true,
+    });
+    const sashMat = new THREE.MeshStandardMaterial({
+        color: 0xc94a38,
+        roughness: 0.65,
+        flatShading: true,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf0b84d,
+        roughness: 0.55,
+        flatShading: true,
+    });
+
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.38), furMat);
     head.position.y = 0.22;
     bear.add(head);
 
-    const earGeo = new THREE.SphereGeometry(0.095, 14, 14);
-    const earL = new THREE.Mesh(earGeo, furMat);
-    earL.position.set(-0.21, 0.44, 0);
+    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
+    earL.position.set(-0.2, 0.42, 0);
     bear.add(earL);
 
-    const earR = new THREE.Mesh(earGeo, furMat);
-    earR.position.set(0.21, 0.44, 0);
+    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
+    earR.position.set(0.2, 0.42, 0);
     bear.add(earR);
 
-    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), muzzleMat);
-    muzzle.scale.set(1.1, 0.85, 0.8);
-    muzzle.position.set(0, 0.17, 0.23);
+    const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.1), muzzleMat);
+    muzzle.position.set(0, 0.16, 0.21);
     bear.add(muzzle);
 
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), darkMat);
-    nose.position.set(0, 0.2, 0.31);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.06), darkMat);
+    nose.position.set(0, 0.19, 0.26);
     bear.add(nose);
 
-    const eyeGeo = new THREE.SphereGeometry(0.028, 10, 10);
-    const eyeL = new THREE.Mesh(eyeGeo, darkMat);
-    eyeL.position.set(-0.095, 0.26, 0.25);
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
+    eyeL.position.set(-0.1, 0.25, 0.2);
     bear.add(eyeL);
 
-    const eyeR = new THREE.Mesh(eyeGeo, darkMat);
-    eyeR.position.set(0.095, 0.26, 0.25);
+    const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
+    eyeR.position.set(0.1, 0.25, 0.2);
     bear.add(eyeR);
 
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.36, 18), gownMat);
-    body.position.y = -0.15;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.3), darkMat);
+    body.position.y = -0.14;
     bear.add(body);
 
-    const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.24, 0.06), sashMat);
-    tie.position.set(0, -0.1, 0.21);
-    bear.add(tie);
+    const sash = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.36, 0.32), sashMat);
+    sash.position.set(0.04, -0.14, 0.01);
+    sash.rotation.z = -0.3;
+    bear.add(sash);
 
-    const miniCap = createGraduationCap(0.56);
-    miniCap.position.set(0, 0.5, 0);
-    miniCap.rotation.z = -0.12;
-    bear.add(miniCap);
+    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), darkMat);
+    capBoard.position.set(0, 0.43, 0);
+    capBoard.rotation.y = Math.PI / 4;
+    bear.add(capBoard);
+
+    const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.06), goldMat);
+    tassel.position.set(0.18, 0.34, 0.14);
+    bear.add(tassel);
 
     bear.scale.setScalar(scale);
     return bear;
 }
 
-function createGraduationBouquet(scale = 1) {
-    const bouquet = new THREE.Group();
-    const wrapMat = new THREE.MeshPhysicalMaterial({
-        color: 0xeee5d7,
-        roughness: 0.7,
-    });
-    const ribbonMat = new THREE.MeshPhysicalMaterial({
-        color: 0xb4532a,
-        roughness: 0.52,
-    });
-    const petalMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe8b64c,
-        roughness: 0.55,
-    });
-    const coreMat = new THREE.MeshPhysicalMaterial({
-        color: 0x4a3525,
-        roughness: 0.65,
-    });
-    const leafMat = new THREE.MeshPhysicalMaterial({
-        color: 0x739376,
-        roughness: 0.65,
-    });
-
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.56, 18), wrapMat);
-    cone.rotation.x = Math.PI;
-    cone.position.y = -0.14;
-    bouquet.add(cone);
-
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.03, 10, 20), ribbonMat);
-    band.rotation.x = Math.PI / 2;
-    band.position.y = -0.16;
-    bouquet.add(band);
-
-    const flowerOffsets: Array<[number, number, number]> = [
-        [0, 0.22, 0.04],
-        [-0.16, 0.14, 0.06],
-        [0.16, 0.14, -0.02],
-    ];
-    for (const [fx, fy, fz] of flowerOffsets) {
-        const flower = new THREE.Group();
-        const petalGeo = new THREE.SphereGeometry(0.06, 10, 10);
-        petalGeo.scale(1, 1.3, 0.5);
-        for (let i = 0; i < 6; i++) {
-            const a = (i / 6) * Math.PI * 2;
-            const p = new THREE.Mesh(petalGeo, petalMat);
-            p.position.set(Math.cos(a) * 0.08, Math.sin(a) * 0.08, 0);
-            p.rotation.z = a - Math.PI / 2;
-            flower.add(p);
-        }
-        const core = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), coreMat);
-        core.position.z = 0.02;
-        flower.add(core);
-        flower.position.set(fx, fy, fz);
-        bouquet.add(flower);
-    }
-
-    const leafGeo = new THREE.SphereGeometry(0.09, 10, 10);
-    leafGeo.scale(0.6, 1.4, 0.35);
-    const leafL = new THREE.Mesh(leafGeo, leafMat);
-    leafL.position.set(-0.22, 0.06, 0);
-    leafL.rotation.z = 0.6;
-    bouquet.add(leafL);
-
-    const leafR = new THREE.Mesh(leafGeo, leafMat);
-    leafR.position.set(0.22, 0.06, 0);
-    leafR.rotation.z = -0.6;
-    bouquet.add(leafR);
-
-    bouquet.scale.setScalar(scale);
-    return bouquet;
-}
-
-function createLaurelWreath(scale = 1) {
-    const wreath = new THREE.Group();
-    const goldMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd49b4b,
-        roughness: 0.42,
-        metalness: 0.15,
-    });
-    const leafGeo = new THREE.SphereGeometry(0.068, 10, 10);
-    leafGeo.scale(0.55, 1.35, 0.35);
-
-    const count = 14;
-    for (let i = 0; i < count; i++) {
-        const t = (i / (count - 1)) * Math.PI * 0.78 + Math.PI * 0.11;
-        const r = 0.34;
-
-        const leafL = new THREE.Mesh(leafGeo, goldMat);
-        leafL.position.set(-Math.sin(t) * r, -Math.cos(t) * r, 0);
-        leafL.rotation.z = -t + 0.35;
-        wreath.add(leafL);
-
-        const leafR = new THREE.Mesh(leafGeo, goldMat);
-        leafR.position.set(Math.sin(t) * r, -Math.cos(t) * r, 0);
-        leafR.rotation.z = t - 0.35;
-        wreath.add(leafR);
-    }
-
-    const tie = new THREE.Mesh(
-        new THREE.SphereGeometry(0.06, 12, 12),
-        new THREE.MeshPhysicalMaterial({ color: 0xb4532a, roughness: 0.5 }),
-    );
-    tie.position.set(0, -0.35, 0.02);
-    wreath.add(tie);
-
-    wreath.scale.setScalar(scale);
-    return wreath;
-}
-
-function createGraduationSash(label: string, scale = 1) {
+function createVoxelSash(scale = 1) {
+    const sash = new THREE.Group();
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 128;
-    const ctx = canvas.getContext('2d')!;
+    canvas.width = 128;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        ctx.fillStyle = '#c94a38';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = '#B4532A';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#f0b84d';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-    ctx.fillStyle = '#D49B4B';
-    ctx.fillRect(0, 12, canvas.width, 6);
-    ctx.fillRect(0, canvas.height - 18, canvas.width, 6);
-
-    ctx.fillStyle = '#F7F2EA';
-    ctx.font = '700 32px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, 256, 65);
-
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = '#fff5ea';
+        ctx.font = 'bold 34px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(UI_COPY.ht, 0, 0);
+        ctx.restore();
+    }
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
 
-    const sashMat = new THREE.MeshPhysicalMaterial({
+    const frontMat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.58,
-        sheen: 0.25,
+        roughness: 0.65,
+        flatShading: true,
     });
-    const edgeMat = new THREE.MeshPhysicalMaterial({
-        color: 0x913f1d,
-        roughness: 0.6,
+    const backMat = new THREE.MeshStandardMaterial({
+        color: 0xa3392a,
+        roughness: 0.7,
+        flatShading: true,
     });
 
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.34, 0.045), [
-        edgeMat,
-        edgeMat,
-        edgeMat,
-        edgeMat,
-        sashMat,
-        sashMat,
+    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.96, 0.04), [
+        backMat,
+        backMat,
+        backMat,
+        backMat,
+        frontMat,
+        backMat,
     ]);
-    mesh.rotation.z = -0.38;
-    mesh.scale.setScalar(scale);
-    return { mesh, tex };
+    ribbon.rotation.z = -0.35;
+    sash.add(ribbon);
+
+    sash.scale.setScalar(scale);
+    return { group: sash, tex };
+}
+
+function createVoxelSparkle(scale = 1) {
+    const sparkle = new THREE.Group();
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xffe082,
+        emissive: 0xffb347,
+        emissiveIntensity: 0.4,
+        roughness: 0.4,
+        flatShading: true,
+    });
+
+    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 0.08), goldMat);
+    sparkle.add(vBar);
+
+    const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.08), goldMat);
+    sparkle.add(hBar);
+
+    sparkle.scale.setScalar(scale);
+    return sparkle;
+}
+
+function createVoxelCloud(scale = 1) {
+    const cloud = new THREE.Group();
+    const cloudMat = new THREE.MeshStandardMaterial({
+        color: 0xf4c9b8,
+        emissive: 0x5c3d5e,
+        emissiveIntensity: 0.18,
+        roughness: 0.9,
+        flatShading: true,
+    });
+
+    const blocks: [number, number, number, number, number, number][] = [
+        [0, 0, 0, 1.1, 0.36, 0.48],
+        [-0.42, 0.14, 0.04, 0.6, 0.34, 0.42],
+        [0.4, 0.1, -0.04, 0.66, 0.3, 0.42],
+        [0.05, 0.24, 0, 0.56, 0.26, 0.38],
+    ];
+
+    blocks.forEach(([x, y, z, w, h, d]) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cloudMat);
+        mesh.position.set(x, y, z);
+        cloud.add(mesh);
+    });
+
+    cloud.scale.setScalar(scale);
+    return cloud;
 }
 
 export function GraduationBackdrop3D() {
-    const mountRef = useRef<HTMLDivElement>(null);
+    const mountRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
         const container = mountRef.current;
         if (!container) return;
 
-        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let noMotion = mq.matches;
-        const onMq = (e: MediaQueryListEvent) => {
-            noMotion = e.matches;
-        };
-        mq.addEventListener('change', onMq);
-
-        let renderer: THREE.WebGLRenderer;
-        try {
-            renderer = new THREE.WebGLRenderer({
-                alpha: true,
-                antialias: true,
-                powerPreference: 'high-performance',
-            });
-        } catch {
-            mq.removeEventListener('change', onMq);
-            return;
-        }
-
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        renderer.setPixelRatio(pixelRatio);
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.setClearColor(0x000000, 0);
-        container.appendChild(renderer.domElement);
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobile = window.innerWidth < 768;
 
         const scene = new THREE.Scene();
+        const skyTex = createSunsetSkyTexture();
+        scene.background = skyTex;
+
         const camera = new THREE.PerspectiveCamera(
             42,
-            container.clientWidth / Math.max(1, container.clientHeight),
+            window.innerWidth / window.innerHeight,
             0.1,
-            50,
+            100,
         );
-        camera.position.z = 10.2;
+        camera.position.set(0, 0.15, 7.6);
 
-        const hemi = new THREE.HemisphereLight(0xfffaf3, 0xd8cbb8, 1.5);
-        scene.add(hemi);
+        const renderer = new THREE.WebGLRenderer({
+            antialias: false,
+            powerPreference: 'high-performance',
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        container.appendChild(renderer.domElement);
 
-        const key = new THREE.DirectionalLight(0xfff7ec, 1.35);
-        key.position.set(-4, 5, 6);
-        scene.add(key);
+        const composer = new EffectComposer(renderer);
+        const pixelSize = isMobile ? 3 : 4;
+        const pixelPass = new RenderPixelatedPass(pixelSize, scene, camera, {
+            normalEdgeStrength: 0.35,
+            depthEdgeStrength: 0.45,
+        });
+        composer.addPass(pixelPass);
+        const outputPass = new OutputPass();
+        composer.addPass(outputPass);
 
-        const rim = new THREE.DirectionalLight(0xe08a5c, 0.55);
-        rim.position.set(5, -3, 4);
-        scene.add(rim);
+        scene.add(new THREE.AmbientLight(0xffe1c7, 1.15));
+        scene.add(new THREE.HemisphereLight(0xd2a8e6, 0x3b2a4a, 0.95));
 
-        const world = new THREE.Group();
-        scene.add(world);
+        const sunLight = new THREE.DirectionalLight(0xffb478, 1.75);
+        sunLight.position.set(5, 4, 5);
+        scene.add(sunLight);
 
-        const school = UI_COPY.mt.replace(/\s*\|\s*/, '').split(' ')[0] || '';
-        const name =
-            UI_COPY.cp
-                .replace(/[^A-ZÀ-Ỹa-zà-ỹ\s]/g, '')
-                .trim()
-                .split(/\s+/)
-                .pop()
-                ?.toUpperCase() ?? '';
-        const customSashTop = createGraduationSash(`${name} · ${school}`, 0.85);
-        const customSashBottom = createGraduationSash(`${name} · ${school}`, 0.96);
+        const twilightRim = new THREE.DirectionalLight(0x92a8ff, 0.7);
+        twilightRim.position.set(-5, 3, -3);
+        scene.add(twilightRim);
 
-        const props: Array<{
-            obj: THREE.Object3D;
-            base: [number, number, number];
+        const worldGroup = new THREE.Group();
+        scene.add(worldGroup);
+
+        const sashTop = createVoxelSash(isMobile ? 0.62 : 0.85);
+        const sashBot = createVoxelSash(isMobile ? 0.58 : 0.8);
+        const mugA = createVoxelCoffeeMug(isMobile ? 0.58 : 0.82);
+        const mugB = createVoxelCoffeeMug(isMobile ? 0.52 : 0.74);
+
+        const propDefs = [
+            {
+                mesh: createVoxelCap(isMobile ? 0.68 : 0.92),
+                pos: [-3.9, 2.2, -1.6] as [number, number, number],
+                rot: [0.22, -0.4, 0.12] as [number, number, number],
+                speed: 0.42,
+            },
+            {
+                mesh: createVoxelBear(isMobile ? 0.66 : 0.92),
+                pos: [4.1, 1.9, -1.8] as [number, number, number],
+                rot: [0.08, -0.35, -0.06] as [number, number, number],
+                speed: 0.48,
+            },
+            {
+                mesh: createVoxelBookStack(isMobile ? 0.64 : 0.88),
+                pos: [-4.4, 0.1, -2.0] as [number, number, number],
+                rot: [0.18, 0.5, -0.08] as [number, number, number],
+                speed: 0.38,
+            },
+            {
+                mesh: mugA.group,
+                pos: [4.5, -0.2, -1.9] as [number, number, number],
+                rot: [0.16, -0.55, 0.05] as [number, number, number],
+                speed: 0.45,
+            },
+            {
+                mesh: createVoxelDiploma(isMobile ? 0.64 : 0.88),
+                pos: [-3.6, -2.0, -1.8] as [number, number, number],
+                rot: [-0.15, 0.45, 0.28] as [number, number, number],
+                speed: 0.5,
+            },
+            {
+                mesh: sashTop.group,
+                pos: [3.7, -2.0, -1.7] as [number, number, number],
+                rot: [0.1, -0.25, -0.15] as [number, number, number],
+                speed: 0.44,
+            },
+            {
+                mesh: createVoxelCap(isMobile ? 0.55 : 0.78),
+                pos: [1.9, 2.7, -3.2] as [number, number, number],
+                rot: [0.2, 0.3, -0.1] as [number, number, number],
+                speed: 0.36,
+            },
+            {
+                mesh: createVoxelBookStack(isMobile ? 0.55 : 0.78),
+                pos: [-1.8, -2.6, -3.0] as [number, number, number],
+                rot: [0.14, -0.4, 0.12] as [number, number, number],
+                speed: 0.4,
+            },
+            {
+                mesh: createVoxelBear(isMobile ? 0.56 : 0.82),
+                pos: [-5.8, -1.1, -2.8] as [number, number, number],
+                rot: [0.06, 0.45, 0.05] as [number, number, number],
+                speed: 0.39,
+            },
+            {
+                mesh: createVoxelDiploma(isMobile ? 0.56 : 0.8),
+                pos: [5.9, 0.8, -2.9] as [number, number, number],
+                rot: [0.22, -0.5, -0.2] as [number, number, number],
+                speed: 0.46,
+            },
+            {
+                mesh: sashBot.group,
+                pos: [-5.6, 1.5, -3.1] as [number, number, number],
+                rot: [-0.08, 0.35, 0.15] as [number, number, number],
+                speed: 0.43,
+            },
+            {
+                mesh: mugB.group,
+                pos: [2.1, -2.7, -3.1] as [number, number, number],
+                rot: [0.2, 0.4, -0.06] as [number, number, number],
+                speed: 0.41,
+            },
+            {
+                mesh: createVoxelSparkle(isMobile ? 0.6 : 0.8),
+                pos: [-2.4, 2.5, -2.6] as [number, number, number],
+                rot: [0, 0.2, 0] as [number, number, number],
+                speed: 0.65,
+            },
+            {
+                mesh: createVoxelSparkle(isMobile ? 0.55 : 0.75),
+                pos: [2.6, 2.2, -2.5] as [number, number, number],
+                rot: [0, -0.3, 0.15] as [number, number, number],
+                speed: 0.6,
+            },
+        ];
+
+        const props = propDefs.map((p, idx) => {
+            p.mesh.position.set(...p.pos);
+            p.mesh.rotation.set(...p.rot);
+            worldGroup.add(p.mesh);
+            return {
+                mesh: p.mesh,
+                basePos: new THREE.Vector3(...p.pos),
+                baseRot: new THREE.Euler(...p.rot),
+                speed: p.speed,
+                phase: idx * 0.9,
+            };
+        });
+
+        const cloudDefs = [
+            { pos: [-5.5, 2.9, -5.8], scale: 1.15, speed: 0.14 },
+            { pos: [0.4, 3.3, -6.5], scale: 1.3, speed: 0.1 },
+            { pos: [5.4, 2.5, -5.4], scale: 1.05, speed: 0.16 },
+            { pos: [-3.2, -2.9, -6.0], scale: 1.1, speed: 0.12 },
+            { pos: [4.2, -3.1, -6.2], scale: 1.2, speed: 0.13 },
+        ];
+        const clouds = cloudDefs.map((c) => {
+            const mesh = createVoxelCloud(c.scale);
+            mesh.position.set(c.pos[0], c.pos[1], c.pos[2]);
+            worldGroup.add(mesh);
+            return { mesh, speed: c.speed, baseY: c.pos[1] };
+        });
+
+        const starGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
+        const starMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
+        const stars: { mesh: THREE.Mesh; phase: number; speed: number }[] = [];
+        for (let i = 0; i < 64; i++) {
+            const star = new THREE.Mesh(starGeo, starMat);
+            star.position.set(
+                (Math.random() - 0.5) * 18,
+                1.0 + Math.random() * 4.5,
+                -4.5 - Math.random() * 4.5,
+            );
+            worldGroup.add(star);
+            stars.push({
+                mesh: star,
+                phase: Math.random() * Math.PI * 2,
+                speed: 1.4 + Math.random() * 2.2,
+            });
+        }
+
+        const fireflyGeo = new THREE.BoxGeometry(0.055, 0.055, 0.055);
+        const fireflyColors = [0xffd27d, 0xff9e7d, 0xe4b8ff];
+        const fireflyMats = fireflyColors.map(
+            (color) =>
+                new THREE.MeshBasicMaterial({
+                    color,
+                }),
+        );
+        const fireflies: {
+            mesh: THREE.Mesh;
+            baseX: number;
+            baseY: number;
             speed: number;
             phase: number;
-            spin: [number, number, number];
-        }> = [
-            {
-                obj: createGraduationBear(0.98),
-                base: [-6.1, 2.3, -0.7],
-                speed: 0.9,
-                phase: 0.3,
-                spin: [0.06, 0.25, 0.05],
-            },
-            {
-                obj: createGraduationBear(0.84),
-                base: [6.4, -0.2, -1.2],
-                speed: 0.95,
-                phase: 2.4,
-                spin: [0.05, -0.22, 0.04],
-            },
-            {
-                obj: createGraduationBouquet(0.98),
-                base: [6.1, 2.3, -0.7],
-                speed: 0.85,
-                phase: 1.7,
-                spin: [0.08, -0.22, 0.07],
-            },
-            {
-                obj: createGraduationBouquet(0.82),
-                base: [-6.4, -0.1, -1.3],
-                speed: 0.92,
-                phase: 3.1,
-                spin: [0.07, 0.2, -0.05],
-            },
-            {
-                obj: createLaurelWreath(1.08),
-                base: [-5.8, -2.3, -0.9],
-                speed: 0.95,
-                phase: 2.8,
-                spin: [0.08, 0.24, -0.06],
-            },
-            {
-                obj: createLaurelWreath(0.88),
-                base: [3.6, 3.0, -1.8],
-                speed: 0.88,
-                phase: 0.8,
-                spin: [-0.07, 0.2, 0.08],
-            },
-            {
-                obj: customSashBottom.mesh,
-                base: [5.9, -2.2, -0.8],
-                speed: 0.8,
-                phase: 4.0,
-                spin: [0.06, 0.18, 0.05],
-            },
-            {
-                obj: customSashTop.mesh,
-                base: [-3.6, -3.0, -1.9],
-                speed: 0.84,
-                phase: 1.5,
-                spin: [-0.05, -0.16, 0.04],
-            },
-            {
-                obj: createGraduationCap(0.95),
-                base: [-3.4, 2.9, -1.5],
-                speed: 1.0,
-                phase: 0.9,
-                spin: [0.14, 0.26, 0.08],
-            },
-            {
-                obj: createGraduationCap(0.82),
-                base: [7.1, 0.9, -1.6],
-                speed: 1.08,
-                phase: 2.9,
-                spin: [0.12, -0.24, 0.09],
-            },
-            {
-                obj: createDiplomaScroll(0.92),
-                base: [1.9, 2.9, -1.7],
-                speed: 0.9,
-                phase: 2.2,
-                spin: [0.16, 0.2, -0.14],
-            },
-            {
-                obj: createDiplomaScroll(0.84),
-                base: [-7.0, 0.9, -1.6],
-                speed: 0.96,
-                phase: 1.1,
-                spin: [-0.14, 0.18, 0.16],
-            },
-            {
-                obj: createGraduationCap(0.8),
-                base: [2.4, -2.9, -1.7],
-                speed: 1.05,
-                phase: 3.5,
-                spin: [0.1, -0.24, 0.1],
-            },
-            {
-                obj: createDiplomaScroll(0.8),
-                base: [-1.8, -2.8, -1.8],
-                speed: 0.92,
-                phase: 4.4,
-                spin: [0.12, 0.22, -0.12],
-            },
-        ];
-
-        for (const p of props) {
-            p.obj.position.set(...p.base);
-            world.add(p.obj);
+        }[] = [];
+        for (let i = 0; i < 72; i++) {
+            const ff = new THREE.Mesh(fireflyGeo, fireflyMats[i % fireflyMats.length]);
+            const bx = (Math.random() - 0.5) * 14;
+            const by = (Math.random() - 0.5) * 8;
+            ff.position.set(bx, by, -1.2 - Math.random() * 3.8);
+            worldGroup.add(ff);
+            fireflies.push({
+                mesh: ff,
+                baseX: bx,
+                baseY: by,
+                speed: 0.35 + Math.random() * 0.45,
+                phase: Math.random() * Math.PI * 2,
+            });
         }
 
-        const COUNT = 210;
-        const pos = new Float32Array(COUNT * 3);
-        const col = new Float32Array(COUNT * 3);
-        const palette = [
-            new THREE.Color(0xb4532a),
-            new THREE.Color(0xd49b4b),
-            new THREE.Color(0x665c51),
-            new THREE.Color(0x211c17),
-        ];
-        for (let i = 0; i < COUNT; i++) {
-            pos[i * 3] = (Math.random() - 0.5) * 15;
-            pos[i * 3 + 1] = (Math.random() - 0.5) * 9.5;
-            pos[i * 3 + 2] = -2 - Math.random() * 4;
-            const c = palette[i % palette.length];
-            col[i * 3] = c.r;
-            col[i * 3 + 1] = c.g;
-            col[i * 3 + 2] = c.b;
-        }
-        const ptGeo = new THREE.BufferGeometry();
-        ptGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        ptGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-        const ptMat = new THREE.PointsMaterial({
-            size: 0.085,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.45,
-        });
-        const points = new THREE.Points(ptGeo, ptMat);
-        world.add(points);
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let currentMouseX = 0;
+        let currentMouseY = 0;
 
-        const pointer = { x: 0, y: 0 };
-        const onMove = (e: PointerEvent) => {
-            pointer.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-            pointer.y = -(e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        let isDragging = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let targetDragYaw = 0;
+        let targetDragPitch = 0;
+        let currentDragYaw = 0;
+        let currentDragPitch = 0;
+
+        const onPointerMove = (e: PointerEvent) => {
+            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            if (!isDragging) return;
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+            targetDragYaw = THREE.MathUtils.clamp(targetDragYaw + dx * 0.0035, -0.45, 0.45);
+            targetDragPitch = THREE.MathUtils.clamp(targetDragPitch + dy * 0.0025, -0.28, 0.28);
         };
-        window.addEventListener('pointermove', onMove, { passive: true });
+
+        const onPointerDown = (e: PointerEvent) => {
+            const el = e.target as HTMLElement | null;
+            if (el?.closest('button, a, input, [role="dialog"], .sm-card')) return;
+            isDragging = true;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+        };
+
+        const onPointerUp = () => {
+            isDragging = false;
+        };
+
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointerdown', onPointerDown, { passive: true });
+        window.addEventListener('pointerup', onPointerUp, { passive: true });
 
         const onResize = () => {
-            if (!container) return;
-            const w = container.clientWidth;
-            const h = Math.max(1, container.clientHeight);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
-            const spread = w < 768 ? 0.48 : 1;
-            props.forEach((p) => {
-                p.obj.position.x = p.base[0] * spread;
-            });
+            composer.setSize(w, h);
+            pixelPass.setPixelSize(w < 768 ? 3 : 4);
         };
-        onResize();
-        window.addEventListener('resize', onResize, { passive: true });
+        window.addEventListener('resize', onResize);
 
-        let last = performance.now();
-        let elapsed = 0;
         let raf = 0;
+        const clock = new THREE.Clock();
 
-        const animate = (now: number) => {
+        const animate = () => {
             raf = requestAnimationFrame(animate);
-            const dt = Math.min(0.05, (now - last) / 1000);
-            last = now;
+            const t = clock.getElapsedTime();
 
-            if (!noMotion) {
-                elapsed += dt;
-                const spread = window.innerWidth < 768 ? 0.48 : 1;
-                for (const p of props) {
-                    p.obj.position.x =
-                        p.base[0] * spread + Math.sin(elapsed * 0.45 + p.phase) * 0.12;
-                    p.obj.position.y = p.base[1] + Math.sin(elapsed * p.speed + p.phase) * 0.2;
-                    p.obj.rotation.x += p.spin[0] * dt;
-                    p.obj.rotation.y += p.spin[1] * dt;
-                    p.obj.rotation.z += p.spin[2] * dt;
-                }
-                points.rotation.y = elapsed * 0.02;
-                world.rotation.y += (pointer.x * 0.06 - world.rotation.y) * 0.05;
-                world.rotation.x += (-pointer.y * 0.04 - world.rotation.x) * 0.05;
+            currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+            if (!isDragging) {
+                targetDragYaw *= 0.96;
+                targetDragPitch *= 0.96;
+            }
+            currentDragYaw += (targetDragYaw - currentDragYaw) * 0.08;
+            currentDragPitch += (targetDragPitch - currentDragPitch) * 0.08;
+
+            camera.position.x = currentMouseX * 0.45;
+            camera.position.y = 0.15 - currentMouseY * 0.28;
+            camera.lookAt(0, 0, -1.5);
+
+            worldGroup.rotation.y = currentDragYaw + currentMouseX * 0.06;
+            worldGroup.rotation.x = currentDragPitch - currentMouseY * 0.04;
+
+            if (!reduced) {
+                props.forEach((p) => {
+                    p.mesh.position.y = p.basePos.y + Math.sin(t * p.speed + p.phase) * 0.2;
+                    p.mesh.position.x = p.basePos.x + Math.cos(t * p.speed * 0.65 + p.phase) * 0.08;
+                    p.mesh.rotation.y = p.baseRot.y + Math.sin(t * 0.45 + p.phase) * 0.26;
+                    p.mesh.rotation.z = p.baseRot.z + Math.cos(t * 0.35 + p.phase) * 0.08;
+                });
+
+                [mugA, mugB].forEach((m, mIdx) => {
+                    m.steamPuffs.forEach((puff, pIdx) => {
+                        const cycle = (t * 0.7 + pIdx * 0.33 + mIdx * 0.5) % 1;
+                        puff.position.y = 0.26 + cycle * 0.42;
+                        puff.position.x = (pIdx - 1) * 0.06 + Math.sin(t * 2 + pIdx) * 0.04;
+                        puff.scale.setScalar(1 - cycle * 0.55);
+                    });
+                });
+
+                clouds.forEach((c, idx) => {
+                    c.mesh.position.x += c.speed * 0.012;
+                    if (c.mesh.position.x > 10.5) c.mesh.position.x = -10.5;
+                    c.mesh.position.y = c.baseY + Math.sin(t * 0.35 + idx) * 0.1;
+                });
+
+                stars.forEach((s) => {
+                    const pulse = 0.55 + 0.55 * Math.sin(t * s.speed + s.phase);
+                    s.mesh.scale.setScalar(pulse);
+                });
+
+                fireflies.forEach((f) => {
+                    f.mesh.position.y = f.baseY + ((t * f.speed * 0.35 + f.phase) % 2.4) - 1.2;
+                    f.mesh.position.x = f.baseX + Math.sin(t * f.speed + f.phase) * 0.25;
+                });
             }
 
-            renderer.render(scene, camera);
+            composer.render();
         };
-        raf = requestAnimationFrame(animate);
+        animate();
 
         return () => {
             cancelAnimationFrame(raf);
-            mq.removeEventListener('change', onMq);
-            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerdown', onPointerDown);
+            window.removeEventListener('pointerup', onPointerUp);
             window.removeEventListener('resize', onResize);
-            customSashTop.tex.dispose();
-            customSashBottom.tex.dispose();
-            ptGeo.dispose();
-            ptMat.dispose();
+
+            skyTex.dispose();
+            sashTop.tex.dispose();
+            sashBot.tex.dispose();
+            starGeo.dispose();
+            starMat.dispose();
+            fireflyGeo.dispose();
+            fireflyMats.forEach((m) => m.dispose());
+
+            worldGroup.traverse((obj) => {
+                if (obj instanceof THREE.Mesh) {
+                    obj.geometry.dispose();
+                    if (Array.isArray(obj.material)) {
+                        obj.material.forEach((m) => m.dispose());
+                    } else {
+                        obj.material.dispose();
+                    }
+                }
+            });
+
+            pixelPass.dispose();
+            outputPass.dispose();
+            composer.dispose();
             renderer.dispose();
-            renderer.domElement.remove();
+            if (renderer.domElement.parentNode === container) {
+                container.removeChild(renderer.domElement);
+            }
         };
     }, []);
 
     return (
-        <div ref={mountRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" />
+        <div
+            ref={mountRef}
+            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+            aria-hidden="true"
+        />
     );
 }

@@ -159,7 +159,7 @@ export function GraduationInvitation({
     const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
-        <main className="relative flex min-h-svh flex-col items-center justify-center bg-[#F7F2EA] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
+        <main className="relative flex min-h-svh flex-col items-center justify-center bg-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
             <audio ref={audioRef} src="/audio/bgm.mp3" loop preload="auto" />
             <GraduationBackdrop3D />
 
@@ -171,7 +171,21 @@ export function GraduationInvitation({
 
             {!showContent ? (
                 <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center">
-                    <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#665C51]">
+                    <button
+                        type="button"
+                        onClick={toggleAudio}
+                        aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+                        className="sm-surface fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#211C17] transition hover:border-[#B4532A] hover:text-[#B4532A] sm:right-6 sm:top-6"
+                    >
+                        {playing ? (
+                            <Volume2 className="h-3.5 w-3.5 text-[#B4532A]" />
+                        ) : (
+                            <VolumeX className="h-3.5 w-3.5 text-[#665C51]" />
+                        )}
+                        <span>{playing ? 'Lofi On' : 'Lofi Off'}</span>
+                    </button>
+
+                    <div className="sm-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-medium text-[#211C17]">
                         <span className="h-2 w-2 rounded-full bg-[#B4532A]" aria-hidden="true" />
                         <span>{UI_COPY.ee}</span>
                     </div>
@@ -190,11 +204,11 @@ export function GraduationInvitation({
                     </div>
 
                     <div
-                        className={`mt-1 space-y-2.5 transition-all duration-500 ${
+                        className={`sm-card mt-1 w-full space-y-2.5 px-6 py-5 transition-all duration-500 ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <h1 className="font-serif text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-balance text-[#211C17] sm:text-[36px]">
+                        <h1 className="font-serif text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-balance text-[#211C17] sm:text-[34px]">
                             <BlurText text={envelopeHeading} />
                         </h1>
                         <p className="text-[15px] text-[#665C51] sm:text-base">{UI_COPY.ehi}</p>
