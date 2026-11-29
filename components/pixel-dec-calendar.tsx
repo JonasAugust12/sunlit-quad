@@ -38,15 +38,10 @@ export function PixelDecCalendar() {
                     <path d="M 188 53 L 196 58 L 198 49" fill="#0B58C8" />
                     <g>
                         <g transform="translate(-12 -9) scale(1.45)">
-                            <polygon
-                                points="1,6 15,2 11,12 7,8"
-                                fill="#FFFFFF"
-                                stroke="#1B222C"
-                                strokeWidth="1.2"
-                                strokeLinejoin="miter"
-                            />
-                            <polygon points="4,7 15,2 9,9" fill="#DCEBFF" />
-                            <polygon points="7,8 9,12 11,9" fill="#0B58C8" />
+                            <polygon points="1,6 16,2 8,8" fill="#FFFFFF" />
+                            <polygon points="8,8 16,2 12,13" fill="#EEF2F7" />
+                            <polygon points="5,7 16,2 9,9" fill="#CBD5E1" />
+                            <polygon points="8,8 9,12 11,9" fill="#94A3B8" />
                         </g>
                         <animateMotion
                             dur="3.6s"
