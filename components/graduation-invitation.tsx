@@ -8,6 +8,7 @@ import { GraduateMascot } from '@/components/graduate-mascot';
 import { GraduationBackdrop3D } from '@/components/graduation-backdrop-3d';
 import { BlurText, Magnet } from '@/components/reactbits-effects';
 import { ThreePixelIcon } from '@/components/three-pixel-icon';
+import { PixelDecCalendar } from '@/components/pixel-dec-calendar';
 import { EVENT_INFO, UI_COPY, getContactPhone } from '@/lib/guests';
 
 function PixelCapOrnament() {
@@ -358,7 +359,11 @@ export function GraduationInvitation({
                 <div className="relative z-10 w-full max-w-[1040px] animate-[saltmarshEnter_0.55s_cubic-bezier(0.22,1,0.36,1)_both]">
                     <header className="pixel-surface mb-4 flex items-center justify-between px-4 py-2.5 sm:mb-5 sm:px-5">
                         <div className="flex items-center gap-2.5 sm:gap-3">
-                            <ThreePixelIcon name="hcmus-logo" size={32} alt={UI_COPY.sl} />
+                            <img
+                                src="/images/hcmus-logo.png"
+                                alt={UI_COPY.sl}
+                                className="h-8 w-auto object-contain"
+                            />
                             <PixelCapOrnament />
                             <span className="font-serif text-[20px] font-normal tracking-normal text-[#1B222C] sm:text-[24px]">
                                 {UI_COPY.ht}
@@ -393,14 +398,16 @@ export function GraduationInvitation({
 
                         <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
                             <div className="order-1 flex flex-col lg:order-2 lg:col-span-5">
-                                <div className="pixel-surface flex h-full flex-col gap-4 p-3.5 sm:p-5">
-                                    <div className="group relative h-44 w-full overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/25 sm:h-56 lg:min-h-[260px] lg:flex-1">
+                                <div className="pixel-surface flex h-full flex-col gap-3.5 p-3.5 sm:p-5">
+                                    <div className="group relative h-44 w-full overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/25 sm:h-52 lg:h-48">
                                         <img
                                             src="/images/campus.jpg"
                                             alt={EVENT_INFO.venueName}
                                             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                                         />
                                     </div>
+
+                                    <PixelDecCalendar />
 
                                     {isGroup ? (
                                         <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 p-2 backdrop-blur-sm">
@@ -413,10 +420,10 @@ export function GraduationInvitation({
                                     ) : (
                                         <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3">
                                             <div className="flex items-center gap-3 text-left">
-                                                <ThreePixelIcon
-                                                    name="hcmus-logo"
-                                                    size={40}
+                                                <img
+                                                    src="/images/hcmus-logo.png"
                                                     alt={UI_COPY.sl}
+                                                    className="h-10 w-auto shrink-0 object-contain"
                                                 />
                                                 <div>
                                                     <p className="text-[13px] font-bold text-[#0B58C8]">

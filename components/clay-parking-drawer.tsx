@@ -7,11 +7,12 @@ import { EVENT_INFO, UI_COPY } from '@/lib/guests';
 const PARKING_META: Array<{
     icon: ThreeIconName;
     badge: string;
+    price: string;
     recommended?: boolean;
 }> = [
-    { icon: 'school-hs', badge: '#1 Khuyên dùng', recommended: true },
-    { icon: 'university', badge: '#2 Gần trường' },
-    { icon: 'mall', badge: '#3 Trong nhà' },
+    { icon: 'school-hs', badge: 'Highly rcm', price: '4–6K · Không CK', recommended: true },
+    { icon: 'university', badge: '#2 Gần trường', price: '4–6K · Không CK' },
+    { icon: 'mall', badge: '#3 Trong nhà', price: '~10K · Có CK' },
 ];
 
 export function ClayParkingDrawer() {
@@ -87,10 +88,15 @@ export function ClayParkingDrawer() {
                                             {spot.note}
                                         </p>
                                     </div>
-                                    <span className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B58C8]">
-                                        <span>{UI_COPY.pm}</span>
-                                        <ThreePixelIcon name="arrow-up-right" size={14} />
-                                    </span>
+                                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                                        <span className="inline-flex items-center rounded-[5px] border border-[#0B58C8]/30 bg-[#EEF4FD] px-2 py-0.5 font-serif text-[16px] leading-none text-[#0B58C8]">
+                                            {meta.price}
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B58C8]">
+                                            <span>{UI_COPY.pm}</span>
+                                            <ThreePixelIcon name="arrow-up-right" size={14} />
+                                        </span>
+                                    </div>
                                 </div>
                             </a>
                         );
