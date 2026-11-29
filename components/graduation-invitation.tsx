@@ -19,6 +19,48 @@ import { GraduationBackdrop3D } from '@/components/graduation-backdrop-3d';
 import { BlurText, Magnet } from '@/components/reactbits-effects';
 import { EVENT_INFO, UI_COPY, getContactPhone } from '@/lib/guests';
 
+function PixelCapOrnament() {
+    return (
+        <svg
+            width="28"
+            height="22"
+            viewBox="0 0 14 11"
+            fill="none"
+            className="shrink-0 animate-[pixelFloat_3s_ease-in-out_infinite]"
+            aria-hidden="true"
+        >
+            <rect x="4" y="1" width="6" height="1" fill="#1B222C" />
+            <rect x="2" y="2" width="10" height="1" fill="#1B222C" />
+            <rect x="0" y="3" width="14" height="1" fill="#1B222C" />
+            <rect x="2" y="4" width="10" height="1" fill="#2A3342" />
+            <rect x="4" y="5" width="6" height="1" fill="#2A3342" />
+            <rect x="3" y="6" width="8" height="3" fill="#1B222C" />
+            <rect x="4" y="9" width="6" height="1" fill="#1B222C" />
+            <rect x="6" y="2" width="2" height="1" fill="#D99B26" />
+            <rect x="12" y="4" width="1" height="4" fill="#D99B26" />
+            <rect x="11" y="8" width="3" height="2" fill="#F4BD3E" />
+        </svg>
+    );
+}
+
+function PixelSparkle({ delay = '0s' }: { delay?: string }) {
+    return (
+        <svg
+            width="12"
+            height="12"
+            viewBox="0 0 6 6"
+            fill="none"
+            style={{ animationDelay: delay }}
+            className="shrink-0 animate-[pixelSparkle_2.2s_ease-in-out_infinite]"
+            aria-hidden="true"
+        >
+            <rect x="2" y="0" width="2" height="6" fill="#D99B26" />
+            <rect x="0" y="2" width="6" height="2" fill="#D99B26" />
+            <rect x="2" y="2" width="2" height="2" fill="#FFF4C2" />
+        </svg>
+    );
+}
+
 function buildGoogleCalendarUrl() {
     const params = new URLSearchParams({
         action: 'TEMPLATE',
@@ -175,19 +217,20 @@ export function GraduationInvitation({
                         type="button"
                         onClick={toggleAudio}
                         aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-                        className="sm-surface fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#211C17] transition hover:border-[#B4532A] hover:text-[#B4532A] sm:right-6 sm:top-6"
+                        className="pixel-surface fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8] sm:right-6 sm:top-6"
                     >
                         {playing ? (
-                            <Volume2 className="h-3.5 w-3.5 text-[#B4532A]" />
+                            <Volume2 className="h-3.5 w-3.5 text-[#0B58C8]" />
                         ) : (
-                            <VolumeX className="h-3.5 w-3.5 text-[#665C51]" />
+                            <VolumeX className="h-3.5 w-3.5 text-[#525D6D]" />
                         )}
                         <span>{playing ? 'Lofi On' : 'Lofi Off'}</span>
                     </button>
 
-                    <div className="sm-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-medium text-[#211C17]">
-                        <span className="h-2 w-2 rounded-full bg-[#B4532A]" aria-hidden="true" />
+                    <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-semibold text-[#1B222C]">
+                        <span className="h-2 w-2 rounded-xs bg-[#0B58C8]" aria-hidden="true" />
                         <span>{UI_COPY.ee}</span>
+                        <PixelSparkle />
                     </div>
 
                     <div className="relative flex w-full justify-center">
@@ -197,30 +240,30 @@ export function GraduationInvitation({
                                 opened ? 'scale-75 opacity-0' : 'opacity-100'
                             }`}
                         >
-                            <div className="sm-surface rounded-full p-1.5">
+                            <div className="pixel-surface rounded-full p-1.5">
                                 <GraduateMascot size={78} variant="casual" />
                             </div>
                         </div>
                     </div>
 
                     <div
-                        className={`sm-card mt-1 w-full space-y-2.5 px-6 py-5 transition-all duration-500 ${
+                        className={`pixel-card relative mt-1 w-full space-y-2.5 px-6 py-5 transition-all duration-500 ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <h1 className="font-serif text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-balance text-[#211C17] sm:text-[34px]">
+                        <h1 className="font-serif text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] sm:text-[34px]">
                             <BlurText text={envelopeHeading} />
                         </h1>
-                        <p className="text-[15px] text-[#665C51] sm:text-base">{UI_COPY.ehi}</p>
+                        <p className="text-[15px] text-[#525D6D] sm:text-base">{UI_COPY.ehi}</p>
 
                         <div className="pt-1">
                             <Magnet>
                                 <button
                                     type="button"
                                     onClick={handleOpen}
-                                    className="sm-btn-primary inline-flex min-h-[46px] cursor-pointer touch-manipulation items-center gap-2.5 px-7 py-2.5 text-[15px] font-semibold"
+                                    className="pixel-btn-primary inline-flex min-h-[46px] cursor-pointer touch-manipulation items-center gap-2.5 px-7 py-2.5 text-[15px] font-semibold"
                                 >
-                                    <MailOpen className="h-4 w-4" strokeWidth={1.8} />
+                                    <MailOpen className="h-4 w-4" strokeWidth={1.9} />
                                     <span>{UI_COPY.ob}</span>
                                 </button>
                             </Magnet>
@@ -229,42 +272,61 @@ export function GraduationInvitation({
                 </section>
             ) : (
                 <div className="relative z-10 w-full max-w-[1040px] animate-[saltmarshEnter_0.55s_cubic-bezier(0.22,1,0.36,1)_both]">
-                    <header className="mb-5 flex items-center justify-between border-b border-[#211C17]/14 pb-3.5">
-                        <div className="flex items-center gap-3">
+                    <header className="pixel-surface mb-4 flex items-center justify-between px-4 py-2.5 sm:mb-5 sm:px-5">
+                        <div className="flex items-center gap-2.5 sm:gap-3">
                             <img
                                 src="/images/hcmus-logo.png"
                                 alt={UI_COPY.sl}
                                 className="h-8 w-auto object-contain"
                             />
-                            <span className="font-serif text-[19px] font-medium tracking-[-0.015em] text-[#211C17]">
+                            <PixelCapOrnament />
+                            <span className="font-serif text-[17px] font-semibold tracking-[-0.015em] text-[#1B222C] sm:text-[19px]">
                                 {UI_COPY.ht}
                             </span>
+                            <PixelSparkle delay="0.6s" />
                         </div>
                         <div className="flex items-center gap-3">
-                            <span className="hidden text-[13px] font-medium text-[#665C51] sm:inline">
+                            <span className="hidden rounded-md bg-[#0B58C8]/10 px-2.5 py-1 text-[12px] font-semibold text-[#0B58C8] sm:inline">
                                 {EVENT_INFO.dateLabel}
                             </span>
                             <button
                                 type="button"
                                 onClick={toggleAudio}
                                 aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-                                className="sm-surface inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-[#211C17] transition hover:border-[#B4532A] hover:text-[#B4532A]"
+                                className="pixel-surface inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
                             >
                                 {playing ? (
-                                    <Volume2 className="h-3.5 w-3.5 text-[#B4532A]" />
+                                    <Volume2 className="h-3.5 w-3.5 text-[#0B58C8]" />
                                 ) : (
-                                    <VolumeX className="h-3.5 w-3.5 text-[#665C51]" />
+                                    <VolumeX className="h-3.5 w-3.5 text-[#525D6D]" />
                                 )}
                                 <span>{playing ? 'Đang phát' : 'Phát nhạc'}</span>
                             </button>
                         </div>
                     </header>
 
-                    <article className="sm-card p-5 sm:p-9">
-                        <div className="grid items-stretch gap-7 lg:grid-cols-12 lg:gap-10">
+                    <article className="pixel-card relative p-4 sm:p-8 lg:p-9">
+                        <span
+                            className="pointer-events-none absolute left-2 top-2 h-2 w-2 bg-[#D99B26]"
+                            aria-hidden="true"
+                        />
+                        <span
+                            className="pointer-events-none absolute right-2 top-2 h-2 w-2 bg-[#D99B26]"
+                            aria-hidden="true"
+                        />
+                        <span
+                            className="pointer-events-none absolute bottom-2 left-2 h-2 w-2 bg-[#D99B26]"
+                            aria-hidden="true"
+                        />
+                        <span
+                            className="pointer-events-none absolute bottom-2 right-2 h-2 w-2 bg-[#D99B26]"
+                            aria-hidden="true"
+                        />
+
+                        <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
                             <div className="order-1 flex flex-col lg:order-2 lg:col-span-5">
-                                <div className="sm-surface flex h-full flex-col gap-4 p-4 sm:p-5">
-                                    <div className="group relative h-48 w-full overflow-hidden rounded-[8px] sm:h-56 lg:min-h-[260px] lg:flex-1">
+                                <div className="pixel-surface flex h-full flex-col gap-4 p-3.5 sm:p-5">
+                                    <div className="group relative h-44 w-full overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/25 sm:h-56 lg:min-h-[260px] lg:flex-1">
                                         <img
                                             src="/images/campus.jpg"
                                             alt={EVENT_INFO.venueName}
@@ -273,7 +335,7 @@ export function GraduationInvitation({
                                     </div>
 
                                     {isGroup ? (
-                                        <div className="overflow-hidden rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] p-2">
+                                        <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE] p-2">
                                             <img
                                                 src="/mascots/archery-squad.webp"
                                                 alt={guestName}
@@ -281,7 +343,7 @@ export function GraduationInvitation({
                                             />
                                         </div>
                                     ) : (
-                                        <div className="flex items-center justify-between rounded-[8px] border border-[#211C17]/12 bg-[#F7F2EA] px-4 py-3">
+                                        <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE] px-3.5 py-2.5 sm:px-4 sm:py-3">
                                             <div className="flex items-center gap-3 text-left">
                                                 <img
                                                     src="/images/hcmus-logo.png"
@@ -289,18 +351,18 @@ export function GraduationInvitation({
                                                     className="h-10 w-auto shrink-0 object-contain"
                                                 />
                                                 <div>
-                                                    <p className="text-[13px] font-semibold text-[#B4532A]">
+                                                    <p className="text-[13px] font-bold text-[#0B58C8]">
                                                         {UI_COPY.gl}
                                                     </p>
-                                                    <p className="mt-0.5 text-[14px] font-medium text-[#211C17]">
+                                                    <p className="mt-0.5 text-[14px] font-semibold text-[#1B222C]">
                                                         {UI_COPY.sl}
                                                     </p>
-                                                    <p className="text-[13px] text-[#665C51]">
+                                                    <p className="text-[12px] text-[#525D6D] sm:text-[13px]">
                                                         {EVENT_INFO.shortAddress}
                                                     </p>
                                                 </div>
                                             </div>
-                                            <GraduateMascot size={96} variant="gown" />
+                                            <GraduateMascot size={92} variant="gown" />
                                         </div>
                                     )}
                                 </div>
@@ -308,52 +370,49 @@ export function GraduationInvitation({
 
                             <div className="order-2 flex flex-col justify-between space-y-5 text-center lg:order-1 lg:col-span-7 lg:text-left">
                                 <div className="space-y-3">
-                                    <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#665C51]">
-                                        <span
-                                            className="h-2 w-2 rounded-full bg-[#B4532A]"
-                                            aria-hidden="true"
-                                        />
+                                    <div className="inline-flex items-center gap-2 rounded-md border border-[#0B58C8]/25 bg-[#0B58C8]/8 px-3 py-1 text-[12px] font-semibold text-[#0B58C8] sm:text-[13px]">
+                                        <PixelSparkle />
                                         <span>{UI_COPY.kk}</span>
                                     </div>
 
-                                    <h1 className="font-serif text-[32px] leading-[1.08] font-medium tracking-[-0.025em] text-balance text-[#211C17] sm:text-[46px]">
+                                    <h1 className="font-serif text-[30px] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-[#1B222C] sm:text-[44px]">
                                         <BlurText
                                             text={`${UI_COPY.hp}${guestName}${UI_COPY.hs}`}
                                             delayMs={45}
                                         />
                                     </h1>
 
-                                    <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.65] text-[#665C51] sm:text-[17px] lg:mx-0">
+                                    <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.65] text-[#525D6D] sm:text-[17px] lg:mx-0">
                                         {UI_COPY.lb}
-                                        <strong className="font-semibold text-[#211C17]">
+                                        <strong className="font-semibold text-[#1B222C]">
                                             {guestName}
                                         </strong>
                                         {UI_COPY.la}
                                     </p>
                                 </div>
 
-                                <ul className="divide-y divide-[#211C17]/12 border-y border-[#211C17]/12 text-left">
+                                <ul className="divide-y divide-[#0B58C8]/15 border-y border-[#0B58C8]/18 text-left">
                                     <li className="flex items-center justify-between gap-4 py-3">
-                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
+                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#525D6D]">
                                             <Clock
-                                                className="h-4 w-4 text-[#B4532A]"
-                                                strokeWidth={1.8}
+                                                className="h-4 w-4 text-[#0B58C8]"
+                                                strokeWidth={2}
                                             />
                                             <span>{UI_COPY.tl}</span>
                                         </span>
-                                        <span className="text-right text-[15px] font-semibold text-[#211C17] tabular-nums">
+                                        <span className="text-right text-[14px] font-semibold text-[#1B222C] tabular-nums sm:text-[15px]">
                                             {EVENT_INFO.timeRange} · {EVENT_INFO.dateLabel}
                                         </span>
                                     </li>
                                     <li className="flex items-center justify-between gap-4 py-3">
-                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#665C51]">
+                                        <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#525D6D]">
                                             <MapPin
-                                                className="h-4 w-4 text-[#B4532A]"
-                                                strokeWidth={1.8}
+                                                className="h-4 w-4 text-[#0B58C8]"
+                                                strokeWidth={2}
                                             />
                                             <span>{UI_COPY.pl}</span>
                                         </span>
-                                        <span className="text-right text-[15px] font-semibold text-[#211C17]">
+                                        <span className="text-right text-[14px] font-semibold text-[#1B222C] sm:text-[15px]">
                                             {EVENT_INFO.shortVenue}
                                         </span>
                                     </li>
@@ -368,11 +427,11 @@ export function GraduationInvitation({
                                                 href={EVENT_INFO.mapsUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="sm-btn-primary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-semibold sm:text-[15px]"
+                                                className="pixel-btn-primary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-3 py-2.5 text-[14px] font-semibold sm:px-4 sm:text-[15px]"
                                             >
                                                 <Navigation
                                                     className="h-4 w-4 shrink-0"
-                                                    strokeWidth={1.8}
+                                                    strokeWidth={2}
                                                 />
                                                 <span>{UI_COPY.db}</span>
                                             </a>
@@ -388,11 +447,11 @@ export function GraduationInvitation({
                                                 onClick={handleCalendarClick}
                                                 target={isMobile ? undefined : '_blank'}
                                                 rel={isMobile ? undefined : 'noopener noreferrer'}
-                                                className="sm-btn-secondary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-semibold sm:text-[15px]"
+                                                className="pixel-btn-secondary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-3 py-2.5 text-[14px] font-semibold sm:px-4 sm:text-[15px]"
                                             >
                                                 <Calendar
-                                                    className="h-4 w-4 shrink-0 text-[#B4532A]"
-                                                    strokeWidth={1.8}
+                                                    className="h-4 w-4 shrink-0 text-[#0B58C8]"
+                                                    strokeWidth={2}
                                                 />
                                                 <span>{UI_COPY.cb}</span>
                                             </a>
@@ -401,11 +460,11 @@ export function GraduationInvitation({
 
                                     <a
                                         href={`tel:${phone}`}
-                                        className="sm-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#211C17] transition hover:border-[#211C17]"
+                                        className="pixel-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
                                     >
                                         <Phone
-                                            className="h-4 w-4 shrink-0 text-[#B4532A]"
-                                            strokeWidth={1.8}
+                                            className="h-4 w-4 shrink-0 text-[#0B58C8]"
+                                            strokeWidth={2}
                                         />
                                         <span>
                                             {UI_COPY.cp}
@@ -421,13 +480,13 @@ export function GraduationInvitation({
                         </div>
                     </article>
 
-                    <footer className="mt-4 flex items-center justify-between px-1 text-[13px] text-[#665C51]">
+                    <footer className="pixel-surface mt-4 flex items-center justify-between px-4 py-2.5 text-[12px] font-medium text-[#525D6D] sm:text-[13px]">
                         <span>
                             {UI_COPY.fp}
-                            {guestName}
+                            <strong className="font-semibold text-[#1B222C]">{guestName}</strong>
                             {UI_COPY.fd}
                         </span>
-                        <span>{UI_COPY.fpl}</span>
+                        <span className="font-semibold text-[#0B58C8]">{UI_COPY.fpl}</span>
                     </footer>
                 </div>
             )}

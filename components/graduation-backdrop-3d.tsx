@@ -5,370 +5,26 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPixelatedPass } from 'three/examples/jsm/postprocessing/RenderPixelatedPass.js';
-import { UI_COPY } from '@/lib/guests';
+import {
+    createAcademicBooks,
+    createCloudCluster,
+    createDaySkyTexture,
+    createDiplomaRoll,
+    createFacadeTileTexture,
+    createFacadeTitleTexture,
+    createGradBalloon,
+    createGradCap,
+    createGroundTexture,
+    createHcmusCampusGroup,
+    createHcmusSignTexture,
+} from '@/lib/pixel-world-builders';
 
-function createSunsetSkyTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 4;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, '#231c3d');
-        grad.addColorStop(0.28, '#4a3568');
-        grad.addColorStop(0.56, '#8b527a');
-        grad.addColorStop(0.8, '#d98468');
-        grad.addColorStop(1, '#f3cca2');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.magFilter = THREE.NearestFilter;
-    tex.minFilter = THREE.NearestFilter;
-    return tex;
-}
+type SceneMode = 'desktop' | 'tablet' | 'mobile';
 
-function createVoxelCap(scale = 1) {
-    const cap = new THREE.Group();
-    const darkMat = new THREE.MeshStandardMaterial({
-        color: 0x241e29,
-        roughness: 0.78,
-        flatShading: true,
-    });
-    const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xf0b84d,
-        roughness: 0.55,
-        flatShading: true,
-    });
-
-    const crown = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.42), darkMat);
-    crown.position.y = -0.06;
-    cap.add(crown);
-
-    const board = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.72), darkMat);
-    board.position.y = 0.07;
-    board.rotation.y = Math.PI / 4;
-    cap.add(board);
-
-    const button = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.05, 0.09), goldMat);
-    button.position.y = 0.12;
-    cap.add(button);
-
-    const cord = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.04), goldMat);
-    cord.position.set(0.3, -0.04, 0.28);
-    cord.rotation.z = -0.2;
-    cap.add(cord);
-
-    const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.1), goldMat);
-    tassel.position.set(0.34, -0.24, 0.28);
-    cap.add(tassel);
-
-    cap.scale.setScalar(scale);
-    return cap;
-}
-
-function createVoxelDiploma(scale = 1) {
-    const scroll = new THREE.Group();
-    const paperMat = new THREE.MeshStandardMaterial({
-        color: 0xf7ebd7,
-        roughness: 0.75,
-        flatShading: true,
-    });
-    const ribbonMat = new THREE.MeshStandardMaterial({
-        color: 0xc94a38,
-        roughness: 0.6,
-        flatShading: true,
-    });
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.2, 0.2), paperMat);
-    scroll.add(body);
-
-    const band = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.24), ribbonMat);
-    scroll.add(band);
-
-    const tieL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.06), ribbonMat);
-    tieL.position.set(-0.04, -0.16, 0.08);
-    tieL.rotation.z = 0.35;
-    scroll.add(tieL);
-
-    const tieR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.06), ribbonMat);
-    tieR.position.set(0.04, -0.16, 0.08);
-    tieR.rotation.z = -0.35;
-    scroll.add(tieR);
-
-    scroll.scale.setScalar(scale);
-    return scroll;
-}
-
-function createVoxelBookStack(scale = 1) {
-    const stack = new THREE.Group();
-    const pageMat = new THREE.MeshStandardMaterial({
-        color: 0xf5ead8,
-        roughness: 0.8,
-        flatShading: true,
-    });
-    const colors = [0x4c7c72, 0xc75c46, 0x5c5385];
-    const sizes: [number, number, number][] = [
-        [0.64, 0.13, 0.48],
-        [0.56, 0.12, 0.44],
-        [0.5, 0.11, 0.4],
-    ];
-    const offsets = [0, 0.13, 0.25];
-    const rotations = [0.06, -0.12, 0.18];
-
-    sizes.forEach(([w, h, d], idx) => {
-        const book = new THREE.Group();
-        const coverMat = new THREE.MeshStandardMaterial({
-            color: colors[idx],
-            roughness: 0.72,
-            flatShading: true,
-        });
-        const cover = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), coverMat);
-        book.add(cover);
-
-        const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.03, d - 0.06), pageMat);
-        pages.position.x = 0.03;
-        book.add(pages);
-
-        book.position.y = offsets[idx] - 0.1;
-        book.rotation.y = rotations[idx];
-        stack.add(book);
-    });
-
-    stack.scale.setScalar(scale);
-    return stack;
-}
-
-function createVoxelCoffeeMug(scale = 1) {
-    const mug = new THREE.Group();
-    const ceramicMat = new THREE.MeshStandardMaterial({
-        color: 0xf4e4d1,
-        roughness: 0.65,
-        flatShading: true,
-    });
-    const coffeeMat = new THREE.MeshStandardMaterial({
-        color: 0x3b261d,
-        roughness: 0.5,
-        flatShading: true,
-    });
-    const steamMat = new THREE.MeshStandardMaterial({
-        color: 0xfff5ea,
-        roughness: 0.85,
-        transparent: true,
-        opacity: 0.82,
-        flatShading: true,
-    });
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.36), ceramicMat);
-    mug.add(body);
-
-    const coffee = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.28), coffeeMat);
-    coffee.position.y = 0.18;
-    mug.add(coffee);
-
-    const handleTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 0.08), ceramicMat);
-    handleTop.position.set(0.22, 0.1, 0);
-    mug.add(handleTop);
-
-    const handleSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.08), ceramicMat);
-    handleSide.position.set(0.26, 0.0, 0);
-    mug.add(handleSide);
-
-    const handleBot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 0.08), ceramicMat);
-    handleBot.position.set(0.22, -0.1, 0);
-    mug.add(handleBot);
-
-    const steamPuffs: THREE.Mesh[] = [];
-    for (let i = 0; i < 3; i++) {
-        const puff = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), steamMat);
-        puff.position.set((i - 1) * 0.08, 0.3 + i * 0.12, 0);
-        mug.add(puff);
-        steamPuffs.push(puff);
-    }
-
-    mug.scale.setScalar(scale);
-    return { group: mug, steamPuffs };
-}
-
-function createVoxelBear(scale = 1) {
-    const bear = new THREE.Group();
-    const furMat = new THREE.MeshStandardMaterial({
-        color: 0xc99668,
-        roughness: 0.78,
-        flatShading: true,
-    });
-    const muzzleMat = new THREE.MeshStandardMaterial({
-        color: 0xf5e2cb,
-        roughness: 0.75,
-        flatShading: true,
-    });
-    const darkMat = new THREE.MeshStandardMaterial({
-        color: 0x241e29,
-        roughness: 0.6,
-        flatShading: true,
-    });
-    const sashMat = new THREE.MeshStandardMaterial({
-        color: 0xc94a38,
-        roughness: 0.65,
-        flatShading: true,
-    });
-    const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xf0b84d,
-        roughness: 0.55,
-        flatShading: true,
-    });
-
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.38), furMat);
-    head.position.y = 0.22;
-    bear.add(head);
-
-    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
-    earL.position.set(-0.2, 0.42, 0);
-    bear.add(earL);
-
-    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
-    earR.position.set(0.2, 0.42, 0);
-    bear.add(earR);
-
-    const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.1), muzzleMat);
-    muzzle.position.set(0, 0.16, 0.21);
-    bear.add(muzzle);
-
-    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.06), darkMat);
-    nose.position.set(0, 0.19, 0.26);
-    bear.add(nose);
-
-    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
-    eyeL.position.set(-0.1, 0.25, 0.2);
-    bear.add(eyeL);
-
-    const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
-    eyeR.position.set(0.1, 0.25, 0.2);
-    bear.add(eyeR);
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.3), darkMat);
-    body.position.y = -0.14;
-    bear.add(body);
-
-    const sash = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.36, 0.32), sashMat);
-    sash.position.set(0.04, -0.14, 0.01);
-    sash.rotation.z = -0.3;
-    bear.add(sash);
-
-    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), darkMat);
-    capBoard.position.set(0, 0.43, 0);
-    capBoard.rotation.y = Math.PI / 4;
-    bear.add(capBoard);
-
-    const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.06), goldMat);
-    tassel.position.set(0.18, 0.34, 0.14);
-    bear.add(tassel);
-
-    bear.scale.setScalar(scale);
-    return bear;
-}
-
-function createVoxelSash(scale = 1) {
-    const sash = new THREE.Group();
-    const canvas = document.createElement('canvas');
-    canvas.width = 128;
-    canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-        ctx.fillStyle = '#c94a38';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.strokeStyle = '#f0b84d';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-
-        ctx.save();
-        ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.fillStyle = '#fff5ea';
-        ctx.font = 'bold 34px monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(UI_COPY.ht, 0, 0);
-        ctx.restore();
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.magFilter = THREE.NearestFilter;
-    tex.minFilter = THREE.NearestFilter;
-
-    const frontMat = new THREE.MeshStandardMaterial({
-        map: tex,
-        roughness: 0.65,
-        flatShading: true,
-    });
-    const backMat = new THREE.MeshStandardMaterial({
-        color: 0xa3392a,
-        roughness: 0.7,
-        flatShading: true,
-    });
-
-    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.96, 0.04), [
-        backMat,
-        backMat,
-        backMat,
-        backMat,
-        frontMat,
-        backMat,
-    ]);
-    ribbon.rotation.z = -0.35;
-    sash.add(ribbon);
-
-    sash.scale.setScalar(scale);
-    return { group: sash, tex };
-}
-
-function createVoxelSparkle(scale = 1) {
-    const sparkle = new THREE.Group();
-    const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xffe082,
-        emissive: 0xffb347,
-        emissiveIntensity: 0.4,
-        roughness: 0.4,
-        flatShading: true,
-    });
-
-    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 0.08), goldMat);
-    sparkle.add(vBar);
-
-    const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.08), goldMat);
-    sparkle.add(hBar);
-
-    sparkle.scale.setScalar(scale);
-    return sparkle;
-}
-
-function createVoxelCloud(scale = 1) {
-    const cloud = new THREE.Group();
-    const cloudMat = new THREE.MeshStandardMaterial({
-        color: 0xf4c9b8,
-        emissive: 0x5c3d5e,
-        emissiveIntensity: 0.18,
-        roughness: 0.9,
-        flatShading: true,
-    });
-
-    const blocks: [number, number, number, number, number, number][] = [
-        [0, 0, 0, 1.1, 0.36, 0.48],
-        [-0.42, 0.14, 0.04, 0.6, 0.34, 0.42],
-        [0.4, 0.1, -0.04, 0.66, 0.3, 0.42],
-        [0.05, 0.24, 0, 0.56, 0.26, 0.38],
-    ];
-
-    blocks.forEach(([x, y, z, w, h, d]) => {
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cloudMat);
-        mesh.position.set(x, y, z);
-        cloud.add(mesh);
-    });
-
-    cloud.scale.setScalar(scale);
-    return cloud;
+function getSceneMode(width: number): SceneMode {
+    if (width < 768) return 'mobile';
+    if (width < 1024) return 'tablet';
+    return 'desktop';
 }
 
 export function GraduationBackdrop3D() {
@@ -379,219 +35,316 @@ export function GraduationBackdrop3D() {
         if (!container) return;
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const isMobile = window.innerWidth < 768;
+        let mode: SceneMode = getSceneMode(window.innerWidth);
 
         const scene = new THREE.Scene();
-        const skyTex = createSunsetSkyTexture();
+        const skyTex = createDaySkyTexture();
         scene.background = skyTex;
+        scene.fog = new THREE.Fog(0xb6e1fb, 14, 28);
 
         const camera = new THREE.PerspectiveCamera(
-            42,
+            40,
             window.innerWidth / window.innerHeight,
             0.1,
-            100,
+            60,
         );
-        camera.position.set(0, 0.15, 7.6);
 
         const renderer = new THREE.WebGLRenderer({
             antialias: false,
             powerPreference: 'high-performance',
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, mode === 'mobile' ? 1.25 : 1.5));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        renderer.shadowMap.enabled = mode === 'desktop';
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(renderer.domElement);
 
         const composer = new EffectComposer(renderer);
-        const pixelSize = isMobile ? 3 : 4;
-        const pixelPass = new RenderPixelatedPass(pixelSize, scene, camera, {
-            normalEdgeStrength: 0.35,
-            depthEdgeStrength: 0.45,
+        const pixelPass = new RenderPixelatedPass(mode === 'mobile' ? 2 : 3, scene, camera, {
+            normalEdgeStrength: 0.25,
+            depthEdgeStrength: 0.35,
         });
         composer.addPass(pixelPass);
         const outputPass = new OutputPass();
         composer.addPass(outputPass);
 
-        scene.add(new THREE.AmbientLight(0xffe1c7, 1.15));
-        scene.add(new THREE.HemisphereLight(0xd2a8e6, 0x3b2a4a, 0.95));
+        scene.add(new THREE.AmbientLight(0xfff5e4, 1.05));
+        scene.add(new THREE.HemisphereLight(0xbbe2ff, 0x5c6b4d, 0.85));
 
-        const sunLight = new THREE.DirectionalLight(0xffb478, 1.75);
-        sunLight.position.set(5, 4, 5);
+        const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.85);
+        sunLight.position.set(7, 10, 7);
+        sunLight.castShadow = mode === 'desktop';
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 1;
+        sunLight.shadow.camera.far = 28;
+        sunLight.shadow.camera.left = -9;
+        sunLight.shadow.camera.right = 9;
+        sunLight.shadow.camera.top = 7;
+        sunLight.shadow.camera.bottom = -4;
+        sunLight.shadow.bias = -0.0005;
         scene.add(sunLight);
 
-        const twilightRim = new THREE.DirectionalLight(0x92a8ff, 0.7);
-        twilightRim.position.set(-5, 3, -3);
-        scene.add(twilightRim);
+        const fillLight = new THREE.DirectionalLight(0x8ec5ff, 0.55);
+        fillLight.position.set(-7, 4, 4);
+        scene.add(fillLight);
 
         const worldGroup = new THREE.Group();
         scene.add(worldGroup);
 
-        const sashTop = createVoxelSash(isMobile ? 0.62 : 0.85);
-        const sashBot = createVoxelSash(isMobile ? 0.58 : 0.8);
-        const mugA = createVoxelCoffeeMug(isMobile ? 0.58 : 0.82);
-        const mugB = createVoxelCoffeeMug(isMobile ? 0.52 : 0.74);
+        const facadeTileTex = createFacadeTileTexture();
+        const facadeTitleTex = createFacadeTitleTexture();
+        const hcmusSignTex = createHcmusSignTexture();
+        const groundTex = createGroundTexture();
 
-        const propDefs = [
+        const { campus, signGroup, trees } = createHcmusCampusGroup({
+            facadeTileTex,
+            facadeTitleTex,
+            hcmusSignTex,
+            groundTex,
+        });
+        worldGroup.add(campus);
+
+        const clouds = [
+            { mesh: createCloudCluster(1.2), baseX: -6.5, y: 4.5, z: -8.5, speed: 0.18 },
+            { mesh: createCloudCluster(1.4), baseX: 0.2, y: 5.0, z: -9.2, speed: 0.13 },
+            { mesh: createCloudCluster(1.1), baseX: 6.2, y: 4.2, z: -8.2, speed: 0.21 },
+            { mesh: createCloudCluster(0.95), baseX: -3.4, y: 3.8, z: -7.8, speed: 0.16 },
+        ];
+        clouds.forEach((c) => {
+            c.mesh.position.set(c.baseX, c.y, c.z);
+            worldGroup.add(c.mesh);
+        });
+
+        const caps = [
             {
-                mesh: createVoxelCap(isMobile ? 0.68 : 0.92),
-                pos: [-3.9, 2.2, -1.6] as [number, number, number],
-                rot: [0.22, -0.4, 0.12] as [number, number, number],
-                speed: 0.42,
-            },
-            {
-                mesh: createVoxelBear(isMobile ? 0.66 : 0.92),
-                pos: [4.1, 1.9, -1.8] as [number, number, number],
-                rot: [0.08, -0.35, -0.06] as [number, number, number],
-                speed: 0.48,
-            },
-            {
-                mesh: createVoxelBookStack(isMobile ? 0.64 : 0.88),
-                pos: [-4.4, 0.1, -2.0] as [number, number, number],
-                rot: [0.18, 0.5, -0.08] as [number, number, number],
-                speed: 0.38,
-            },
-            {
-                mesh: mugA.group,
-                pos: [4.5, -0.2, -1.9] as [number, number, number],
-                rot: [0.16, -0.55, 0.05] as [number, number, number],
-                speed: 0.45,
-            },
-            {
-                mesh: createVoxelDiploma(isMobile ? 0.64 : 0.88),
-                pos: [-3.6, -2.0, -1.8] as [number, number, number],
-                rot: [-0.15, 0.45, 0.28] as [number, number, number],
-                speed: 0.5,
-            },
-            {
-                mesh: sashTop.group,
-                pos: [3.7, -2.0, -1.7] as [number, number, number],
-                rot: [0.1, -0.25, -0.15] as [number, number, number],
-                speed: 0.44,
-            },
-            {
-                mesh: createVoxelCap(isMobile ? 0.55 : 0.78),
-                pos: [1.9, 2.7, -3.2] as [number, number, number],
-                rot: [0.2, 0.3, -0.1] as [number, number, number],
-                speed: 0.36,
-            },
-            {
-                mesh: createVoxelBookStack(isMobile ? 0.55 : 0.78),
-                pos: [-1.8, -2.6, -3.0] as [number, number, number],
-                rot: [0.14, -0.4, 0.12] as [number, number, number],
-                speed: 0.4,
-            },
-            {
-                mesh: createVoxelBear(isMobile ? 0.56 : 0.82),
-                pos: [-5.8, -1.1, -2.8] as [number, number, number],
-                rot: [0.06, 0.45, 0.05] as [number, number, number],
-                speed: 0.39,
-            },
-            {
-                mesh: createVoxelDiploma(isMobile ? 0.56 : 0.8),
-                pos: [5.9, 0.8, -2.9] as [number, number, number],
-                rot: [0.22, -0.5, -0.2] as [number, number, number],
-                speed: 0.46,
-            },
-            {
-                mesh: sashBot.group,
-                pos: [-5.6, 1.5, -3.1] as [number, number, number],
-                rot: [-0.08, 0.35, 0.15] as [number, number, number],
-                speed: 0.43,
-            },
-            {
-                mesh: mugB.group,
-                pos: [2.1, -2.7, -3.1] as [number, number, number],
-                rot: [0.2, 0.4, -0.06] as [number, number, number],
-                speed: 0.41,
-            },
-            {
-                mesh: createVoxelSparkle(isMobile ? 0.6 : 0.8),
-                pos: [-2.4, 2.5, -2.6] as [number, number, number],
-                rot: [0, 0.2, 0] as [number, number, number],
+                ...createGradCap(0.92),
+                desktopPos: new THREE.Vector3(-4.6, 2.7, 0.6),
+                mobilePos: new THREE.Vector3(-1.45, 3.3, 0.4),
+                phase: 0.2,
                 speed: 0.65,
             },
             {
-                mesh: createVoxelSparkle(isMobile ? 0.55 : 0.75),
-                pos: [2.6, 2.2, -2.5] as [number, number, number],
-                rot: [0, -0.3, 0.15] as [number, number, number],
-                speed: 0.6,
+                ...createGradCap(0.84),
+                desktopPos: new THREE.Vector3(4.8, 2.4, 0.8),
+                mobilePos: new THREE.Vector3(1.55, 3.1, 0.5),
+                phase: 1.7,
+                speed: 0.58,
+            },
+            {
+                ...createGradCap(0.76),
+                desktopPos: new THREE.Vector3(2.8, 3.3, -1.0),
+                mobilePos: new THREE.Vector3(0.2, 3.8, -0.5),
+                phase: 3.1,
+                speed: 0.52,
             },
         ];
+        caps.forEach((c) => worldGroup.add(c.group));
 
-        const props = propDefs.map((p, idx) => {
-            p.mesh.position.set(...p.pos);
-            p.mesh.rotation.set(...p.rot);
-            worldGroup.add(p.mesh);
+        const diplomas = [
+            {
+                mesh: createDiplomaRoll(0.9, 0xd6453a),
+                desktopPos: new THREE.Vector3(-5.0, 0.6, 0.9),
+                mobilePos: new THREE.Vector3(-1.5, -1.65, 1.1),
+                phase: 0.8,
+                speed: 0.6,
+            },
+            {
+                mesh: createDiplomaRoll(0.82, 0x0b58c8),
+                desktopPos: new THREE.Vector3(5.2, 0.5, 0.7),
+                mobilePos: new THREE.Vector3(1.65, -1.55, 1.0),
+                phase: 2.3,
+                speed: 0.54,
+            },
+        ];
+        diplomas.forEach((d) => worldGroup.add(d.mesh));
+
+        const balloons = [
+            {
+                mesh: createGradBalloon(0x0b58c8, 0.95),
+                desktopPos: new THREE.Vector3(-5.8, -0.6, 0.2),
+                mobilePos: new THREE.Vector3(-1.85, 1.5, -0.2),
+                phase: 0.4,
+                speed: 0.45,
+            },
+            {
+                mesh: createGradBalloon(0xf4bd3e, 0.9),
+                desktopPos: new THREE.Vector3(5.9, -0.4, 0.3),
+                mobilePos: new THREE.Vector3(1.9, 1.7, -0.2),
+                phase: 1.9,
+                speed: 0.5,
+            },
+            {
+                mesh: createGradBalloon(0xfbf4e4, 0.82),
+                desktopPos: new THREE.Vector3(-3.9, 3.1, -1.2),
+                mobilePos: new THREE.Vector3(-1.2, 2.5, -0.8),
+                phase: 3.4,
+                speed: 0.42,
+            },
+            {
+                mesh: createGradBalloon(0x1b1e26, 0.85),
+                desktopPos: new THREE.Vector3(4.2, 3.0, -1.3),
+                mobilePos: new THREE.Vector3(1.3, 2.6, -0.8),
+                phase: 4.2,
+                speed: 0.48,
+            },
+        ];
+        balloons.forEach((b) => worldGroup.add(b.mesh));
+
+        const bookItems = [
+            {
+                mesh: createAcademicBooks(0.85),
+                desktopPos: new THREE.Vector3(-4.2, -1.2, 1.2),
+                mobilePos: new THREE.Vector3(-1.35, -2.0, 1.3),
+                phase: 1.2,
+                speed: 0.44,
+            },
+            {
+                mesh: createAcademicBooks(0.76),
+                desktopPos: new THREE.Vector3(4.6, -1.1, 1.1),
+                mobilePos: new THREE.Vector3(1.45, -1.95, 1.2),
+                phase: 2.8,
+                speed: 0.4,
+            },
+        ];
+        bookItems.forEach((bk) => worldGroup.add(bk.mesh));
+
+        const tossCaps = Array.from({ length: 4 }, (_, idx) => {
+            const cap = createGradCap(0.72);
+            cap.group.visible = false;
+            worldGroup.add(cap.group);
             return {
-                mesh: p.mesh,
-                basePos: new THREE.Vector3(...p.pos),
-                baseRot: new THREE.Euler(...p.rot),
-                speed: p.speed,
-                phase: idx * 0.9,
+                ...cap,
+                startX: -1.5 + idx * 1.0,
+                vx: (idx - 1.5) * 0.45,
+                vy: 4.8 + (idx % 2) * 0.6,
+                spin: (idx % 2 === 0 ? 1 : -1) * 4.2,
             };
         });
 
-        const cloudDefs = [
-            { pos: [-5.5, 2.9, -5.8], scale: 1.15, speed: 0.14 },
-            { pos: [0.4, 3.3, -6.5], scale: 1.3, speed: 0.1 },
-            { pos: [5.4, 2.5, -5.4], scale: 1.05, speed: 0.16 },
-            { pos: [-3.2, -2.9, -6.0], scale: 1.1, speed: 0.12 },
-            { pos: [4.2, -3.1, -6.2], scale: 1.2, speed: 0.13 },
+        let tossTimer = 3.5;
+        let tossActive = false;
+        let tossElapsed = 0;
+
+        const CONFETTI_MAX = 110;
+        const confettiGeo = new THREE.BoxGeometry(0.11, 0.11, 0.02);
+        const confettiMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const confettiMesh = new THREE.InstancedMesh(confettiGeo, confettiMat, CONFETTI_MAX);
+        const confettiPalette = [
+            new THREE.Color(0x0b58c8),
+            new THREE.Color(0xf4bd3e),
+            new THREE.Color(0xd6453a),
+            new THREE.Color(0xffffff),
+            new THREE.Color(0xfbf4e4),
         ];
-        const clouds = cloudDefs.map((c) => {
-            const mesh = createVoxelCloud(c.scale);
-            mesh.position.set(c.pos[0], c.pos[1], c.pos[2]);
-            worldGroup.add(mesh);
-            return { mesh, speed: c.speed, baseY: c.pos[1] };
+        const confettiState = Array.from({ length: CONFETTI_MAX }, (_, i) => {
+            confettiMesh.setColorAt(i, confettiPalette[i % confettiPalette.length]);
+            return {
+                x: (Math.random() - 0.5) * 14,
+                y: Math.random() * 8 - 2,
+                z: (Math.random() - 0.5) * 5,
+                vy: 0.45 + Math.random() * 0.65,
+                vx: (Math.random() - 0.5) * 0.35,
+                rx: Math.random() * Math.PI,
+                ry: Math.random() * Math.PI,
+                spin: 1.2 + Math.random() * 2.2,
+                burstY: 0,
+                burstVy: 0,
+            };
         });
+        if (confettiMesh.instanceColor) confettiMesh.instanceColor.needsUpdate = true;
+        worldGroup.add(confettiMesh);
 
-        const starGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
-        const starMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
-        const stars: { mesh: THREE.Mesh; phase: number; speed: number }[] = [];
-        for (let i = 0; i < 64; i++) {
-            const star = new THREE.Mesh(starGeo, starMat);
-            star.position.set(
-                (Math.random() - 0.5) * 18,
-                1.0 + Math.random() * 4.5,
-                -4.5 - Math.random() * 4.5,
+        const STAR_MAX = 42;
+        const starGeo = new THREE.OctahedronGeometry(0.085, 0);
+        const starMat = new THREE.MeshBasicMaterial({ color: 0xffe588 });
+        const starMesh = new THREE.InstancedMesh(starGeo, starMat, STAR_MAX);
+        const starState = Array.from({ length: STAR_MAX }, () => ({
+            x: (Math.random() - 0.5) * 13,
+            y: Math.random() * 5.2 - 0.5,
+            z: -1.5 - Math.random() * 4.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.5 + Math.random() * 2.0,
+        }));
+        worldGroup.add(starMesh);
+
+        const LEAF_MAX = 28;
+        const leafGeo = new THREE.BoxGeometry(0.14, 0.06, 0.02);
+        const leafMat = new THREE.MeshBasicMaterial({ color: 0x73c458 });
+        const leafMesh = new THREE.InstancedMesh(leafGeo, leafMat, LEAF_MAX);
+        const leafState = Array.from({ length: LEAF_MAX }, () => ({
+            x: (Math.random() - 0.5) * 14,
+            y: Math.random() * 6 - 1,
+            z: -1 - Math.random() * 3.5,
+            speed: 0.35 + Math.random() * 0.4,
+            phase: Math.random() * Math.PI * 2,
+        }));
+        worldGroup.add(leafMesh);
+
+        const applyResponsiveScene = (nextMode: SceneMode) => {
+            mode = nextMode;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            camera.aspect = w / h;
+
+            if (nextMode === 'mobile') {
+                camera.fov = 54;
+                camera.position.set(0.35, 1.35, 10.2);
+                campus.position.set(-0.2, -0.15, 0);
+                signGroup.position.set(0.75, -0.72, -2.35);
+                trees[0].position.set(-3.6, -1.5, -3.2);
+                trees[1].position.set(-2.3, -1.5, -4.4);
+                trees[2].position.set(3.8, -1.5, -3.2);
+                trees[3].position.set(4.9, -1.5, -4.4);
+                pixelPass.setPixelSize(2);
+                renderer.shadowMap.enabled = false;
+                sunLight.castShadow = false;
+                confettiMesh.count = 45;
+                starMesh.count = 20;
+                leafMesh.count = 12;
+            } else if (nextMode === 'tablet') {
+                camera.fov = 44;
+                camera.position.set(0, 1.35, 10.8);
+                campus.position.set(0, 0, 0);
+                signGroup.position.set(1.75, -0.62, -2.9);
+                trees[0].position.set(-4.7, -1.5, -3.2);
+                trees[1].position.set(-3.1, -1.5, -4.4);
+                trees[2].position.set(4.8, -1.5, -3.3);
+                trees[3].position.set(6.1, -1.5, -4.5);
+                pixelPass.setPixelSize(3);
+                renderer.shadowMap.enabled = false;
+                sunLight.castShadow = false;
+                confettiMesh.count = 75;
+                starMesh.count = 30;
+                leafMesh.count = 18;
+            } else {
+                camera.fov = 40;
+                camera.position.set(0, 1.35, 11.2);
+                campus.position.set(0, 0, 0);
+                signGroup.position.set(1.9, -0.62, -3.0);
+                trees[0].position.set(-5.2, -1.5, -3.2);
+                trees[1].position.set(-3.4, -1.5, -4.4);
+                trees[2].position.set(5.2, -1.5, -3.3);
+                trees[3].position.set(6.8, -1.5, -4.5);
+                pixelPass.setPixelSize(3);
+                renderer.shadowMap.enabled = true;
+                sunLight.castShadow = true;
+                confettiMesh.count = CONFETTI_MAX;
+                starMesh.count = STAR_MAX;
+                leafMesh.count = LEAF_MAX;
+            }
+
+            camera.updateProjectionMatrix();
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, nextMode === 'mobile' ? 1.25 : 1.5),
             );
-            worldGroup.add(star);
-            stars.push({
-                mesh: star,
-                phase: Math.random() * Math.PI * 2,
-                speed: 1.4 + Math.random() * 2.2,
-            });
-        }
+            renderer.setSize(w, h);
+            composer.setSize(w, h);
+        };
 
-        const fireflyGeo = new THREE.BoxGeometry(0.055, 0.055, 0.055);
-        const fireflyColors = [0xffd27d, 0xff9e7d, 0xe4b8ff];
-        const fireflyMats = fireflyColors.map(
-            (color) =>
-                new THREE.MeshBasicMaterial({
-                    color,
-                }),
-        );
-        const fireflies: {
-            mesh: THREE.Mesh;
-            baseX: number;
-            baseY: number;
-            speed: number;
-            phase: number;
-        }[] = [];
-        for (let i = 0; i < 72; i++) {
-            const ff = new THREE.Mesh(fireflyGeo, fireflyMats[i % fireflyMats.length]);
-            const bx = (Math.random() - 0.5) * 14;
-            const by = (Math.random() - 0.5) * 8;
-            ff.position.set(bx, by, -1.2 - Math.random() * 3.8);
-            worldGroup.add(ff);
-            fireflies.push({
-                mesh: ff,
-                baseX: bx,
-                baseY: by,
-                speed: 0.35 + Math.random() * 0.45,
-                phase: Math.random() * Math.PI * 2,
-            });
-        }
+        applyResponsiveScene(mode);
 
         let targetMouseX = 0;
         let targetMouseY = 0;
@@ -614,13 +367,13 @@ export function GraduationBackdrop3D() {
             const dy = e.clientY - lastPointerY;
             lastPointerX = e.clientX;
             lastPointerY = e.clientY;
-            targetDragYaw = THREE.MathUtils.clamp(targetDragYaw + dx * 0.0035, -0.45, 0.45);
-            targetDragPitch = THREE.MathUtils.clamp(targetDragPitch + dy * 0.0025, -0.28, 0.28);
+            targetDragYaw = THREE.MathUtils.clamp(targetDragYaw + dx * 0.0028, -0.28, 0.28);
+            targetDragPitch = THREE.MathUtils.clamp(targetDragPitch + dy * 0.002, -0.16, 0.16);
         };
 
         const onPointerDown = (e: PointerEvent) => {
             const el = e.target as HTMLElement | null;
-            if (el?.closest('button, a, input, [role="dialog"], .sm-card')) return;
+            if (el?.closest('button, a, input, [role="dialog"], .pixel-card')) return;
             isDragging = true;
             lastPointerX = e.clientX;
             lastPointerY = e.clientY;
@@ -630,81 +383,196 @@ export function GraduationBackdrop3D() {
             isDragging = false;
         };
 
+        const onResize = () => {
+            applyResponsiveScene(getSceneMode(window.innerWidth));
+        };
+
         window.addEventListener('pointermove', onPointerMove, { passive: true });
         window.addEventListener('pointerdown', onPointerDown, { passive: true });
         window.addEventListener('pointerup', onPointerUp, { passive: true });
-
-        const onResize = () => {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-            composer.setSize(w, h);
-            pixelPass.setPixelSize(w < 768 ? 3 : 4);
-        };
         window.addEventListener('resize', onResize);
 
         let raf = 0;
         const clock = new THREE.Clock();
+        const dummy = new THREE.Object3D();
+        const baseLook = new THREE.Vector3();
 
         const animate = () => {
             raf = requestAnimationFrame(animate);
-            const t = clock.getElapsedTime();
+            const dt = Math.min(clock.getDelta(), 0.05);
+            const elapsed = clock.elapsedTime;
 
-            currentMouseX += (targetMouseX - currentMouseX) * 0.045;
-            currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+            currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.05;
 
             if (!isDragging) {
-                targetDragYaw *= 0.96;
-                targetDragPitch *= 0.96;
+                targetDragYaw *= 0.95;
+                targetDragPitch *= 0.95;
             }
             currentDragYaw += (targetDragYaw - currentDragYaw) * 0.08;
             currentDragPitch += (targetDragPitch - currentDragPitch) * 0.08;
 
-            camera.position.x = currentMouseX * 0.45;
-            camera.position.y = 0.15 - currentMouseY * 0.28;
-            camera.lookAt(0, 0, -1.5);
+            const baseCamX = mode === 'mobile' ? 0.35 : 0;
+            const baseCamY = 1.35;
+            camera.position.x = baseCamX + currentMouseX * (mode === 'mobile' ? 0.22 : 0.42);
+            camera.position.y = baseCamY - currentMouseY * (mode === 'mobile' ? 0.15 : 0.24);
+            baseLook.set(mode === 'mobile' ? 0.25 : 0, 0.85, -2.5);
+            camera.lookAt(baseLook);
 
-            worldGroup.rotation.y = currentDragYaw + currentMouseX * 0.06;
-            worldGroup.rotation.x = currentDragPitch - currentMouseY * 0.04;
+            worldGroup.rotation.y = currentDragYaw + currentMouseX * 0.04;
+            worldGroup.rotation.x = currentDragPitch - currentMouseY * 0.025;
 
             if (!reduced) {
-                props.forEach((p) => {
-                    p.mesh.position.y = p.basePos.y + Math.sin(t * p.speed + p.phase) * 0.2;
-                    p.mesh.position.x = p.basePos.x + Math.cos(t * p.speed * 0.65 + p.phase) * 0.08;
-                    p.mesh.rotation.y = p.baseRot.y + Math.sin(t * 0.45 + p.phase) * 0.26;
-                    p.mesh.rotation.z = p.baseRot.z + Math.cos(t * 0.35 + p.phase) * 0.08;
-                });
-
-                [mugA, mugB].forEach((m, mIdx) => {
-                    m.steamPuffs.forEach((puff, pIdx) => {
-                        const cycle = (t * 0.7 + pIdx * 0.33 + mIdx * 0.5) % 1;
-                        puff.position.y = 0.26 + cycle * 0.42;
-                        puff.position.x = (pIdx - 1) * 0.06 + Math.sin(t * 2 + pIdx) * 0.04;
-                        puff.scale.setScalar(1 - cycle * 0.55);
-                    });
-                });
-
                 clouds.forEach((c, idx) => {
-                    c.mesh.position.x += c.speed * 0.012;
-                    if (c.mesh.position.x > 10.5) c.mesh.position.x = -10.5;
-                    c.mesh.position.y = c.baseY + Math.sin(t * 0.35 + idx) * 0.1;
+                    c.mesh.position.x += c.speed * dt;
+                    if (c.mesh.position.x > 11.5) c.mesh.position.x = -11.5;
+                    c.mesh.position.y = c.y + Math.sin(elapsed * 0.35 + idx) * 0.08;
                 });
 
-                stars.forEach((s) => {
-                    const pulse = 0.55 + 0.55 * Math.sin(t * s.speed + s.phase);
-                    s.mesh.scale.setScalar(pulse);
+                caps.forEach((c) => {
+                    const anchor = mode === 'mobile' ? c.mobilePos : c.desktopPos;
+                    c.group.position.set(
+                        anchor.x + Math.cos(elapsed * c.speed * 0.7 + c.phase) * 0.14,
+                        anchor.y + Math.sin(elapsed * c.speed + c.phase) * 0.22,
+                        anchor.z,
+                    );
+                    c.group.rotation.set(
+                        0.22 + Math.sin(elapsed * 0.5 + c.phase) * 0.12,
+                        elapsed * 0.35 + c.phase,
+                        Math.cos(elapsed * 0.45 + c.phase) * 0.12,
+                    );
+                    c.tasselPivot.rotation.z = Math.sin(elapsed * 2.2 + c.phase) * 0.18;
                 });
 
-                fireflies.forEach((f) => {
-                    f.mesh.position.y = f.baseY + ((t * f.speed * 0.35 + f.phase) % 2.4) - 1.2;
-                    f.mesh.position.x = f.baseX + Math.sin(t * f.speed + f.phase) * 0.25;
+                diplomas.forEach((d) => {
+                    const anchor = mode === 'mobile' ? d.mobilePos : d.desktopPos;
+                    d.mesh.position.set(
+                        anchor.x + Math.sin(elapsed * d.speed * 0.5 + d.phase) * 0.16,
+                        anchor.y + Math.cos(elapsed * d.speed + d.phase) * 0.2,
+                        anchor.z,
+                    );
+                    d.mesh.rotation.set(
+                        0.15,
+                        Math.sin(elapsed * 0.45 + d.phase) * 0.4,
+                        0.28 + Math.cos(elapsed * 0.4 + d.phase) * 0.12,
+                    );
                 });
+
+                balloons.forEach((b) => {
+                    const anchor = mode === 'mobile' ? b.mobilePos : b.desktopPos;
+                    b.mesh.position.set(
+                        anchor.x + Math.sin(elapsed * b.speed + b.phase) * 0.14,
+                        anchor.y + Math.sin(elapsed * b.speed * 1.2 + b.phase) * 0.26,
+                        anchor.z,
+                    );
+                    b.mesh.rotation.z = Math.sin(elapsed * 0.9 + b.phase) * 0.09;
+                });
+
+                bookItems.forEach((bk) => {
+                    const anchor = mode === 'mobile' ? bk.mobilePos : bk.desktopPos;
+                    bk.mesh.position.set(
+                        anchor.x,
+                        anchor.y + Math.sin(elapsed * bk.speed + bk.phase) * 0.14,
+                        anchor.z,
+                    );
+                    bk.mesh.rotation.y = Math.sin(elapsed * 0.3 + bk.phase) * 0.25;
+                });
+
+                tossTimer -= dt;
+                if (!tossActive && tossTimer <= 0) {
+                    tossActive = true;
+                    tossElapsed = 0;
+                    tossCaps.forEach((tc) => {
+                        tc.group.visible = true;
+                    });
+                    confettiState.forEach((cf) => {
+                        if (Math.random() > 0.55) {
+                            cf.burstY = -0.8;
+                            cf.burstVy = 3.2 + Math.random() * 2.5;
+                        }
+                    });
+                }
+
+                if (tossActive) {
+                    tossElapsed += dt;
+                    tossCaps.forEach((tc, idx) => {
+                        const x = tc.startX + tc.vx * tossElapsed;
+                        const y = -1.1 + tc.vy * tossElapsed - 1.95 * tossElapsed * tossElapsed;
+                        tc.group.position.set(x, y, -1.6);
+                        tc.group.rotation.set(
+                            tossElapsed * tc.spin,
+                            tossElapsed * tc.spin * 0.7 + idx,
+                            tossElapsed * 1.5,
+                        );
+                        tc.tasselPivot.rotation.z = Math.sin(tossElapsed * 7 + idx) * 0.35;
+                    });
+                    if (tossElapsed > 2.8) {
+                        tossActive = false;
+                        tossTimer = 10 + Math.random() * 4;
+                        tossCaps.forEach((tc) => {
+                            tc.group.visible = false;
+                        });
+                    }
+                }
+
+                const cCount = confettiMesh.count;
+                for (let i = 0; i < cCount; i++) {
+                    const c = confettiState[i];
+                    if (c.burstVy > 0) {
+                        c.burstY += c.burstVy * dt;
+                        c.burstVy -= 3.5 * dt;
+                        c.y = c.burstY;
+                    } else {
+                        c.y -= c.vy * dt;
+                        if (c.y < -2.4) {
+                            c.y = 5.4;
+                            c.x = (Math.random() - 0.5) * 14;
+                        }
+                    }
+                    c.x += Math.sin(elapsed * 1.4 + i) * 0.18 * dt + c.vx * dt;
+                    c.rx += c.spin * dt;
+                    c.ry += c.spin * 0.8 * dt;
+
+                    dummy.position.set(c.x, c.y, c.z);
+                    dummy.rotation.set(c.rx, c.ry, 0);
+                    dummy.scale.setScalar(1);
+                    dummy.updateMatrix();
+                    confettiMesh.setMatrixAt(i, dummy.matrix);
+                }
+                confettiMesh.instanceMatrix.needsUpdate = true;
+
+                const sCount = starMesh.count;
+                for (let i = 0; i < sCount; i++) {
+                    const s = starState[i];
+                    const pulse = Math.max(
+                        0.05,
+                        0.65 + 0.65 * Math.sin(elapsed * s.speed + s.phase),
+                    );
+                    dummy.position.set(s.x, s.y + Math.sin(elapsed * 0.6 + s.phase) * 0.15, s.z);
+                    dummy.rotation.set(0, elapsed * 0.8 + s.phase, 0);
+                    dummy.scale.setScalar(pulse);
+                    dummy.updateMatrix();
+                    starMesh.setMatrixAt(i, dummy.matrix);
+                }
+                starMesh.instanceMatrix.needsUpdate = true;
+
+                const lCount = leafMesh.count;
+                for (let i = 0; i < lCount; i++) {
+                    const l = leafState[i];
+                    l.y -= l.speed * dt;
+                    if (l.y < -2.0) l.y = 4.6;
+                    dummy.position.set(l.x + Math.sin(elapsed * 0.9 + l.phase) * 0.35, l.y, l.z);
+                    dummy.rotation.set(elapsed + l.phase, elapsed * 0.7, l.phase);
+                    dummy.scale.setScalar(1);
+                    dummy.updateMatrix();
+                    leafMesh.setMatrixAt(i, dummy.matrix);
+                }
+                leafMesh.instanceMatrix.needsUpdate = true;
             }
 
             composer.render();
         };
+
         animate();
 
         return () => {
@@ -715,12 +583,17 @@ export function GraduationBackdrop3D() {
             window.removeEventListener('resize', onResize);
 
             skyTex.dispose();
-            sashTop.tex.dispose();
-            sashBot.tex.dispose();
+            facadeTileTex.dispose();
+            facadeTitleTex.dispose();
+            hcmusSignTex.dispose();
+            groundTex.dispose();
+
+            confettiGeo.dispose();
+            confettiMat.dispose();
             starGeo.dispose();
             starMat.dispose();
-            fireflyGeo.dispose();
-            fireflyMats.forEach((m) => m.dispose());
+            leafGeo.dispose();
+            leafMat.dispose();
 
             worldGroup.traverse((obj) => {
                 if (obj instanceof THREE.Mesh) {

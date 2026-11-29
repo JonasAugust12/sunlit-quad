@@ -27,14 +27,14 @@ export function ClayCountdown() {
     const keys = ['days', 'hours', 'minutes', 'seconds'] as const;
 
     return (
-        <div className="sm-surface px-4 py-3">
+        <div className="pixel-surface px-3 py-3 sm:px-4">
             <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
                 {keys.map((k, idx) => (
-                    <div key={k} className="border-r border-[#211C17]/10 last:border-r-0">
-                        <div className="font-serif text-xl font-medium text-[#211C17] sm:text-2xl">
+                    <div key={k} className="border-r border-[#0B58C8]/16 last:border-r-0">
+                        <div className="font-serif text-xl font-semibold text-[#0B58C8] sm:text-2xl">
                             {String(timeLeft[k]).padStart(2, '0')}
                         </div>
-                        <div className="text-[12px] font-medium text-[#665C51]">
+                        <div className="text-[11px] font-semibold tracking-wide text-[#525D6D] sm:text-[12px]">
                             {UI_COPY.cu[idx]}
                         </div>
                     </div>

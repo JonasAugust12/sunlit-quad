@@ -1,0 +1,551 @@
+import * as THREE from 'three';
+
+export function createDaySkyTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 4;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#3e8de0');
+        grad.addColorStop(0.38, '#6bb7f5');
+        grad.addColorStop(0.72, '#a9dcfa');
+        grad.addColorStop(1, '#f4ebd5');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+export function createFacadeTileTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        ctx.fillStyle = '#f2ead9';
+        ctx.fillRect(0, 0, 64, 64);
+        ctx.strokeStyle = '#dfd3bc';
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 64; x += 16) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, 64);
+            ctx.stroke();
+        }
+        for (let y = 0; y <= 64; y += 16) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(64, y);
+            ctx.stroke();
+        }
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(8, 3);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+export function createFacadeTitleTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 96;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        ctx.fillStyle = '#f2ead9';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#d6c7ac';
+        ctx.fillRect(0, canvas.height - 8, canvas.width, 8);
+        ctx.font = 'bold 34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#5c4b30';
+        ctx.fillText('TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN', canvas.width / 2 + 2, 50);
+        ctx.fillStyle = '#b99038';
+        ctx.fillText('TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN', canvas.width / 2, 48);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+export function createHcmusSignTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        const grad = ctx.createLinearGradient(0, 0, 512, 256);
+        grad.addColorStop(0, '#0a53bf');
+        grad.addColorStop(1, '#0d68e3');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 256);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 512, 12);
+        ctx.fillRect(0, 246, 512, 10);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(138, 128, 56, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(120, 160);
+        ctx.lineTo(156, 92);
+        ctx.lineTo(156, 160);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#0a53bf';
+        ctx.beginPath();
+        ctx.arc(140, 124, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 64px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('HCMUS', 228, 66);
+
+        ctx.font = '18px sans-serif';
+        ctx.fillStyle = '#e5f0ff';
+        ctx.fillText('Viet Nam National University', 230, 138);
+        ctx.fillText('Ho Chi Minh City', 230, 162);
+        ctx.fillText('University of Science', 230, 186);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+export function createGroundTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+        ctx.fillStyle = '#d7d1c6';
+        ctx.fillRect(0, 0, 64, 64);
+        ctx.fillStyle = '#c5beb2';
+        for (let y = 0; y < 64; y += 16) {
+            for (let x = 0; x < 64; x += 16) {
+                if ((x + y) % 32 === 0) {
+                    ctx.fillRect(x + 1, y + 1, 14, 14);
+                }
+            }
+        }
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(14, 6);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+}
+
+export function createHcmusCampusGroup(textures: {
+    facadeTileTex: THREE.CanvasTexture;
+    facadeTitleTex: THREE.CanvasTexture;
+    hcmusSignTex: THREE.CanvasTexture;
+    groundTex: THREE.CanvasTexture;
+}) {
+    const campus = new THREE.Group();
+
+    const groundMat = new THREE.MeshStandardMaterial({
+        map: textures.groundTex,
+        roughness: 0.92,
+        flatShading: true,
+    });
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(28, 0.3, 12), groundMat);
+    ground.position.set(0, -1.65, -2.5);
+    ground.receiveShadow = true;
+    campus.add(ground);
+
+    const facadeMat = new THREE.MeshStandardMaterial({
+        map: textures.facadeTileTex,
+        roughness: 0.8,
+        flatShading: true,
+    });
+    const trimMat = new THREE.MeshStandardMaterial({
+        color: 0xe6dcc8,
+        roughness: 0.78,
+        flatShading: true,
+    });
+    const titleMat = new THREE.MeshStandardMaterial({
+        map: textures.facadeTitleTex,
+        roughness: 0.72,
+        flatShading: true,
+    });
+    const shutterMat = new THREE.MeshStandardMaterial({
+        color: 0x694836,
+        roughness: 0.75,
+        flatShading: true,
+    });
+    const glassMat = new THREE.MeshStandardMaterial({
+        color: 0x76a8cc,
+        roughness: 0.35,
+        metalness: 0.15,
+        flatShading: true,
+    });
+    const ironMat = new THREE.MeshStandardMaterial({
+        color: 0x1d4352,
+        roughness: 0.55,
+        metalness: 0.25,
+        flatShading: true,
+    });
+    const whiteMat = new THREE.MeshStandardMaterial({
+        color: 0xf7f3ea,
+        roughness: 0.7,
+        flatShading: true,
+    });
+    const lampMat = new THREE.MeshStandardMaterial({
+        color: 0xfff8dc,
+        emissive: 0xffe49e,
+        emissiveIntensity: 0.6,
+        roughness: 0.4,
+    });
+
+    const buildingGroup = new THREE.Group();
+    const mainHall = new THREE.Mesh(new THREE.BoxGeometry(10.6, 3.3, 1.4), facadeMat);
+    mainHall.position.set(-0.4, 1.1, -6.2);
+    mainHall.castShadow = true;
+    mainHall.receiveShadow = true;
+    buildingGroup.add(mainHall);
+
+    const titleBand = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.52, 0.12), titleMat);
+    titleBand.position.set(-0.4, 2.38, -5.45);
+    buildingGroup.add(titleBand);
+
+    const awning = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.14, 0.42), trimMat);
+    awning.position.set(-0.4, 1.98, -5.36);
+    buildingGroup.add(awning);
+
+    const shutterX = [-3.6, -2.95, -2.3, -1.65, 0.7, 1.35, 2.0, 2.65];
+    shutterX.forEach((sx) => {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.78, 0.14), shutterMat);
+        win.position.set(sx, 1.42, -5.46);
+        buildingGroup.add(win);
+    });
+
+    const upperWing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.1, 1.4), whiteMat);
+    upperWing.position.set(3.8, 3.25, -7.2);
+    buildingGroup.add(upperWing);
+
+    for (let i = 0; i < 6; i++) {
+        const uw = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.65, 0.12), glassMat);
+        uw.position.set(1.3 + i * 0.96, 3.25, -6.45);
+        buildingGroup.add(uw);
+    }
+
+    campus.add(buildingGroup);
+
+    const gateGroup = new THREE.Group();
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.05, 0.75), whiteMat);
+    pillar.position.set(-1.9, -0.5, -3.5);
+    pillar.castShadow = true;
+    gateGroup.add(pillar);
+
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), lampMat);
+    lamp.position.set(-1.9, 0.68, -3.5);
+    gateGroup.add(lamp);
+
+    for (let i = 0; i < 16; i++) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.55, 0.07), ironMat);
+        bar.position.set(-6.8 + i * 0.28, -0.7, -3.5);
+        gateGroup.add(bar);
+    }
+    const railTop = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.08, 0.08), ironMat);
+    railTop.position.set(-4.65, -0.02, -3.5);
+    gateGroup.add(railTop);
+    const railMid = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.08, 0.08), ironMat);
+    railMid.position.set(-4.65, -0.8, -3.5);
+    gateGroup.add(railMid);
+
+    for (let i = 0; i < 12; i++) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.55, 0.07), ironMat);
+        bar.position.set(3.4 + i * 0.28, -0.7, -3.5);
+        gateGroup.add(bar);
+    }
+    const rightRailTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 0.08), ironMat);
+    rightRailTop.position.set(4.95, -0.02, -3.5);
+    gateGroup.add(rightRailTop);
+
+    campus.add(gateGroup);
+
+    const signGroup = new THREE.Group();
+    const signWall = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.75, 0.65), whiteMat);
+    signWall.castShadow = true;
+    signWall.receiveShadow = true;
+    signGroup.add(signWall);
+
+    const signFaceMat = new THREE.MeshStandardMaterial({
+        map: textures.hcmusSignTex,
+        roughness: 0.55,
+        flatShading: true,
+    });
+    const signFace = new THREE.Mesh(new THREE.BoxGeometry(3.25, 1.5, 0.08), signFaceMat);
+    signFace.position.set(0, -0.02, 0.34);
+    signGroup.add(signFace);
+
+    signGroup.position.set(1.9, -0.62, -3.0);
+    campus.add(signGroup);
+
+    const trunkMat = new THREE.MeshStandardMaterial({
+        color: 0x593d2b,
+        roughness: 0.9,
+        flatShading: true,
+    });
+    const leafDark = new THREE.MeshStandardMaterial({
+        color: 0x2c6f3e,
+        roughness: 0.82,
+        flatShading: true,
+    });
+    const leafMid = new THREE.MeshStandardMaterial({
+        color: 0x459449,
+        roughness: 0.8,
+        flatShading: true,
+    });
+    const leafBright = new THREE.MeshStandardMaterial({
+        color: 0x73c458,
+        roughness: 0.75,
+        flatShading: true,
+    });
+
+    const createTree = (x: number, y: number, z: number, scale: number) => {
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.6, 0.32), trunkMat);
+        trunk.position.y = 1.0;
+        trunk.castShadow = true;
+        tree.add(trunk);
+
+        const clusters: [number, number, number, number, THREE.Material][] = [
+            [0, 2.5, 0, 1.15, leafDark],
+            [-0.75, 2.2, 0.25, 0.95, leafMid],
+            [0.8, 2.25, 0.2, 0.95, leafMid],
+            [-0.25, 3.05, 0.2, 0.95, leafBright],
+            [0.45, 2.9, -0.15, 0.85, leafBright],
+            [0, 2.0, 0.55, 0.78, leafMid],
+        ];
+        clusters.forEach(([cx, cy, cz, cr, mat]) => {
+            const c = new THREE.Mesh(new THREE.DodecahedronGeometry(cr, 0), mat);
+            c.position.set(cx, cy, cz);
+            c.castShadow = true;
+            tree.add(c);
+        });
+        tree.position.set(x, y, z);
+        tree.scale.setScalar(scale);
+        return tree;
+    };
+
+    const trees = [
+        createTree(-5.2, -1.5, -3.2, 1.15),
+        createTree(-3.4, -1.5, -4.4, 0.95),
+        createTree(5.2, -1.5, -3.3, 1.18),
+        createTree(6.8, -1.5, -4.5, 1.0),
+    ];
+    trees.forEach((t) => campus.add(t));
+
+    const bushGeo = new THREE.DodecahedronGeometry(0.32, 0);
+    for (let i = 0; i < 8; i++) {
+        const bush = new THREE.Mesh(bushGeo, i % 2 === 0 ? leafMid : leafBright);
+        bush.position.set(0.45 + i * 0.42, -1.42, -2.55 + (i % 2) * 0.12);
+        bush.scale.set(1.1, 0.8, 0.9);
+        campus.add(bush);
+    }
+    for (let i = 0; i < 5; i++) {
+        const bush = new THREE.Mesh(bushGeo, i % 2 === 0 ? leafDark : leafMid);
+        bush.position.set(-5.8 + i * 0.65, -1.42, -3.0);
+        bush.scale.set(1.2, 0.85, 0.9);
+        campus.add(bush);
+    }
+
+    return { campus, buildingGroup, gateGroup, signGroup, trees };
+}
+
+export function createCloudCluster(scale = 1) {
+    const cloud = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xd9ecff,
+        emissiveIntensity: 0.25,
+        roughness: 0.9,
+        flatShading: true,
+    });
+    const boxes: [number, number, number, number, number, number][] = [
+        [0, 0, 0, 1.4, 0.44, 0.5],
+        [-0.55, 0.18, 0.04, 0.72, 0.42, 0.44],
+        [0.52, 0.14, -0.04, 0.8, 0.36, 0.44],
+        [0.08, 0.32, 0, 0.68, 0.32, 0.4],
+    ];
+    boxes.forEach(([x, y, z, w, h, d]) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        cloud.add(m);
+    });
+    cloud.scale.setScalar(scale);
+    return cloud;
+}
+
+export function createGradCap(scale = 1) {
+    const cap = new THREE.Group();
+    const blackMat = new THREE.MeshStandardMaterial({
+        color: 0x1b1e26,
+        roughness: 0.68,
+        flatShading: true,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4bd3e,
+        roughness: 0.42,
+        metalness: 0.2,
+        flatShading: true,
+    });
+
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.19, 12), blackMat);
+    crown.position.y = -0.06;
+    cap.add(crown);
+
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.055, 0.68), blackMat);
+    board.position.y = 0.06;
+    board.rotation.y = Math.PI / 4;
+    cap.add(board);
+
+    const button = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 8), goldMat);
+    button.position.y = 0.1;
+    cap.add(button);
+
+    const tasselPivot = new THREE.Group();
+    tasselPivot.position.set(0, 0.09, 0);
+    const cord = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.32, 0.03), goldMat);
+    cord.position.set(0.26, -0.14, 0.26);
+    cord.rotation.z = -0.22;
+    tasselPivot.add(cord);
+
+    const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.15, 8), goldMat);
+    tassel.position.set(0.3, -0.32, 0.26);
+    tasselPivot.add(tassel);
+    cap.add(tasselPivot);
+
+    cap.scale.setScalar(scale);
+    return { group: cap, tasselPivot };
+}
+
+export function createDiplomaRoll(scale = 1, ribbonColor = 0xd6453a) {
+    const scroll = new THREE.Group();
+    const paperMat = new THREE.MeshStandardMaterial({
+        color: 0xfbf4e4,
+        roughness: 0.72,
+        flatShading: true,
+    });
+    const ribbonMat = new THREE.MeshStandardMaterial({
+        color: ribbonColor,
+        roughness: 0.52,
+        flatShading: true,
+    });
+
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.72, 12), paperMat);
+    tube.rotation.z = Math.PI / 2;
+    scroll.add(tube);
+
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.12, 12), ribbonMat);
+    band.rotation.z = Math.PI / 2;
+    scroll.add(band);
+
+    const tailL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.16, 0.04), ribbonMat);
+    tailL.position.set(-0.04, -0.14, 0.06);
+    tailL.rotation.z = 0.32;
+    scroll.add(tailL);
+
+    const tailR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.16, 0.04), ribbonMat);
+    tailR.position.set(0.04, -0.14, 0.06);
+    tailR.rotation.z = -0.32;
+    scroll.add(tailR);
+
+    scroll.scale.setScalar(scale);
+    return scroll;
+}
+
+export function createGradBalloon(color: number, scale = 1) {
+    const balloon = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.35,
+        metalness: 0.08,
+    });
+    const stringMat = new THREE.MeshBasicMaterial({ color: 0xf7f2ea });
+
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), mat);
+    sphere.scale.set(1, 1.18, 1);
+    balloon.add(sphere);
+
+    const knot = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.06, 8), mat);
+    knot.position.y = -0.29;
+    balloon.add(knot);
+
+    const string = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.65, 6), stringMat);
+    string.position.y = -0.64;
+    balloon.add(string);
+
+    balloon.scale.setScalar(scale);
+    return balloon;
+}
+
+export function createAcademicBooks(scale = 1) {
+    const group = new THREE.Group();
+    const pageMat = new THREE.MeshStandardMaterial({
+        color: 0xfbf4e4,
+        roughness: 0.78,
+        flatShading: true,
+    });
+    const colors = [0x0b58c8, 0xd6453a, 0x2e6f40];
+    const dims: [number, number, number][] = [
+        [0.62, 0.13, 0.44],
+        [0.54, 0.12, 0.4],
+        [0.48, 0.11, 0.36],
+    ];
+    dims.forEach(([w, h, d], idx) => {
+        const book = new THREE.Group();
+        const coverMat = new THREE.MeshStandardMaterial({
+            color: colors[idx],
+            roughness: 0.7,
+            flatShading: true,
+        });
+        book.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), coverMat));
+        const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.05, h - 0.03, d - 0.05), pageMat);
+        pages.position.x = 0.025;
+        book.add(pages);
+        book.position.y = idx * 0.13 - 0.12;
+        book.rotation.y = (idx - 1) * 0.16;
+        group.add(book);
+    });
+
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4bd3e,
+        roughness: 0.35,
+        metalness: 0.35,
+        flatShading: true,
+    });
+    const medal = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.035, 10), goldMat);
+    medal.rotation.x = Math.PI / 2;
+    medal.position.set(0.32, 0.1, 0.16);
+    group.add(medal);
+
+    group.scale.setScalar(scale);
+    return group;
+}

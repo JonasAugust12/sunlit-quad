@@ -6,80 +6,118 @@
 }
 
 :root {
-    --sm-bg: #f7f2ea;
-    --sm-surface: #eee5d7;
-    --sm-ink: #211c17;
-    --sm-muted: #665c51;
-    --sm-accent: #b4532a;
-    --sm-line: rgb(33 28 23 / 14%);
+    --sm-bg: #faf6ee;
+    --sm-surface: #f1eadc;
+    --sm-ink: #1b222c;
+    --sm-muted: #525d6d;
+    --sm-accent: #0b58c8;
+    --sm-gold: #d99b26;
+    --sm-line: rgb(11 88 200 / 16%);
 }
 
 body {
-    background: var(--sm-bg);
+    background: #6bb7f5;
     color: var(--sm-ink);
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
 }
 
-.sm-card {
-    background: rgb(247 242 234 / 72%);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border: 1px solid rgb(255 255 255 / 68%);
-    border-radius: 16px;
+@keyframes pixelFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes pixelSparkle {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+.sm-card,
+.pixel-card {
+    background: rgb(250 246 238 / 88%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 2px solid rgb(11 88 200 / 62%);
+    border-radius: 14px;
     box-shadow:
-        0 20px 50px -16px rgb(35 28 61 / 26%),
-        inset 0 1px 0 rgb(255 255 255 / 72%);
+        0 22px 50px -14px rgb(11 88 200 / 24%),
+        6px 6px 0 rgb(11 88 200 / 14%),
+        inset 0 0 0 1px rgb(217 155 38 / 45%);
 }
 
-.sm-surface {
-    background: rgb(238 229 215 / 74%);
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
-    border: 1px solid rgb(255 255 255 / 60%);
-    border-radius: 12px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+.sm-surface,
+.pixel-surface {
+    background: rgb(243 237 224 / 86%);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    border: 1.5px solid rgb(11 88 200 / 24%);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%);
 }
 
-.sm-btn-primary {
-    background: var(--sm-ink);
-    color: var(--sm-bg);
-    border: 1px solid var(--sm-ink);
-    border-radius: 8px;
-    transition:
-        transform 160ms ease,
-        background-color 160ms ease;
-}
-
-.sm-btn-primary:hover {
+.sm-btn-primary,
+.pixel-btn-primary {
     background: var(--sm-accent);
-    border-color: var(--sm-accent);
-    transform: translateY(-2px);
-}
-
-.sm-btn-primary:active {
-    transform: translateY(1px);
-}
-
-.sm-btn-secondary {
-    background: transparent;
-    color: var(--sm-ink);
-    border: 1px solid rgb(33 28 23 / 26%);
+    color: #ffffff;
+    border: 2px solid var(--sm-ink);
     border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--sm-ink);
     transition:
-        transform 160ms ease,
-        border-color 160ms ease,
-        background-color 160ms ease;
+        transform 140ms ease,
+        background-color 140ms ease,
+        box-shadow 140ms ease;
 }
 
-.sm-btn-secondary:hover {
-    background: var(--sm-surface);
-    border-color: var(--sm-ink);
-    transform: translateY(-2px);
+.sm-btn-primary:hover,
+.pixel-btn-primary:hover {
+    background: #0946a1;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--sm-ink);
 }
 
-.sm-btn-secondary:active {
-    transform: translateY(1px);
+.sm-btn-primary:active,
+.pixel-btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--sm-ink);
+}
+
+.sm-btn-secondary,
+.pixel-btn-secondary {
+    background: var(--sm-bg);
+    color: var(--sm-accent);
+    border: 2px solid var(--sm-accent);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 rgb(11 88 200 / 18%);
+    transition:
+        transform 140ms ease,
+        border-color 140ms ease,
+        background-color 140ms ease,
+        box-shadow 140ms ease;
+}
+
+.sm-btn-secondary:hover,
+.pixel-btn-secondary:hover {
+    background: #eef4fd;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgb(11 88 200 / 24%);
+}
+
+.sm-btn-secondary:active,
+.pixel-btn-secondary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgb(11 88 200 / 18%);
 }
 
 @media (prefers-reduced-motion: reduce) {
