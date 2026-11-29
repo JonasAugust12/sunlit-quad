@@ -244,11 +244,11 @@ export function GraduationInvitation({
         setTimeout(() => {
             setInterlude(true);
             window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
-        }, 850);
+        }, 1750);
         setTimeout(() => {
             setInterlude(false);
             setShowContent(true);
-        }, 2850);
+        }, 3850);
     };
 
     const toggleAudio = () => {
@@ -289,13 +289,23 @@ export function GraduationInvitation({
             />
 
             {interlude ? (
-                <div className="pointer-events-none relative z-20 flex min-h-[75dvh] w-full flex-col items-center justify-start pt-10 text-center">
+                <div className="pointer-events-none relative z-20 flex min-h-[75dvh] w-full flex-col items-center justify-start gap-4 pt-8 text-center">
                     <div className="pixel-surface inline-flex animate-[saltmarshEnter_0.45s_ease_both] items-center gap-2.5 rounded-full px-5 py-2 shadow-lg">
                         <PixelCapOrnament />
                         <span className="font-serif text-[22px] tracking-wide text-[#0B58C8] sm:text-[26px]">
                             {UI_COPY.cb1}
                         </span>
                         <PixelSparkle />
+                    </div>
+
+                    <div className="relative inline-flex animate-[saltmarshEnter_0.55s_0.1s_ease_both] items-center justify-center">
+                        <div className="relative flex items-center gap-2.5 border-y-2 border-[#F4BD3E] bg-[#B9292F] px-7 py-2 text-[#FAF6EE] shadow-[0_12px_28px_rgba(185,41,47,0.45),4px_4px_0_#1B222C] sm:px-9 sm:py-2.5">
+                            <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
+                            <span className="font-serif text-[24px] tracking-[0.12em] text-[#FAF6EE] sm:text-[30px]">
+                                {UI_COPY.sh}
+                            </span>
+                            <span className="h-2 w-2 bg-[#F4BD3E]" aria-hidden="true" />
+                        </div>
                     </div>
                 </div>
             ) : !showContent ? (
