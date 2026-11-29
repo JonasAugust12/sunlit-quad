@@ -332,14 +332,16 @@ export function GraduationInvitation({
                     </div>
 
                     <div
-                        className={`pixel-card relative mt-1 w-full space-y-2.5 px-6 py-5 transition-all duration-500 ${
+                        className={`envelope-glass relative mt-1 w-full space-y-2.5 px-5 py-4 transition-all duration-500 sm:px-6 sm:py-5 ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <h1 className="font-serif text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] sm:text-[34px]">
+                        <h1 className="font-serif text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] sm:text-[36px]">
                             <BlurText text={envelopeHeading} />
                         </h1>
-                        <p className="text-[15px] text-[#525D6D] sm:text-base">{UI_COPY.ehi}</p>
+                        <p className="text-[14px] font-medium text-[#1B222C]/85 drop-shadow-[0_1px_2px_rgba(255,255,255,0.75)] sm:text-base">
+                            {UI_COPY.ehi}
+                        </p>
 
                         <div className="pt-1">
                             <Magnet>
