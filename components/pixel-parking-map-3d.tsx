@@ -226,10 +226,18 @@ export function PixelParkingMap3D() {
         advRoad.receiveShadow = true;
         mapGroup.add(advRoad);
 
-        const sideRoadTop = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.04, 0.46), roadMat);
-        sideRoadTop.position.set(-1.9, 0.02, -1.75);
-        sideRoadTop.rotation.y = 0.16;
-        mapGroup.add(sideRoadTop);
+        const medianMat = new THREE.MeshStandardMaterial({ color: 0x5f8d68, roughness: 0.8 });
+        const medianStrip = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.07, 9.4), medianMat);
+        medianStrip.position.set(0.05, 0.035, 0);
+        medianStrip.rotation.y = 0.17;
+        mapGroup.add(medianStrip);
+
+        const motoLaneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.82 });
+        const motoLane = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 9.4), motoLaneMat);
+        motoLane.position.set(-0.27, 0.02, 0);
+        motoLane.rotation.y = 0.17;
+        motoLane.receiveShadow = true;
+        mapGroup.add(motoLane);
 
         const shortcutPath = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 2.35), shortcutMat);
         shortcutPath.position.set(-1.75, 0.02, 1.05);
@@ -237,22 +245,22 @@ export function PixelParkingMap3D() {
         mapGroup.add(shortcutPath);
 
         const overpassGroup = new THREE.Group();
-        overpassGroup.position.set(0.46, 0, -2.05);
+        overpassGroup.position.set(0.32, 0, -2.05);
         overpassGroup.rotation.y = 0.17;
 
-        const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.12, 0.42), pureWhiteMat);
+        const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.12, 0.42), pureWhiteMat);
         bridgeDeck.position.y = 0.72;
         bridgeDeck.castShadow = true;
         overpassGroup.add(bridgeDeck);
 
-        const railFront = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.14, 0.04), blueMat);
+        const railFront = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 0.04), blueMat);
         railFront.position.set(0, 0.84, 0.19);
         overpassGroup.add(railFront);
-        const railBack = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.14, 0.04), blueMat);
+        const railBack = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 0.04), blueMat);
         railBack.position.set(0, 0.84, -0.19);
         overpassGroup.add(railBack);
 
-        [-0.95, 0.95].forEach((px) => {
+        [-1.12, 1.12].forEach((px) => {
             const pier = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.34), concreteMat);
             pier.position.set(px, 0.36, 0);
             pier.castShadow = true;
@@ -461,57 +469,70 @@ export function PixelParkingMap3D() {
         const routeConfigs = [
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(-1.85, 0.2, -2.55),
-                    new THREE.Vector3(-0.3, 0.2, -1.85),
-                    new THREE.Vector3(-0.08, 0.2, -0.55),
-                    new THREE.Vector3(-0.45, 0.2, -0.35),
+                    new THREE.Vector3(-1.35, 0.16, -2.65),
+                    new THREE.Vector3(-0.72, 0.16, -2.05),
+                    new THREE.Vector3(-0.55, 0.16, -0.85),
+                    new THREE.Vector3(-0.32, 0.16, -0.35),
                 ]),
-                color: 0xf4bd3e,
+                color: 0xf59e0b,
             },
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(-2.0, 0.2, 1.9),
-                    new THREE.Vector3(-1.82, 0.2, 1.05),
-                    new THREE.Vector3(-1.58, 0.2, 0.25),
-                    new THREE.Vector3(-1.25, 0.2, -0.2),
+                    new THREE.Vector3(-2.0, 0.16, 1.9),
+                    new THREE.Vector3(-1.82, 0.16, 1.05),
+                    new THREE.Vector3(-1.58, 0.16, 0.25),
+                    new THREE.Vector3(-1.25, 0.16, -0.2),
                 ]),
                 color: 0x0284c7,
             },
             {
                 curve: new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(1.8, 0.2, -2.3),
-                    new THREE.Vector3(1.25, 0.85, -2.18),
-                    new THREE.Vector3(0.46, 0.88, -2.05),
-                    new THREE.Vector3(-0.32, 0.85, -1.92),
-                    new THREE.Vector3(-0.55, 0.2, -1.4),
-                    new THREE.Vector3(-0.5, 0.2, -0.55),
+                    new THREE.Vector3(1.85, 0.16, -2.3),
+                    new THREE.Vector3(1.28, 0.88, -2.18),
+                    new THREE.Vector3(0.32, 0.9, -2.05),
+                    new THREE.Vector3(-0.62, 0.88, -1.9),
+                    new THREE.Vector3(-0.68, 0.16, -1.25),
+                    new THREE.Vector3(-0.38, 0.16, -0.48),
                 ]),
                 color: 0xe11d48,
             },
         ];
 
         const routeArrows: Array<{
-            mesh: THREE.Mesh;
+            mesh: THREE.Group;
             curve: THREE.CatmullRomCurve3;
             offset: number;
         }> = [];
-        const arrowGeo = new THREE.ConeGeometry(0.11, 0.28, 12);
+        const arrowHeadGeo = new THREE.ConeGeometry(0.15, 0.34, 4);
+        const arrowRimGeo = new THREE.SphereGeometry(0.08, 10, 10);
+        const arrowWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
         const upVec = new THREE.Vector3(0, 1, 0);
 
         routeConfigs.forEach((rc) => {
-            const tubeGeo = new THREE.TubeGeometry(rc.curve, 36, 0.04, 10, false);
-            const tubeMat = new THREE.MeshBasicMaterial({
+            const dotCount = 16;
+            const dotMat = new THREE.MeshBasicMaterial({
                 color: rc.color,
                 transparent: true,
-                opacity: 0.88,
+                opacity: 0.72,
             });
-            mapGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+            const dotGeo = new THREE.SphereGeometry(0.055, 8, 8);
+            for (let i = 0; i <= dotCount; i++) {
+                const dot = new THREE.Mesh(dotGeo, dotMat);
+                dot.position.copy(rc.curve.getPointAt(i / dotCount));
+                mapGroup.add(dot);
+            }
 
             const headMat = new THREE.MeshBasicMaterial({ color: rc.color });
-            [0, 0.5].forEach((offset) => {
-                const arrow = new THREE.Mesh(arrowGeo, headMat);
-                mapGroup.add(arrow);
-                routeArrows.push({ mesh: arrow, curve: rc.curve, offset });
+            [0, 0.33, 0.66].forEach((offset) => {
+                const nav = new THREE.Group();
+                const cone = new THREE.Mesh(arrowHeadGeo, headMat);
+                cone.scale.set(1, 1, 0.55);
+                nav.add(cone);
+                const core = new THREE.Mesh(arrowRimGeo, arrowWhiteMat);
+                core.position.y = -0.06;
+                nav.add(core);
+                mapGroup.add(nav);
+                routeArrows.push({ mesh: nav, curve: rc.curve, offset });
             });
         });
 
@@ -636,7 +657,9 @@ export function PixelParkingMap3D() {
                 lb.tex.dispose();
                 lb.mat.dispose();
             });
-            arrowGeo.dispose();
+            arrowHeadGeo.dispose();
+            arrowRimGeo.dispose();
+            arrowWhiteMat.dispose();
 
             mapGroup.traverse((obj) => {
                 if (obj instanceof THREE.Mesh) {
