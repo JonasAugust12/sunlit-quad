@@ -22,15 +22,23 @@ body {
 }
 
 .sm-card {
-    background: var(--sm-bg);
-    border: 1px solid var(--sm-line);
-    border-radius: 12px;
+    background: rgb(247 242 234 / 64%);
+    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    border: 1px solid rgb(255 255 255 / 68%);
+    border-radius: 16px;
+    box-shadow:
+        0 20px 50px -16px rgb(33 28 23 / 14%),
+        inset 0 1px 0 rgb(255 255 255 / 72%);
 }
 
 .sm-surface {
-    background: var(--sm-surface);
-    border: 1px solid var(--sm-line);
-    border-radius: 10px;
+    background: rgb(238 229 215 / 62%);
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
 }
 
 .sm-btn-primary {
