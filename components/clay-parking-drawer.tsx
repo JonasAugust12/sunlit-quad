@@ -1,64 +1,100 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Car, ChevronDown } from 'lucide-react';
+import { ThreePixelIcon, type ThreeIconName } from '@/components/three-pixel-icon';
 import { EVENT_INFO, UI_COPY } from '@/lib/guests';
+
+const PARKING_META: Array<{
+    icon: ThreeIconName;
+    badge: string;
+    recommended?: boolean;
+}> = [
+    { icon: 'school-hs', badge: '#1 Khuyên dùng', recommended: true },
+    { icon: 'university', badge: '#2 Gần trường' },
+    { icon: 'mall', badge: '#3 Trong nhà' },
+];
 
 export function ClayParkingDrawer() {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className="border-t border-[#211C17]/14 pt-4">
+        <div className="border-t border-[#0B58C8]/16 pt-4">
             <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
-                className="flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-between py-2 text-left text-[15px] font-semibold text-[#211C17] transition hover:text-[#B4532A]"
+                className="flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-between py-2 text-left text-[15px] font-semibold text-[#1B222C] transition hover:text-[#0B58C8]"
             >
                 <span className="inline-flex items-center gap-2.5">
-                    <Car className="h-4 w-4 shrink-0 text-[#B4532A]" strokeWidth={1.8} />
+                    <ThreePixelIcon name="car" size={22} />
                     <span>{UI_COPY.pt}</span>
                 </span>
-                <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#665C51] transition-transform duration-200 ${
-                        open ? 'rotate-180' : ''
-                    }`}
+                <ThreePixelIcon
+                    name="chevron-down"
+                    size={16}
+                    className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
                 />
             </button>
 
             {open && (
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                    {EVENT_INFO.parking.map((spot) => (
-                        <a
-                            key={spot.name}
-                            href={spot.mapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#211C17]/14 bg-[#EEE5D7]/65 transition hover:-translate-y-0.5 hover:border-[#B4532A]"
-                        >
-                            <div className="relative h-28 w-full overflow-hidden bg-[#EEE5D7]">
-                                <img
-                                    src={spot.image}
-                                    alt={spot.name}
-                                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                                />
-                            </div>
-                            <div className="flex flex-1 flex-col justify-between p-3.5">
-                                <div>
-                                    <p className="text-[14px] font-semibold text-[#211C17] group-hover:text-[#B4532A]">
-                                        {spot.name}
-                                    </p>
-                                    <p className="mt-1 text-[12px] leading-snug text-[#665C51]">
-                                        {spot.note}
-                                    </p>
+                    {EVENT_INFO.parking.map((spot, idx) => {
+                        const meta = PARKING_META[idx] ?? PARKING_META[2];
+                        return (
+                            <a
+                                key={spot.name}
+                                href={spot.mapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`group flex flex-col overflow-hidden rounded-[10px] border-2 bg-[#FAF6EE]/75 backdrop-blur-sm transition hover:-translate-y-0.5 ${
+                                    meta.recommended
+                                        ? 'border-[#D99B26] shadow-[3px_3px_0_rgba(217,155,38,0.28)] hover:border-[#0B58C8]'
+                                        : 'border-[#0B58C8]/22 hover:border-[#0B58C8]'
+                                }`}
+                            >
+                                <div className="relative h-28 w-full overflow-hidden bg-[#F1EADC]">
+                                    <img
+                                        src={spot.image}
+                                        alt={spot.name}
+                                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                                    />
+                                    <span
+                                        className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold shadow-sm ${
+                                            meta.recommended
+                                                ? 'bg-[#D99B26] text-[#1B222C]'
+                                                : 'bg-[#1B222C]/82 text-[#FAF6EE]'
+                                        }`}
+                                    >
+                                        {meta.recommended && (
+                                            <ThreePixelIcon name="star-medal" size={13} />
+                                        )}
+                                        <span>{meta.badge}</span>
+                                    </span>
                                 </div>
-                                <span className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-[#211C17] group-hover:text-[#B4532A]">
-                                    <span>{UI_COPY.pm}</span>
-                                    <ArrowUpRight className="h-3.5 w-3.5" />
-                                </span>
-                            </div>
-                        </a>
-                    ))}
+                                <div className="flex flex-1 flex-col justify-between p-3.5">
+                                    <div>
+                                        <div className="flex items-start gap-2">
+                                            <ThreePixelIcon
+                                                name={meta.icon}
+                                                size={24}
+                                                className="mt-0.5"
+                                            />
+                                            <p className="text-[14px] font-semibold text-[#1B222C] group-hover:text-[#0B58C8]">
+                                                {spot.name}
+                                            </p>
+                                        </div>
+                                        <p className="mt-1.5 text-[12px] leading-snug text-[#525D6D]">
+                                            {spot.note}
+                                        </p>
+                                    </div>
+                                    <span className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B58C8]">
+                                        <span>{UI_COPY.pm}</span>
+                                        <ThreePixelIcon name="arrow-up-right" size={14} />
+                                    </span>
+                                </div>
+                            </a>
+                        );
+                    })}
                 </div>
             )}
         </div>

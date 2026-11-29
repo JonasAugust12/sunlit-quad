@@ -1,13 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Calendar, Clock, MailOpen, MapPin, Navigation, Phone } from 'lucide-react';
 import { ClayCountdown } from '@/components/clay-countdown';
 import { ClayEnvelope3D } from '@/components/clay-envelope-3d';
 import { ClayParkingDrawer } from '@/components/clay-parking-drawer';
 import { GraduateMascot } from '@/components/graduate-mascot';
 import { GraduationBackdrop3D } from '@/components/graduation-backdrop-3d';
 import { BlurText, Magnet } from '@/components/reactbits-effects';
+import { ThreePixelIcon } from '@/components/three-pixel-icon';
 import { EVENT_INFO, UI_COPY, getContactPhone } from '@/lib/guests';
 
 function PixelCapOrnament() {
@@ -347,7 +347,7 @@ export function GraduationInvitation({
                                     onClick={handleOpen}
                                     className="pixel-btn-primary inline-flex min-h-[46px] cursor-pointer touch-manipulation items-center gap-2.5 px-7 py-2.5 text-[15px] font-semibold"
                                 >
-                                    <MailOpen className="h-4 w-4" strokeWidth={1.9} />
+                                    <ThreePixelIcon name="mail-open" size={18} />
                                     <span>{UI_COPY.ob}</span>
                                 </button>
                             </Magnet>
@@ -358,13 +358,9 @@ export function GraduationInvitation({
                 <div className="relative z-10 w-full max-w-[1040px] animate-[saltmarshEnter_0.55s_cubic-bezier(0.22,1,0.36,1)_both]">
                     <header className="pixel-surface mb-4 flex items-center justify-between px-4 py-2.5 sm:mb-5 sm:px-5">
                         <div className="flex items-center gap-2.5 sm:gap-3">
-                            <img
-                                src="/images/hcmus-logo.png"
-                                alt={UI_COPY.sl}
-                                className="h-8 w-auto object-contain"
-                            />
+                            <ThreePixelIcon name="hcmus-logo" size={32} alt={UI_COPY.sl} />
                             <PixelCapOrnament />
-                            <span className="font-serif text-[17px] font-semibold tracking-[-0.015em] text-[#1B222C] sm:text-[19px]">
+                            <span className="font-serif text-[20px] font-normal tracking-normal text-[#1B222C] sm:text-[24px]">
                                 {UI_COPY.ht}
                             </span>
                             <PixelSparkle delay="0.6s" />
@@ -417,10 +413,10 @@ export function GraduationInvitation({
                                     ) : (
                                         <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3">
                                             <div className="flex items-center gap-3 text-left">
-                                                <img
-                                                    src="/images/hcmus-logo.png"
+                                                <ThreePixelIcon
+                                                    name="hcmus-logo"
+                                                    size={40}
                                                     alt={UI_COPY.sl}
-                                                    className="h-10 w-auto shrink-0 object-contain"
                                                 />
                                                 <div>
                                                     <p className="text-[13px] font-bold text-[#0B58C8]">
@@ -466,10 +462,7 @@ export function GraduationInvitation({
                                 <ul className="divide-y divide-[#0B58C8]/15 border-y border-[#0B58C8]/18 text-left">
                                     <li className="flex items-center justify-between gap-4 py-3">
                                         <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#525D6D]">
-                                            <Clock
-                                                className="h-4 w-4 text-[#0B58C8]"
-                                                strokeWidth={2}
-                                            />
+                                            <ThreePixelIcon name="clock" size={18} />
                                             <span>{UI_COPY.tl}</span>
                                         </span>
                                         <span className="text-right text-[14px] font-semibold text-[#1B222C] tabular-nums sm:text-[15px]">
@@ -478,10 +471,7 @@ export function GraduationInvitation({
                                     </li>
                                     <li className="flex items-center justify-between gap-4 py-3">
                                         <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-[#525D6D]">
-                                            <MapPin
-                                                className="h-4 w-4 text-[#0B58C8]"
-                                                strokeWidth={2}
-                                            />
+                                            <ThreePixelIcon name="map-pin" size={18} />
                                             <span>{UI_COPY.pl}</span>
                                         </span>
                                         <span className="text-right text-[14px] font-semibold text-[#1B222C] sm:text-[15px]">
@@ -501,10 +491,7 @@ export function GraduationInvitation({
                                                 rel="noopener noreferrer"
                                                 className="pixel-btn-primary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-3 py-2.5 text-[14px] font-semibold sm:px-4 sm:text-[15px]"
                                             >
-                                                <Navigation
-                                                    className="h-4 w-4 shrink-0"
-                                                    strokeWidth={2}
-                                                />
+                                                <ThreePixelIcon name="navigation" size={18} />
                                                 <span>{UI_COPY.db}</span>
                                             </a>
                                         </Magnet>
@@ -521,10 +508,7 @@ export function GraduationInvitation({
                                                 rel={isMobile ? undefined : 'noopener noreferrer'}
                                                 className="pixel-btn-secondary inline-flex min-h-[46px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-3 py-2.5 text-[14px] font-semibold sm:px-4 sm:text-[15px]"
                                             >
-                                                <Calendar
-                                                    className="h-4 w-4 shrink-0 text-[#0B58C8]"
-                                                    strokeWidth={2}
-                                                />
+                                                <ThreePixelIcon name="calendar" size={18} />
                                                 <span>{UI_COPY.cb}</span>
                                             </a>
                                         </Magnet>
@@ -534,10 +518,7 @@ export function GraduationInvitation({
                                         href={`tel:${phone}`}
                                         className="pixel-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
                                     >
-                                        <Phone
-                                            className="h-4 w-4 shrink-0 text-[#0B58C8]"
-                                            strokeWidth={2}
-                                        />
+                                        <ThreePixelIcon name="phone" size={18} />
                                         <span>
                                             {UI_COPY.cp}
                                             {formattedPhone}
