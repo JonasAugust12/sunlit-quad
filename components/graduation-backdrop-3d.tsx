@@ -401,7 +401,7 @@ export function GraduationBackdrop3D() {
         const applyResponsiveScene = (nextMode: SceneMode) => {
             mode = nextMode;
             const w = window.innerWidth;
-            const h = window.innerHeight;
+            const h = container.clientHeight || window.innerHeight;
             camera.aspect = w / h;
 
             if (nextMode === 'mobile') {
@@ -537,9 +537,14 @@ export function GraduationBackdrop3D() {
             targetDragPitch = THREE.MathUtils.clamp(targetDragPitch + dy * 0.002, -0.16, 0.16);
         };
 
+        let lastWidth = window.innerWidth;
+        let lastHeight = container.clientHeight || window.innerHeight;
+
         const onPointerDown = (e: PointerEvent) => {
+            if (e.pointerType === 'touch') return;
             const el = e.target as HTMLElement | null;
-            if (el?.closest('button, a, input, [role="dialog"], .pixel-card')) return;
+            if (el?.closest('button, a, input, [role="dialog"], .pixel-card, .envelope-glass'))
+                return;
             isDragging = true;
             lastPointerX = e.clientX;
             lastPointerY = e.clientY;
@@ -550,7 +555,12 @@ export function GraduationBackdrop3D() {
         };
 
         const onResize = () => {
-            applyResponsiveScene(getSceneMode(window.innerWidth));
+            const w = window.innerWidth;
+            const h = container.clientHeight || window.innerHeight;
+            if (w === lastWidth && Math.abs(h - lastHeight) < 150) return;
+            lastWidth = w;
+            lastHeight = h;
+            applyResponsiveScene(getSceneMode(w));
         };
 
         window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -844,7 +854,7 @@ export function GraduationBackdrop3D() {
     return (
         <div
             ref={mountRef}
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+            className="pointer-events-none fixed inset-0 z-0 h-[100lvh] w-full overflow-hidden touch-pan-y"
             aria-hidden="true"
         />
     );

@@ -8,11 +8,32 @@ const PARKING_META: Array<{
     icon: ThreeIconName;
     badge: string;
     price: string;
+    payIcon: ThreeIconName;
+    payLabel: string;
     recommended?: boolean;
 }> = [
-    { icon: 'school-hs', badge: 'Highly rcm', price: '4–6K · Không CK', recommended: true },
-    { icon: 'university', badge: '#2 Gần trường', price: '4–6K · Không CK' },
-    { icon: 'mall', badge: '#3 Trong nhà', price: '~10K · Có CK' },
+    {
+        icon: 'school-hs',
+        badge: 'Highly rcm',
+        price: '4–6K',
+        payIcon: 'cash',
+        payLabel: 'Tiền mặt',
+        recommended: true,
+    },
+    {
+        icon: 'university',
+        badge: '#2 Gần trường',
+        price: '4–6K',
+        payIcon: 'cash',
+        payLabel: 'Tiền mặt',
+    },
+    {
+        icon: 'mall',
+        badge: '#3 Trong nhà',
+        price: '~10K',
+        payIcon: 'qr-bank',
+        payLabel: 'QR / CK',
+    },
 ];
 
 export function ClayParkingDrawer() {
@@ -89,8 +110,12 @@ export function ClayParkingDrawer() {
                                         </p>
                                     </div>
                                     <div className="mt-2.5 flex items-center justify-between gap-2">
-                                        <span className="inline-flex items-center rounded-[5px] border border-[#0B58C8]/30 bg-[#EEF4FD] px-2 py-0.5 font-serif text-[16px] leading-none text-[#0B58C8]">
-                                            {meta.price}
+                                        <span
+                                            title={meta.payLabel}
+                                            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#0B58C8]/30 bg-[#EEF4FD] px-2 py-0.5 font-serif text-[16px] leading-none text-[#0B58C8]"
+                                        >
+                                            <ThreePixelIcon name={meta.payIcon} size={15} />
+                                            <span>{meta.price}</span>
                                         </span>
                                         <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B58C8]">
                                             <span>{UI_COPY.pm}</span>

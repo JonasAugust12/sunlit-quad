@@ -17,7 +17,9 @@ export type ThreeIconName =
     | 'university'
     | 'mall'
     | 'hcmus-logo'
-    | 'star-medal';
+    | 'star-medal'
+    | 'cash'
+    | 'qr-bank';
 
 const iconCache = new Map<ThreeIconName, string>();
 let sharedRenderer: THREE.WebGLRenderer | null = null;
@@ -264,6 +266,40 @@ function buildIconMesh(name: ThreeIconName): THREE.Group {
         const core = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), cream);
         g.add(core);
         g.rotation.set(0.25, 0.4, 0);
+    } else if (name === 'cash') {
+        const billBot = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.72), green);
+        billBot.position.y = -0.14;
+        g.add(billBot);
+        const billTop = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.72), green);
+        billTop.position.y = 0.06;
+        g.add(billTop);
+        const band = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.4, 0.76), gold);
+        band.position.y = -0.04;
+        g.add(band);
+        const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.1, 10), cream);
+        coin.position.set(0.38, 0.18, 0.12);
+        g.add(coin);
+        g.rotation.set(0.36, -0.45, 0);
+    } else if (name === 'qr-bank') {
+        const card = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 0.16), cream);
+        g.add(card);
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.1), blue);
+        g.add(frame);
+        const qrCoords: [number, number][] = [
+            [-0.28, 0.28],
+            [0.28, 0.28],
+            [-0.28, -0.28],
+            [0.05, 0.05],
+            [0.28, -0.22],
+            [0.0, 0.28],
+            [-0.04, -0.28],
+        ];
+        qrCoords.forEach(([qx, qy]) => {
+            const cell = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.18), dark);
+            cell.position.set(qx, qy, 0.06);
+            g.add(cell);
+        });
+        g.rotation.set(0.18, -0.28, 0);
     }
 
     return g;

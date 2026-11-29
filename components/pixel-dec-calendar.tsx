@@ -28,18 +28,31 @@ export function PixelDecCalendar() {
                     aria-hidden="true"
                 >
                     <path
-                        d="M 10 14 C 55 2, 115 6, 154 24 C 172 32, 184 44, 194 56"
+                        id="dec6-flight-path"
+                        d="M 12 18 C 56 4, 118 8, 156 26 C 174 34, 184 44, 194 56"
                         stroke="#D99B26"
                         strokeWidth="2.5"
                         strokeDasharray="4 4"
                         strokeLinecap="square"
                     />
                     <path d="M 188 53 L 196 58 L 198 49" fill="#0B58C8" />
-                    <g transform="translate(152 14) rotate(22)">
-                        <rect x="0" y="3" width="12" height="2" fill="#0B58C8" />
-                        <rect x="3" y="1" width="6" height="2" fill="#6BB7F5" />
-                        <rect x="3" y="5" width="4" height="2" fill="#1B222C" />
-                        <rect x="10" y="3" width="3" height="2" fill="#D99B26" />
+                    <g>
+                        <g transform="translate(-7 -5)">
+                            <rect x="0" y="3" width="12" height="2" fill="#0B58C8" />
+                            <rect x="3" y="1" width="6" height="2" fill="#6BB7F5" />
+                            <rect x="3" y="5" width="4" height="2" fill="#1B222C" />
+                            <rect x="10" y="3" width="3" height="2" fill="#D99B26" />
+                        </g>
+                        <animateMotion
+                            dur="3.6s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                            keyPoints="0;1;1"
+                            keyTimes="0;0.76;1"
+                            calcMode="linear"
+                        >
+                            <mpath href="#dec6-flight-path" />
+                        </animateMotion>
                     </g>
                 </svg>
 

@@ -19,6 +19,7 @@ body {
     background: #6bb7f5;
     color: var(--sm-ink);
     overflow-x: hidden;
+    overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
 }
 
