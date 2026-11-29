@@ -259,21 +259,41 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         sealGroup.position.set(0, -0.96, 0.07);
         flapPivot.add(sealGroup);
 
-        const sealDisc = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.24, 0.26, 0.07, 24),
-            new THREE.MeshPhysicalMaterial({ color: 0xb4532a, roughness: 0.52, sheen: 0.2 }),
-        );
+        const waxMat = new THREE.MeshPhysicalMaterial({
+            color: 0x9e1f28,
+            roughness: 0.42,
+            sheen: 0.35,
+            sheenColor: new THREE.Color(0xffb8b8),
+        });
+        const waxGoldMat = new THREE.MeshPhysicalMaterial({
+            color: 0xe8b84b,
+            roughness: 0.35,
+            metalness: 0.28,
+        });
+
+        const sealDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.075, 24), waxMat);
         sealDisc.rotation.x = Math.PI / 2;
         sealDisc.castShadow = true;
         sealGroup.add(sealDisc);
 
-        const sealGem = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.11, 0.11, 0.05, 20),
-            new THREE.MeshPhysicalMaterial({ color: 0xe08a5c, roughness: 0.48 }),
-        );
-        sealGem.rotation.x = Math.PI / 2;
-        sealGem.position.z = 0.03;
-        sealGroup.add(sealGem);
+        const blobGeo = new THREE.SphereGeometry(0.075, 10, 10);
+        const blobAngles = [0.2, 1.3, 2.4, 3.6, 4.7, 5.5];
+        blobAngles.forEach((ang, idx) => {
+            const r = 0.25 + (idx % 2) * 0.03;
+            const blob = new THREE.Mesh(blobGeo, waxMat);
+            blob.scale.set(1.1, 0.9, 0.55);
+            blob.position.set(Math.cos(ang) * r, Math.sin(ang) * r, -0.005);
+            sealGroup.add(blob);
+        });
+
+        const sealRim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.026, 10, 24), waxMat);
+        sealRim.position.z = 0.038;
+        sealGroup.add(sealRim);
+
+        const sealCrest = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), waxGoldMat);
+        sealCrest.scale.set(1, 1, 0.45);
+        sealCrest.position.z = 0.045;
+        sealGroup.add(sealCrest);
 
         const ribbonMat = new THREE.MeshPhysicalMaterial({
             color: 0xb9292f,
@@ -436,16 +456,24 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
                 onOpenRef.current();
             }
 
-            const ribbonFade = Math.max(0, 1 - Math.max(0, (unwrapProgress - 0.55) / 0.45));
+            const ribbonFade = Math.max(0, 1 - Math.max(0, (unwrapProgress - 0.58) / 0.42));
             ribbonMat.opacity = ribbonFade;
             ribbonGoldMat.opacity = ribbonFade;
             ribbonGroup.visible = ribbonFade > 0.02;
 
-            bowGroup.scale.setScalar(1 + unwrapProgress * 0.28);
-            bowGroup.position.z = 0.25 + unwrapProgress * 0.38;
-            bowGroup.rotation.z = unwrapProgress * 0.65;
-            ribbonH.position.y = -0.02 - unwrapProgress * 0.28;
-            ribbonV.position.x = unwrapProgress * 0.25;
+            const easeUnwrap = unwrapProgress * unwrapProgress * (3 - 2 * unwrapProgress);
+            bowGroup.scale.setScalar(1 + easeUnwrap * 0.36);
+            bowGroup.position.set(0, -0.02 + easeUnwrap * 0.35, 0.25 + easeUnwrap * 0.55);
+            bowGroup.rotation.set(-easeUnwrap * 0.35, easeUnwrap * 0.5, easeUnwrap * 0.9);
+            loopL.position.x = -0.2 - easeUnwrap * 0.18;
+            loopR.position.x = 0.2 + easeUnwrap * 0.18;
+            tailL.position.set(-0.12 - easeUnwrap * 0.14, -0.22 - easeUnwrap * 0.14, -0.01);
+            tailR.position.set(0.12 + easeUnwrap * 0.14, -0.22 - easeUnwrap * 0.14, -0.01);
+
+            ribbonH.scale.set(1 + easeUnwrap * 0.08, 1, 1 + easeUnwrap * 0.35);
+            ribbonH.position.y = -0.02 - easeUnwrap * 0.45;
+            ribbonV.scale.set(1, 1 + easeUnwrap * 0.08, 1 + easeUnwrap * 0.35);
+            ribbonV.position.x = easeUnwrap * 0.42;
 
             const targetOpen = openRef.current ? 1 : 0;
             openProgress += (targetOpen - openProgress) * Math.min(1, dt * 4.4);
@@ -497,6 +525,9 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
             flapGeo.dispose();
             loopGeo.dispose();
             tailGeo.dispose();
+            blobGeo.dispose();
+            waxMat.dispose();
+            waxGoldMat.dispose();
             ribbonMat.dispose();
             ribbonGoldMat.dispose();
             renderer.dispose();

@@ -244,11 +244,11 @@ export function GraduationInvitation({
         setTimeout(() => {
             setInterlude(true);
             window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
-        }, 2650);
+        }, 2300);
         setTimeout(() => {
             setInterlude(false);
             setShowContent(true);
-        }, 5350);
+        }, 5000);
     };
 
     const toggleAudio = () => {
@@ -353,6 +353,51 @@ export function GraduationInvitation({
                         >
                             <PixelSparkle delay="1.1s" />
                         </div>
+                        <div
+                            className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-500 motion-reduce:hidden ${
+                                opened ? 'opacity-0' : 'opacity-100'
+                            }`}
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 360 240"
+                                fill="none"
+                                className="h-[250px] w-[340px] -rotate-12 sm:h-[300px] sm:w-[420px] lg:h-[360px] lg:w-[520px] xl:h-[400px] xl:w-[580px]"
+                            >
+                                <g className="origin-center animate-[spin_14s_linear_infinite]">
+                                    <path
+                                        d="M 48 92 A 138 78 0 0 1 286 58"
+                                        stroke="#FFFFFF"
+                                        strokeOpacity="0.82"
+                                        strokeWidth="2.6"
+                                        strokeDasharray="6 6"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M 278 48 L 292 60 L 276 67"
+                                        stroke="#F4BD3E"
+                                        strokeWidth="3"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        d="M 312 148 A 138 78 0 0 1 74 182"
+                                        stroke="#FFFFFF"
+                                        strokeOpacity="0.82"
+                                        strokeWidth="2.6"
+                                        strokeDasharray="6 6"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M 82 192 L 68 180 L 84 173"
+                                        stroke="#0B58C8"
+                                        strokeWidth="3"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </g>
+                            </svg>
+                        </div>
                         <div className="relative z-10 flex w-full justify-center drop-shadow-[0_22px_32px_rgba(11,88,200,0.42)]">
                             <ClayEnvelope3D
                                 guestName={guestName}
@@ -380,38 +425,11 @@ export function GraduationInvitation({
                     </div>
 
                     <div
-                        className={`mt-2 flex flex-col items-center gap-1.5 transition-all duration-500 ${
+                        className={`mt-2 hidden items-center gap-2 transition-all duration-500 motion-reduce:inline-flex ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#1B222C] motion-reduce:hidden">
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                className="shrink-0 animate-[spin_5s_linear_infinite] text-[#0B58C8]"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M20 12a8 8 0 0 0-13.66-5.66L4 8.68"
-                                    stroke="currentColor"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="square"
-                                />
-                                <path d="M4 4v5h5" stroke="currentColor" strokeWidth="2.2" />
-                                <path
-                                    d="M4 12a8 8 0 0 0 13.66 5.66L20 15.32"
-                                    stroke="#D99B26"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="square"
-                                />
-                                <path d="M20 20v-5h-5" stroke="#D99B26" strokeWidth="2.2" />
-                            </svg>
-                            <span>Xoay bao thư để mở nơ</span>
-                        </div>
-
-                        <div className="pixel-surface hidden items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#1B222C] motion-reduce:inline-flex">
+                        <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#1B222C]">
                             <ThreePixelIcon name="mail-open" size={16} />
                             <span>Chạm vào bao thư để mở</span>
                         </div>
