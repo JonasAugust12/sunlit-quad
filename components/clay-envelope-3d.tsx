@@ -271,10 +271,9 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             sheen: 0.35,
             sheenColor: new THREE.Color(0xffb8b8),
         });
-        const waxGoldMat = new THREE.MeshPhysicalMaterial({
-            color: 0xe8b84b,
-            roughness: 0.35,
-            metalness: 0.28,
+        const ivoryStampMat = new THREE.MeshPhysicalMaterial({
+            color: 0xfaf6ee,
+            roughness: 0.55,
         });
 
         const sealDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.075, 24), waxMat);
@@ -292,84 +291,89 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             sealGroup.add(blob);
         });
 
-        const sealRim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.026, 10, 24), waxMat);
+        const sealRim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 10, 24), waxMat);
         sealRim.position.z = 0.038;
         sealGroup.add(sealRim);
 
-        const sealGoldBacking = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.175, 0.175, 0.02, 24),
-            waxGoldMat,
+        const sealIvoryBacking = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.185, 0.185, 0.025, 24),
+            ivoryStampMat,
         );
-        sealGoldBacking.rotation.x = Math.PI / 2;
-        sealGoldBacking.position.z = 0.036;
-        sealGroup.add(sealGoldBacking);
+        sealIvoryBacking.rotation.x = Math.PI / 2;
+        sealIvoryBacking.position.z = 0.036;
+        sealGroup.add(sealIvoryBacking);
 
         const sealLogoTex = new THREE.TextureLoader().load('/images/hcmus-logo.png');
         sealLogoTex.colorSpace = THREE.SRGBColorSpace;
-        const sealLogoGeo = new THREE.CircleGeometry(0.155, 24);
+        const sealLogoGeo = new THREE.CircleGeometry(0.16, 24);
         const sealLogoMat = new THREE.MeshBasicMaterial({
             map: sealLogoTex,
             transparent: true,
         });
         const sealLogo = new THREE.Mesh(sealLogoGeo, sealLogoMat);
-        sealLogo.position.z = 0.05;
+        sealLogo.position.z = 0.052;
         sealGroup.add(sealLogo);
 
-        const orbitGroup = new THREE.Group();
-        root.add(orbitGroup);
+        sealGroup.position.set(0, -0.96, 0.14);
 
-        const arrowMatA = new THREE.MeshStandardMaterial({
+        const planeTopMat = new THREE.MeshStandardMaterial({
             color: 0xffffff,
-            emissive: 0xdbeafe,
-            emissiveIntensity: 0.45,
-            roughness: 0.3,
+            emissive: 0xf1f5f9,
+            emissiveIntensity: 0.25,
+            roughness: 0.45,
+            flatShading: true,
             transparent: true,
-            opacity: 0.88,
+            opacity: 0.95,
+            side: THREE.DoubleSide,
         });
-        const arrowMatB = new THREE.MeshStandardMaterial({
-            color: 0xf4bd3e,
-            emissive: 0xfde68a,
-            emissiveIntensity: 0.35,
-            roughness: 0.3,
+        const planeFoldMat = new THREE.MeshStandardMaterial({
+            color: 0xdbe4f0,
+            roughness: 0.55,
+            flatShading: true,
             transparent: true,
-            opacity: 0.9,
+            opacity: 0.95,
+            side: THREE.DoubleSide,
         });
 
-        const buildOrbitArrow = (
-            startAngle: number,
-            endAngle: number,
-            rx: number,
-            rz: number,
-            yTilt: number,
-            mat: THREE.MeshStandardMaterial,
-        ) => {
-            const pts: THREE.Vector3[] = [];
-            const steps = 22;
-            for (let i = 0; i <= steps; i++) {
-                const a = startAngle + ((endAngle - startAngle) * i) / steps;
-                pts.push(
-                    new THREE.Vector3(Math.cos(a) * rx, Math.sin(a) * yTilt, Math.sin(a) * rz),
-                );
-            }
-            const curve = new THREE.CatmullRomCurve3(pts);
-            const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.026, 8, false);
-            const tube = new THREE.Mesh(tubeGeo, mat);
-            orbitGroup.add(tube);
+        const wingGeo = new THREE.BufferGeometry();
+        wingGeo.setAttribute(
+            'position',
+            new THREE.Float32BufferAttribute(
+                [
+                    0, 0.24, 0, -0.18, -0.14, 0.05, 0, -0.08, 0.02, 0, 0.24, 0, 0, -0.08, 0.02,
+                    0.18, -0.14, 0.05,
+                ],
+                3,
+            ),
+        );
+        wingGeo.computeVertexNormals();
 
-            const tip = curve.getPoint(1);
-            const tangent = curve.getTangent(1).normalize();
-            const headGeo = new THREE.ConeGeometry(0.075, 0.19, 10);
-            const head = new THREE.Mesh(headGeo, mat);
-            head.position.copy(tip);
-            head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
-            orbitGroup.add(head);
+        const keelGeo = new THREE.BufferGeometry();
+        keelGeo.setAttribute(
+            'position',
+            new THREE.Float32BufferAttribute([0, 0.24, 0, 0, -0.08, 0.02, 0, -0.12, -0.09], 3),
+        );
+        keelGeo.computeVertexNormals();
 
-            return { tubeGeo, headGeo };
-        };
+        const flightCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(2.1, 1.05, 0.95),
+            new THREE.Vector3(0.9, 0.58, 1.48),
+            new THREE.Vector3(-0.35, 0.05, 1.62),
+            new THREE.Vector3(-1.55, -0.45, 1.25),
+            new THREE.Vector3(-2.35, -0.82, 0.85),
+        ]);
 
-        const arcA = buildOrbitArrow(-0.45, 1.35, 1.95, 1.05, 0.38, arrowMatA);
-        const arcB = buildOrbitArrow(Math.PI - 0.45, Math.PI + 1.35, 1.95, 1.05, 0.38, arrowMatB);
-        orbitGroup.rotation.set(0.22, 0, -0.18);
+        const planesGroup = new THREE.Group();
+        root.add(planesGroup);
+
+        const paperPlanes = [0, 0.33, 0.66].map((offset) => {
+            const plane = new THREE.Group();
+            plane.add(new THREE.Mesh(wingGeo, planeTopMat));
+            plane.add(new THREE.Mesh(keelGeo, planeFoldMat));
+            plane.scale.setScalar(1.05);
+            planesGroup.add(plane);
+            return { group: plane, offset };
+        });
 
         const ribbonMat = new THREE.MeshPhysicalMaterial({
             color: 0xb9292f,
@@ -399,18 +403,15 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
         ribbonGroup.add(ribbonV);
 
         const bowGroup = new THREE.Group();
-        bowGroup.position.set(0, -0.02, 0.25);
+        bowGroup.position.set(0, -0.02, 0.21);
         ribbonGroup.add(bowGroup);
 
-        const bowKnot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.14), ribbonMat);
+        const bowKnot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.09), ribbonMat);
         bowGroup.add(bowKnot);
 
-        const bowGoldRing = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.06, 0.16), ribbonGoldMat);
-        bowGroup.add(bowGoldRing);
-
-        const loopGeo = new THREE.TorusGeometry(0.16, 0.055, 8, 16);
+        const loopGeo = new THREE.TorusGeometry(0.18, 0.055, 8, 16);
         const loopL = new THREE.Mesh(loopGeo, ribbonMat);
-        loopL.position.set(-0.2, 0.06, 0);
+        loopL.position.set(-0.26, 0.08, 0);
         loopL.rotation.set(0.2, 0.2, 0.45);
         bowGroup.add(loopL);
 
@@ -538,21 +539,32 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             ribbonGoldMat.opacity = ribbonFade;
             ribbonGroup.visible = ribbonFade > 0.02;
 
-            const orbitFade = noMotion ? 0 : Math.max(0, 1 - Math.max(0, unwrapProgress * 1.8));
-            arrowMatA.opacity = orbitFade * 0.88;
-            arrowMatB.opacity = orbitFade * 0.9;
-            orbitGroup.visible = orbitFade > 0.02;
-            orbitGroup.rotation.y = elapsed * 0.95;
-            orbitGroup.position.y = Math.sin(elapsed * 1.8) * 0.04;
+            const planeFade = noMotion ? 0 : Math.max(0, 1 - Math.max(0, unwrapProgress * 1.8));
+            planeTopMat.opacity = planeFade * 0.95;
+            planeFoldMat.opacity = planeFade * 0.95;
+            planesGroup.visible = planeFade > 0.02;
+            if (planesGroup.visible) {
+                const upVec = new THREE.Vector3(0, 1, 0);
+                paperPlanes.forEach((p) => {
+                    const u = (elapsed * 0.32 + p.offset) % 1;
+                    const pos = flightCurve.getPointAt(u);
+                    const tan = flightCurve.getTangentAt(u).normalize();
+                    p.group.position.copy(pos);
+                    p.group.quaternion.setFromUnitVectors(upVec, tan);
+                    p.group.rotateY(0.35);
+                    const edgeFade = Math.sin(u * Math.PI);
+                    p.group.scale.setScalar(0.55 + edgeFade * 0.65);
+                });
+            }
 
             const easeUnwrap = unwrapProgress * unwrapProgress * (3 - 2 * unwrapProgress);
             bowGroup.scale.setScalar(1 + easeUnwrap * 0.36);
-            bowGroup.position.set(0, -0.02 + easeUnwrap * 0.35, 0.25 + easeUnwrap * 0.55);
+            bowGroup.position.set(0, -0.02 + easeUnwrap * 0.35, 0.21 + easeUnwrap * 0.55);
             bowGroup.rotation.set(-easeUnwrap * 0.35, easeUnwrap * 0.5, easeUnwrap * 0.9);
-            loopL.position.x = -0.2 - easeUnwrap * 0.18;
-            loopR.position.x = 0.2 + easeUnwrap * 0.18;
-            tailL.position.set(-0.12 - easeUnwrap * 0.14, -0.22 - easeUnwrap * 0.14, -0.01);
-            tailR.position.set(0.12 + easeUnwrap * 0.14, -0.22 - easeUnwrap * 0.14, -0.01);
+            loopL.position.x = -0.26 - easeUnwrap * 0.18;
+            loopR.position.x = 0.26 + easeUnwrap * 0.18;
+            tailL.position.set(-0.18 - easeUnwrap * 0.14, -0.26 - easeUnwrap * 0.14, -0.01);
+            tailR.position.set(0.18 + easeUnwrap * 0.14, -0.26 - easeUnwrap * 0.14, -0.01);
 
             ribbonH.scale.set(1 + easeUnwrap * 0.08, 1, 1 + easeUnwrap * 0.35);
             ribbonH.position.y = -0.02 - easeUnwrap * 0.45;
@@ -613,14 +625,12 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             sealLogoGeo.dispose();
             sealLogoTex.dispose();
             sealLogoMat.dispose();
-            arcA.tubeGeo.dispose();
-            arcA.headGeo.dispose();
-            arcB.tubeGeo.dispose();
-            arcB.headGeo.dispose();
-            arrowMatA.dispose();
-            arrowMatB.dispose();
+            wingGeo.dispose();
+            keelGeo.dispose();
+            planeTopMat.dispose();
+            planeFoldMat.dispose();
             waxMat.dispose();
-            waxGoldMat.dispose();
+            ivoryStampMat.dispose();
             ribbonMat.dispose();
             ribbonGoldMat.dispose();
             renderer.dispose();
