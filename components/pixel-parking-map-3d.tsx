@@ -475,13 +475,15 @@ export function PixelParkingMap3D() {
         mapGroup.add(nzGroup);
 
         const treePositions: [number, number][] = [
-            [-3.95, -1.6],
-            [-3.75, 0.6],
-            [-0.45, -2.7],
-            [2.75, 0.6],
-            [2.55, 2.2],
-            [-3.85, 2.6],
-            [0.2, 2.1],
+            [-4.4, -1.7],
+            [-4.35, 0.55],
+            [-4.5, 2.3],
+            [-2.05, -1.65],
+            [-2.15, 1.35],
+            [2.45, -0.55],
+            [2.65, 1.35],
+            [2.95, 2.35],
+            [3.85, -1.1],
         ];
         treePositions.forEach(([tx, tz], idx) => {
             const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.36, 8), trunkMat);
@@ -637,6 +639,216 @@ export function PixelParkingMap3D() {
             mapGroup.add(lb.sprite);
         });
 
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+        const redLampOff = new THREE.MeshBasicMaterial({ color: 0x450a0a });
+        const yellowLampOff = new THREE.MeshBasicMaterial({ color: 0x422006 });
+        const greenLampOff = new THREE.MeshBasicMaterial({ color: 0x052e16 });
+
+        const nvcRedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const nvcYellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        const nvcGreenMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+        const advRedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const advYellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        const advGreenMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+
+        const trafficLights: Array<{
+            axis: 'nvc' | 'adv';
+            rMesh: THREE.Mesh;
+            yMesh: THREE.Mesh;
+            gMesh: THREE.Mesh;
+        }> = [];
+
+        const lightSpecs: Array<{
+            x: number;
+            z: number;
+            rotY: number;
+            axis: 'nvc' | 'adv';
+        }> = [
+            { x: -0.75, z: 3.1, rotY: 0.17, axis: 'nvc' },
+            { x: 2.35, z: 4.55, rotY: 0.17 + Math.PI, axis: 'nvc' },
+            { x: 2.15, z: 3.15, rotY: 0.14 - Math.PI / 2, axis: 'adv' },
+            { x: -0.55, z: 4.5, rotY: 0.14 + Math.PI / 2, axis: 'adv' },
+        ];
+
+        lightSpecs.forEach((ls) => {
+            const tl = new THREE.Group();
+            tl.position.set(ls.x, 0.04, ls.z);
+            tl.rotation.y = ls.rotY;
+
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.62, 8), poleMat);
+            post.position.y = 0.31;
+            tl.add(post);
+
+            const box = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.24, 0.08), poleMat);
+            box.position.y = 0.62;
+            tl.add(box);
+
+            const rMesh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), redLampOff);
+            rMesh.position.set(0, 0.68, 0.045);
+            tl.add(rMesh);
+
+            const yMesh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), yellowLampOff);
+            yMesh.position.set(0, 0.62, 0.045);
+            tl.add(yMesh);
+
+            const gMesh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), greenLampOff);
+            gMesh.position.set(0, 0.56, 0.045);
+            tl.add(gMesh);
+
+            mapGroup.add(tl);
+            trafficLights.push({ axis: ls.axis, rMesh, yMesh, gMesh });
+        });
+
+        const carColors = [0xef4444, 0x3b82f6, 0xfaf6ee, 0xf59e0b, 0x10b981];
+        const buildCar = (color: number) => {
+            const car = new THREE.Group();
+            const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.4 });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.38), bodyMat);
+            body.position.y = 0.06;
+            body.castShadow = true;
+            car.add(body);
+            const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.22), glassMat);
+            cabin.position.set(0, 0.14, -0.02);
+            car.add(cabin);
+            return car;
+        };
+
+        const buildMotorbike = (color: number) => {
+            const bike = new THREE.Group();
+            const bMat = new THREE.MeshStandardMaterial({ color, roughness: 0.5 });
+            const frame = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.2), bMat);
+            frame.position.y = 0.05;
+            bike.add(frame);
+            const rider = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.09), blueMat);
+            rider.position.set(0, 0.14, -0.01);
+            bike.add(rider);
+            const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), pureWhiteMat);
+            helmet.position.set(0, 0.24, 0);
+            bike.add(helmet);
+            return bike;
+        };
+
+        const vehicles: Array<{
+            mesh: THREE.Group;
+            road: 'nvc' | 'adv';
+            laneOffset: number;
+            dir: 1 | -1;
+            speed: number;
+            pos: number;
+        }> = [
+            {
+                mesh: buildCar(carColors[0]),
+                road: 'nvc',
+                laneOffset: -0.28,
+                dir: 1,
+                speed: 1.5,
+                pos: -3.8,
+            },
+            {
+                mesh: buildCar(carColors[1]),
+                road: 'nvc',
+                laneOffset: 0.28,
+                dir: -1,
+                speed: 1.7,
+                pos: 1.6,
+            },
+            {
+                mesh: buildCar(carColors[2]),
+                road: 'nvc',
+                laneOffset: -0.28,
+                dir: 1,
+                speed: 1.4,
+                pos: 2.2,
+            },
+            {
+                mesh: buildMotorbike(carColors[3]),
+                road: 'nvc',
+                laneOffset: -1.07,
+                dir: 1,
+                speed: 1.9,
+                pos: -2.1,
+            },
+            {
+                mesh: buildMotorbike(carColors[4]),
+                road: 'nvc',
+                laneOffset: -1.07,
+                dir: 1,
+                speed: 1.6,
+                pos: 3.2,
+            },
+            {
+                mesh: buildMotorbike(carColors[0]),
+                road: 'nvc',
+                laneOffset: 1.07,
+                dir: -1,
+                speed: 1.85,
+                pos: -0.8,
+            },
+            {
+                mesh: buildMotorbike(carColors[1]),
+                road: 'nvc',
+                laneOffset: 1.07,
+                dir: -1,
+                speed: 1.65,
+                pos: 4.0,
+            },
+            {
+                mesh: buildCar(carColors[2]),
+                road: 'adv',
+                laneOffset: -0.22,
+                dir: 1,
+                speed: 1.55,
+                pos: -4.5,
+            },
+            {
+                mesh: buildCar(carColors[3]),
+                road: 'adv',
+                laneOffset: 0.22,
+                dir: -1,
+                speed: 1.45,
+                pos: 3.4,
+            },
+            {
+                mesh: buildMotorbike(carColors[4]),
+                road: 'adv',
+                laneOffset: -0.32,
+                dir: 1,
+                speed: 1.85,
+                pos: -1.2,
+            },
+            {
+                mesh: buildMotorbike(carColors[1]),
+                road: 'adv',
+                laneOffset: 0.32,
+                dir: -1,
+                speed: 1.75,
+                pos: 5.1,
+            },
+        ];
+        vehicles.forEach((v) => mapGroup.add(v.mesh));
+
+        const shirtColors = [0xf4bd3e, 0x0b58c8, 0xe11d48, 0x10b981, 0xf97316];
+        const walkers = routeConfigs.flatMap((rc, rIdx) =>
+            [0.15, 0.52, 0.84].map((offset, wIdx) => {
+                const ped = new THREE.Group();
+                const shirtMat = new THREE.MeshStandardMaterial({
+                    color: shirtColors[(rIdx + wIdx) % shirtColors.length],
+                    roughness: 0.7,
+                });
+                const torso = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.06), shirtMat);
+                torso.position.y = 0.12;
+                ped.add(torso);
+                const head = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.048, 8, 8),
+                    new THREE.MeshStandardMaterial({ color: 0xf4cfb4, roughness: 0.7 }),
+                );
+                head.position.y = 0.23;
+                ped.add(head);
+                mapGroup.add(ped);
+                return { mesh: ped, curve: rc.curve, offset, phase: rIdx + wIdx };
+            }),
+        );
+
         const onResize = () => {
             if (!container) return;
             const nw = container.clientWidth || 640;
@@ -669,6 +881,58 @@ export function PixelParkingMap3D() {
                 const tan = ra.curve.getTangentAt(u).normalize();
                 ra.mesh.position.copy(pos);
                 ra.mesh.quaternion.setFromUnitVectors(upVec, tan);
+            });
+
+            const cycle = t % 10;
+            const nvcState = cycle < 4.2 ? 'green' : cycle < 5.0 ? 'yellow' : 'red';
+            const advState =
+                cycle >= 5.0 && cycle < 9.2 ? 'green' : cycle >= 9.2 ? 'yellow' : 'red';
+            trafficLights.forEach((tl) => {
+                const st = tl.axis === 'nvc' ? nvcState : advState;
+                tl.rMesh.material =
+                    st === 'red' ? (tl.axis === 'nvc' ? nvcRedMat : advRedMat) : redLampOff;
+                tl.yMesh.material =
+                    st === 'yellow'
+                        ? tl.axis === 'nvc'
+                            ? nvcYellowMat
+                            : advYellowMat
+                        : yellowLampOff;
+                tl.gMesh.material =
+                    st === 'green' ? (tl.axis === 'nvc' ? nvcGreenMat : advGreenMat) : greenLampOff;
+            });
+
+            vehicles.forEach((v) => {
+                if (v.road === 'nvc') {
+                    const s = ((v.pos + t * v.speed * v.dir + 5.0) % 10.0) - 5.0;
+                    const sinA = Math.sin(0.17);
+                    const cosA = Math.cos(0.17);
+                    v.mesh.position.set(
+                        0.25 + v.laneOffset * cosA + s * sinA,
+                        0.08,
+                        s * cosA - v.laneOffset * sinA,
+                    );
+                    v.mesh.rotation.y = v.dir === 1 ? 0.17 : 0.17 + Math.PI;
+                } else {
+                    const s = ((v.pos + t * v.speed * v.dir + 6.8) % 13.6) - 6.8;
+                    const sinA = Math.sin(0.14);
+                    const cosA = Math.cos(0.14);
+                    v.mesh.position.set(
+                        s * cosA + v.laneOffset * sinA,
+                        0.06,
+                        3.85 - s * sinA + v.laneOffset * cosA,
+                    );
+                    v.mesh.rotation.y = v.dir === 1 ? Math.PI / 2 + 0.14 : -Math.PI / 2 + 0.14;
+                }
+            });
+
+            walkers.forEach((wk) => {
+                const u = (t * 0.14 + wk.offset) % 1;
+                const pos = wk.curve.getPointAt(u);
+                wk.mesh.position.set(
+                    pos.x,
+                    pos.y - 0.1 + Math.abs(Math.sin(t * 7 + wk.phase)) * 0.025,
+                    pos.z,
+                );
             });
 
             renderer.render(scene, camera);
