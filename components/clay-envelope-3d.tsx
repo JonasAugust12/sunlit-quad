@@ -296,10 +296,80 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
         sealRim.position.z = 0.038;
         sealGroup.add(sealRim);
 
-        const sealCrest = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), waxGoldMat);
-        sealCrest.scale.set(1, 1, 0.45);
-        sealCrest.position.z = 0.045;
-        sealGroup.add(sealCrest);
+        const sealGoldBacking = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.175, 0.175, 0.02, 24),
+            waxGoldMat,
+        );
+        sealGoldBacking.rotation.x = Math.PI / 2;
+        sealGoldBacking.position.z = 0.036;
+        sealGroup.add(sealGoldBacking);
+
+        const sealLogoTex = new THREE.TextureLoader().load('/images/hcmus-logo.png');
+        sealLogoTex.colorSpace = THREE.SRGBColorSpace;
+        const sealLogoGeo = new THREE.CircleGeometry(0.155, 24);
+        const sealLogoMat = new THREE.MeshBasicMaterial({
+            map: sealLogoTex,
+            transparent: true,
+        });
+        const sealLogo = new THREE.Mesh(sealLogoGeo, sealLogoMat);
+        sealLogo.position.z = 0.05;
+        sealGroup.add(sealLogo);
+
+        const orbitGroup = new THREE.Group();
+        root.add(orbitGroup);
+
+        const arrowMatA = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: 0xdbeafe,
+            emissiveIntensity: 0.45,
+            roughness: 0.3,
+            transparent: true,
+            opacity: 0.88,
+        });
+        const arrowMatB = new THREE.MeshStandardMaterial({
+            color: 0xf4bd3e,
+            emissive: 0xfde68a,
+            emissiveIntensity: 0.35,
+            roughness: 0.3,
+            transparent: true,
+            opacity: 0.9,
+        });
+
+        const buildOrbitArrow = (
+            startAngle: number,
+            endAngle: number,
+            rx: number,
+            rz: number,
+            yTilt: number,
+            mat: THREE.MeshStandardMaterial,
+        ) => {
+            const pts: THREE.Vector3[] = [];
+            const steps = 22;
+            for (let i = 0; i <= steps; i++) {
+                const a = startAngle + ((endAngle - startAngle) * i) / steps;
+                pts.push(
+                    new THREE.Vector3(Math.cos(a) * rx, Math.sin(a) * yTilt, Math.sin(a) * rz),
+                );
+            }
+            const curve = new THREE.CatmullRomCurve3(pts);
+            const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.026, 8, false);
+            const tube = new THREE.Mesh(tubeGeo, mat);
+            orbitGroup.add(tube);
+
+            const tip = curve.getPoint(1);
+            const tangent = curve.getTangent(1).normalize();
+            const headGeo = new THREE.ConeGeometry(0.075, 0.19, 10);
+            const head = new THREE.Mesh(headGeo, mat);
+            head.position.copy(tip);
+            head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+            orbitGroup.add(head);
+
+            return { tubeGeo, headGeo };
+        };
+
+        const arcA = buildOrbitArrow(-0.45, 1.35, 1.95, 1.05, 0.38, arrowMatA);
+        const arcB = buildOrbitArrow(Math.PI - 0.45, Math.PI + 1.35, 1.95, 1.05, 0.38, arrowMatB);
+        orbitGroup.rotation.set(0.22, 0, -0.18);
 
         const ribbonMat = new THREE.MeshPhysicalMaterial({
             color: 0xb9292f,
@@ -468,6 +538,13 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             ribbonGoldMat.opacity = ribbonFade;
             ribbonGroup.visible = ribbonFade > 0.02;
 
+            const orbitFade = noMotion ? 0 : Math.max(0, 1 - Math.max(0, unwrapProgress * 1.8));
+            arrowMatA.opacity = orbitFade * 0.88;
+            arrowMatB.opacity = orbitFade * 0.9;
+            orbitGroup.visible = orbitFade > 0.02;
+            orbitGroup.rotation.y = elapsed * 0.95;
+            orbitGroup.position.y = Math.sin(elapsed * 1.8) * 0.04;
+
             const easeUnwrap = unwrapProgress * unwrapProgress * (3 - 2 * unwrapProgress);
             bowGroup.scale.setScalar(1 + easeUnwrap * 0.36);
             bowGroup.position.set(0, -0.02 + easeUnwrap * 0.35, 0.25 + easeUnwrap * 0.55);
@@ -533,6 +610,15 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen, onInteract }: ClayEn
             loopGeo.dispose();
             tailGeo.dispose();
             blobGeo.dispose();
+            sealLogoGeo.dispose();
+            sealLogoTex.dispose();
+            sealLogoMat.dispose();
+            arcA.tubeGeo.dispose();
+            arcA.headGeo.dispose();
+            arcB.tubeGeo.dispose();
+            arcB.headGeo.dispose();
+            arrowMatA.dispose();
+            arrowMatB.dispose();
             waxMat.dispose();
             waxGoldMat.dispose();
             ribbonMat.dispose();

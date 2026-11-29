@@ -7,6 +7,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPixelatedPass } from 'three/examples/jsm/postprocessing/RenderPixelatedPass.js';
 import {
     createAcademicBooks,
+    createAuditoriumDoors,
     createBubbleOrb,
     createCloudCluster,
     createDaySkyTexture,
@@ -326,6 +327,9 @@ export function GraduationBackdrop3D() {
         const itBadge = createItCodeBadge(0.95);
         worldGroup.add(itBadge.mesh);
 
+        const auditoriumDoors = createAuditoriumDoors();
+        scene.add(auditoriumDoors.group);
+
         const tossCaps = Array.from({ length: 4 }, (_, idx) => {
             const cap = createGradCap(0.72);
             cap.group.visible = false;
@@ -563,8 +567,24 @@ export function GraduationBackdrop3D() {
             applyResponsiveScene(getSceneMode(w));
         };
 
+        let doorsActive = false;
+        let doorsElapsed = 0;
+        const onAuditoriumDoors = () => {
+            doorsActive = true;
+            doorsElapsed = 0;
+            auditoriumDoors.group.visible = true;
+            auditoriumDoors.leftDoorPivot.rotation.y = 0;
+            auditoriumDoors.rightDoorPivot.rotation.y = 0;
+            auditoriumDoors.beamMat.opacity = 0;
+            auditoriumDoors.materials.forEach((m) => {
+                m.opacity = 1;
+            });
+        };
+
         let grandBurstTimer = 0;
         const onCelebrationBurst = () => {
+            doorsActive = false;
+            auditoriumDoors.group.visible = false;
             grandBurstTimer = 2.65;
             tossActive = true;
             tossElapsed = 0;
@@ -581,6 +601,7 @@ export function GraduationBackdrop3D() {
         window.addEventListener('pointerdown', onPointerDown, { passive: true });
         window.addEventListener('pointerup', onPointerUp, { passive: true });
         window.addEventListener('resize', onResize);
+        window.addEventListener('hcmus-auditorium-doors', onAuditoriumDoors);
         window.addEventListener('hcmus-celebration-burst', onCelebrationBurst);
 
         let raf = 0;
@@ -602,6 +623,41 @@ export function GraduationBackdrop3D() {
             }
             currentDragYaw += (targetDragYaw - currentDragYaw) * 0.08;
             currentDragPitch += (targetDragPitch - currentDragPitch) * 0.08;
+
+            if (doorsActive) {
+                doorsElapsed += dt;
+                if (mode === 'mobile') {
+                    auditoriumDoors.group.position.set(0.35, 1.35, 5.9);
+                    auditoriumDoors.group.scale.set(0.92, 1.18, 1);
+                } else {
+                    auditoriumDoors.group.position.set(0, 1.35, 6.9);
+                    auditoriumDoors.group.scale.set(1.38, 1.05, 1);
+                }
+                const openT = THREE.MathUtils.clamp((doorsElapsed - 0.22) / 1.55, 0, 1);
+                const easeDoor = openT * openT * (3 - 2 * openT);
+                auditoriumDoors.leftDoorPivot.rotation.y = -easeDoor * 1.72;
+                auditoriumDoors.rightDoorPivot.rotation.y = easeDoor * 1.72;
+                auditoriumDoors.beamMat.opacity = Math.sin(openT * Math.PI) * 0.55;
+
+                const fadeOut =
+                    doorsElapsed > 1.75
+                        ? Math.max(0, 1 - (doorsElapsed - 1.75) / 0.45)
+                        : Math.min(1, doorsElapsed / 0.22);
+                auditoriumDoors.materials.forEach((m) => {
+                    m.opacity = fadeOut;
+                });
+
+                const baseCamZ = mode === 'mobile' ? 10.2 : mode === 'tablet' ? 10.8 : 11.2;
+                camera.position.z = baseCamZ - easeDoor * 1.15;
+
+                if (doorsElapsed >= 2.2) {
+                    doorsActive = false;
+                    auditoriumDoors.group.visible = false;
+                }
+            } else {
+                const baseCamZ = mode === 'mobile' ? 10.2 : mode === 'tablet' ? 10.8 : 11.2;
+                camera.position.z += (baseCamZ - camera.position.z) * Math.min(1, dt * 4);
+            }
 
             const baseCamX = mode === 'mobile' ? 0.35 : 0;
             const baseCamY = 1.35;
@@ -852,6 +908,7 @@ export function GraduationBackdrop3D() {
             window.removeEventListener('pointerdown', onPointerDown);
             window.removeEventListener('pointerup', onPointerUp);
             window.removeEventListener('resize', onResize);
+            window.removeEventListener('hcmus-auditorium-doors', onAuditoriumDoors);
             window.removeEventListener('hcmus-celebration-burst', onCelebrationBurst);
 
             skyTex.dispose();
@@ -869,6 +926,17 @@ export function GraduationBackdrop3D() {
             leafMat.dispose();
 
             worldGroup.traverse((obj) => {
+                if (obj instanceof THREE.Mesh) {
+                    obj.geometry.dispose();
+                    if (Array.isArray(obj.material)) {
+                        obj.material.forEach((m) => m.dispose());
+                    } else {
+                        obj.material.dispose();
+                    }
+                }
+            });
+
+            auditoriumDoors.group.traverse((obj) => {
                 if (obj instanceof THREE.Mesh) {
                     obj.geometry.dispose();
                     if (Array.isArray(obj.material)) {

@@ -902,3 +902,117 @@ export function createItCodeBadge(scale = 1) {
     mesh.scale.setScalar(scale);
     return { mesh, tex };
 }
+
+export function createAuditoriumDoors() {
+    const group = new THREE.Group();
+
+    const stoneMat = new THREE.MeshStandardMaterial({
+        color: 0xe6dac6,
+        roughness: 0.82,
+        flatShading: true,
+        transparent: true,
+        opacity: 1,
+    });
+    const woodMat = new THREE.MeshStandardMaterial({
+        color: 0x5c221a,
+        roughness: 0.58,
+        flatShading: true,
+        transparent: true,
+        opacity: 1,
+    });
+    const woodPanelMat = new THREE.MeshStandardMaterial({
+        color: 0x7a2e22,
+        roughness: 0.52,
+        flatShading: true,
+        transparent: true,
+        opacity: 1,
+    });
+    const grooveMat = new THREE.MeshStandardMaterial({
+        color: 0x3b140f,
+        roughness: 0.72,
+        flatShading: true,
+        transparent: true,
+        opacity: 1,
+    });
+    const brassMat = new THREE.MeshStandardMaterial({
+        color: 0xe8b84b,
+        roughness: 0.3,
+        metalness: 0.45,
+        flatShading: true,
+        transparent: true,
+        opacity: 1,
+    });
+    const beamMat = new THREE.MeshBasicMaterial({
+        color: 0xffe6a3,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+    });
+
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(5.5, 9.5, 0.7), stoneMat);
+    leftWall.position.set(-4.65, 0.4, 0);
+    group.add(leftWall);
+
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(5.5, 9.5, 0.7), stoneMat);
+    rightWall.position.set(4.65, 0.4, 0);
+    group.add(rightWall);
+
+    const topArch = new THREE.Mesh(new THREE.BoxGeometry(14.8, 3.6, 0.75), stoneMat);
+    topArch.position.set(0, 3.9, 0);
+    group.add(topArch);
+
+    const keystone = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.85), brassMat);
+    keystone.position.set(0, 2.35, 0.04);
+    keystone.rotation.z = Math.PI / 4;
+    group.add(keystone);
+
+    const sunBeam = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6.2), beamMat);
+    sunBeam.position.set(0, 0.2, -0.35);
+    group.add(sunBeam);
+
+    const buildDoorLeaf = (side: -1 | 1) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 1.9, -0.2, 0.05);
+
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.88, 4.6, 0.22), woodMat);
+        leaf.position.set(-side * 0.94, 0, 0);
+        pivot.add(leaf);
+
+        [-1.35, 0.05, 1.35].forEach((py) => {
+            const groove = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.06, 0.25), grooveMat);
+            groove.position.set(-side * 0.94, py, 0);
+            pivot.add(groove);
+
+            const panel = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.86, 0.28), woodPanelMat);
+            panel.position.set(-side * 0.94, py, 0.01);
+            pivot.add(panel);
+        });
+
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 8, 16), brassMat);
+        handle.position.set(-side * 1.66, -0.15, 0.16);
+        pivot.add(handle);
+
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.06), brassMat);
+        plate.position.set(-side * 1.66, -0.08, 0.13);
+        pivot.add(plate);
+
+        group.add(pivot);
+        return pivot;
+    };
+
+    const leftDoorPivot = buildDoorLeaf(-1);
+    const rightDoorPivot = buildDoorLeaf(1);
+
+    group.visible = false;
+
+    const materials = [stoneMat, woodMat, woodPanelMat, grooveMat, brassMat];
+
+    return {
+        group,
+        leftDoorPivot,
+        rightDoorPivot,
+        beamMat,
+        materials,
+    };
+}

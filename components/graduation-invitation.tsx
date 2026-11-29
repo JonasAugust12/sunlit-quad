@@ -149,8 +149,7 @@ export function GraduationInvitation({
     selfPronoun?: string;
 }) {
     const [opened, setOpened] = useState(false);
-    const [interlude, setInterlude] = useState(false);
-    const [showContent, setShowContent] = useState(false);
+    const [stage, setStage] = useState<'envelope' | 'doors' | 'celebrate' | 'detail'>('envelope');
     const [playing, setPlaying] = useState(false);
     const [isMobile] = useState(() =>
         typeof navigator !== 'undefined'
@@ -222,14 +221,14 @@ export function GraduationInvitation({
     }, []);
 
     useEffect(() => {
-        if (!showContent) return;
+        if (stage !== 'detail') return;
         const initialTimer = window.setTimeout(() => launchFireworks(60), 250);
         const interval = window.setInterval(() => launchFireworks(36), 6500);
         return () => {
             window.clearTimeout(initialTimer);
             window.clearInterval(interval);
         };
-    }, [showContent, launchFireworks]);
+    }, [stage, launchFireworks]);
 
     const startAudio = useCallback(() => {
         if (userMutedRef.current) return;
@@ -247,13 +246,16 @@ export function GraduationInvitation({
         setOpened(true);
         startAudio();
         setTimeout(() => {
-            setInterlude(true);
-            window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
+            setStage('doors');
+            window.dispatchEvent(new CustomEvent('hcmus-auditorium-doors'));
         }, 2300);
         setTimeout(() => {
-            setInterlude(false);
-            setShowContent(true);
-        }, 5000);
+            setStage('celebrate');
+            window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
+        }, 4500);
+        setTimeout(() => {
+            setStage('detail');
+        }, 7150);
     };
 
     const toggleAudio = () => {
@@ -293,7 +295,9 @@ export function GraduationInvitation({
                 aria-hidden="true"
             />
 
-            {interlude ? (
+            {stage === 'doors' ? (
+                <div className="pointer-events-none relative z-20 min-h-[75dvh] w-full" />
+            ) : stage === 'celebrate' ? (
                 <div className="pointer-events-none relative z-20 flex min-h-[75dvh] w-full flex-col items-center justify-start gap-4 pt-8 text-center">
                     <div className="pixel-surface inline-flex animate-[saltmarshEnter_0.45s_ease_both] items-center gap-2.5 rounded-full px-5 py-2 shadow-lg">
                         <PixelCapOrnament />
@@ -327,7 +331,7 @@ export function GraduationInvitation({
                         </div>
                     </div>
                 </div>
-            ) : !showContent ? (
+            ) : stage === 'envelope' ? (
                 <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center lg:max-w-[620px] xl:max-w-[700px] 2xl:max-w-[760px]">
                     <PixelSpeakerButton
                         playing={playing}
@@ -359,51 +363,6 @@ export function GraduationInvitation({
                             }`}
                         >
                             <PixelSparkle delay="1.1s" />
-                        </div>
-                        <div
-                            className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-500 motion-reduce:hidden ${
-                                opened ? 'opacity-0' : 'opacity-100'
-                            }`}
-                            aria-hidden="true"
-                        >
-                            <svg
-                                viewBox="0 0 360 240"
-                                fill="none"
-                                className="h-[250px] w-[340px] -rotate-12 sm:h-[300px] sm:w-[420px] lg:h-[360px] lg:w-[520px] xl:h-[400px] xl:w-[580px]"
-                            >
-                                <g className="origin-center animate-[spin_14s_linear_infinite]">
-                                    <path
-                                        d="M 48 92 A 138 78 0 0 1 286 58"
-                                        stroke="#FFFFFF"
-                                        strokeOpacity="0.82"
-                                        strokeWidth="2.6"
-                                        strokeDasharray="6 6"
-                                        strokeLinecap="round"
-                                    />
-                                    <path
-                                        d="M 278 48 L 292 60 L 276 67"
-                                        stroke="#F4BD3E"
-                                        strokeWidth="3"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M 312 148 A 138 78 0 0 1 74 182"
-                                        stroke="#FFFFFF"
-                                        strokeOpacity="0.82"
-                                        strokeWidth="2.6"
-                                        strokeDasharray="6 6"
-                                        strokeLinecap="round"
-                                    />
-                                    <path
-                                        d="M 82 192 L 68 180 L 84 173"
-                                        stroke="#0B58C8"
-                                        strokeWidth="3"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </g>
-                            </svg>
                         </div>
                         <div className="relative z-10 flex w-full justify-center drop-shadow-[0_22px_32px_rgba(11,88,200,0.42)]">
                             <ClayEnvelope3D
