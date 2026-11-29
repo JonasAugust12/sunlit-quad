@@ -18,7 +18,7 @@
 html,
 body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     overscroll-behavior-y: none;
 }
 
@@ -69,6 +69,27 @@ body {
     }
     50% {
         transform: scaleY(1);
+    }
+}
+
+@keyframes capPopOn6 {
+    0%,
+    64% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.5);
+    }
+    72% {
+        opacity: 1;
+        transform: translateY(1px) scale(1.15);
+    }
+    78%,
+    94% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.7);
     }
 }
 

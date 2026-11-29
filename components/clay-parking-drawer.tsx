@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ThreePixelIcon, type ThreeIconName } from '@/components/three-pixel-icon';
 import { EVENT_INFO, UI_COPY } from '@/lib/guests';
 
@@ -38,6 +38,15 @@ const PARKING_META: Array<{
 
 export function ClayParkingDrawer() {
     const [open, setOpen] = useState(false);
+    const gridRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!open || !gridRef.current) return;
+        const id = window.setTimeout(() => {
+            gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+        return () => window.clearTimeout(id);
+    }, [open]);
 
     return (
         <div className="border-t border-[#0B58C8]/16 pt-4">
@@ -59,7 +68,7 @@ export function ClayParkingDrawer() {
             </button>
 
             {open && (
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <div ref={gridRef} className="mt-3 grid gap-3 sm:grid-cols-3">
                     {EVENT_INFO.parking.map((spot, idx) => {
                         const meta = PARKING_META[idx] ?? PARKING_META[2];
                         return (

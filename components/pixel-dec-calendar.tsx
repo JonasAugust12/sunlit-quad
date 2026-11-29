@@ -29,13 +29,13 @@ export function PixelDecCalendar() {
                 >
                     <path
                         id="dec6-flight-path"
-                        d="M 12 18 C 56 4, 118 8, 156 26 C 174 34, 184 44, 194 56"
+                        d="M 8 22 C 42 -2, 108 4, 152 24 C 172 33, 184 44, 194 56"
                         stroke="#D99B26"
-                        strokeWidth="2.5"
+                        strokeWidth="2.2"
                         strokeDasharray="4 4"
                         strokeLinecap="square"
                     />
-                    <path d="M 188 53 L 196 58 L 198 49" fill="#0B58C8" />
+                    <path d="M 188 53 L 196 58 L 198 49" fill="#D99B26" />
                     <g>
                         <g transform="translate(-12 -9) scale(1.45)">
                             <polygon points="1,6 16,2 8,8" fill="#FFFFFF" />
@@ -44,15 +44,23 @@ export function PixelDecCalendar() {
                             <polygon points="8,8 9,12 11,9" fill="#94A3B8" />
                         </g>
                         <animateMotion
-                            dur="3.6s"
+                            dur="4s"
                             repeatCount="indefinite"
                             rotate="auto"
                             keyPoints="0;1;1"
-                            keyTimes="0;0.76;1"
-                            calcMode="linear"
+                            keyTimes="0;0.68;1"
+                            calcMode="spline"
+                            keySplines="0.42 0 0.2 1; 0 0 1 1"
                         >
                             <mpath href="#dec6-flight-path" />
                         </animateMotion>
+                        <animate
+                            attributeName="opacity"
+                            values="0;1;1;0;0"
+                            keyTimes="0;0.1;0.64;0.74;1"
+                            dur="4s"
+                            repeatCount="indefinite"
+                        />
                     </g>
                 </svg>
 
@@ -77,12 +85,31 @@ export function PixelDecCalendar() {
                         return (
                             <div
                                 key={d}
-                                className={`flex h-6 items-center justify-center rounded-[4px] font-serif text-[16px] leading-none transition sm:h-7 sm:text-[17px] ${
+                                className={`relative flex h-6 items-center justify-center rounded-[4px] font-serif text-[16px] leading-none transition sm:h-7 sm:text-[17px] ${
                                     isTarget
                                         ? 'border-2 border-[#1B222C] bg-[#D99B26] font-bold text-[#1B222C] shadow-[2px_2px_0_#0B58C8]'
                                         : 'text-[#1B222C]/85'
                                 }`}
                             >
+                                {isTarget && (
+                                    <svg
+                                        width="20"
+                                        height="14"
+                                        viewBox="0 0 14 10"
+                                        fill="none"
+                                        className="pointer-events-none absolute -top-3 left-1/2 z-20 -translate-x-1/2 animate-[capPopOn6_4s_ease-out_infinite]"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="4" y="0" width="6" height="1" fill="#1B222C" />
+                                        <rect x="2" y="1" width="10" height="1" fill="#1B222C" />
+                                        <rect x="0" y="2" width="14" height="1" fill="#1B222C" />
+                                        <rect x="2" y="3" width="10" height="1" fill="#2A3342" />
+                                        <rect x="3" y="4" width="8" height="3" fill="#1B222C" />
+                                        <rect x="6" y="1" width="2" height="1" fill="#F4BD3E" />
+                                        <rect x="12" y="3" width="1" height="4" fill="#F4BD3E" />
+                                        <rect x="11" y="7" width="3" height="2" fill="#D99B26" />
+                                    </svg>
+                                )}
                                 {d}
                             </div>
                         );
