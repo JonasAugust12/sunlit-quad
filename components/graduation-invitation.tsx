@@ -363,12 +363,20 @@ export function GraduationInvitation({
                             />
                         </div>
                         <div
-                            className={`pointer-events-auto absolute right-2 top-2 z-20 transition-all duration-500 sm:right-4 sm:top-3 ${
+                            className={`pointer-events-auto absolute right-1 top-1 z-20 transition-all duration-500 sm:right-4 sm:top-2 ${
                                 opened ? 'scale-75 opacity-0' : 'opacity-100'
                             }`}
                         >
-                            <div className="pixel-surface rounded-full p-1.5 shadow-md">
-                                <GraduateMascot size={78} variant="casual" />
+                            <div className="relative rounded-full border-2 border-[#0B58C8]/45 bg-[#FAF6EE]/88 p-2 shadow-[0_10px_24px_rgba(11,88,200,0.22)] backdrop-blur-md">
+                                <GraduateMascot size={74} variant="casual" />
+                                <span
+                                    className="pointer-events-none absolute -bottom-2 left-2.5 h-3.5 w-3.5 rounded-full border-2 border-[#0B58C8]/45 bg-[#FAF6EE]/92 shadow-sm"
+                                    aria-hidden="true"
+                                />
+                                <span
+                                    className="pointer-events-none absolute -bottom-4 left-0 h-2 w-2 rounded-full border border-[#0B58C8]/45 bg-[#FAF6EE]/92"
+                                    aria-hidden="true"
+                                />
                             </div>
                         </div>
                     </div>
@@ -570,16 +578,28 @@ export function GraduationInvitation({
                                         </Magnet>
                                     </div>
 
-                                    <a
-                                        href={`tel:${phone}`}
-                                        className="pixel-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
-                                    >
-                                        <ThreePixelIcon name="phone" size={18} />
-                                        <span>
-                                            {UI_COPY.cp}
-                                            {formattedPhone}
-                                        </span>
-                                    </a>
+                                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                        <a
+                                            href={`tel:${phone}`}
+                                            className="pixel-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
+                                        >
+                                            <ThreePixelIcon name="phone" size={18} />
+                                            <span>
+                                                {UI_COPY.cp}
+                                                {formattedPhone}
+                                            </span>
+                                        </a>
+
+                                        <a
+                                            href={EVENT_INFO.fbUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="pixel-surface flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
+                                        >
+                                            <ThreePixelIcon name="facebook" size={18} />
+                                            <span>{UI_COPY.fb}</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>

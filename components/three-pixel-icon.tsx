@@ -19,7 +19,8 @@ export type ThreeIconName =
     | 'hcmus-logo'
     | 'star-medal'
     | 'cash'
-    | 'qr-bank';
+    | 'qr-bank'
+    | 'facebook';
 
 const iconCache = new Map<ThreeIconName, string>();
 let sharedRenderer: THREE.WebGLRenderer | null = null;
@@ -301,6 +302,26 @@ function buildIconMesh(name: ThreeIconName): THREE.Group {
         laser.position.set(0, 0.05, 0.04);
         g.add(laser);
         g.rotation.set(0.16, -0.28, -0.06);
+    } else if (name === 'facebook') {
+        const fbBlue = new THREE.MeshStandardMaterial({
+            color: 0x1877f2,
+            roughness: 0.4,
+            flatShading: true,
+        });
+        const tile = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.18, 0.24), fbBlue);
+        g.add(tile);
+        const rim = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.26, 0.16), blue);
+        g.add(rim);
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.88, 0.14), cream);
+        stem.position.set(0.04, -0.14, 0.14);
+        g.add(stem);
+        const topHook = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.14), cream);
+        topHook.position.set(0.14, 0.28, 0.14);
+        g.add(topHook);
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.14), cream);
+        cross.position.set(0.08, 0.02, 0.14);
+        g.add(cross);
+        g.rotation.set(0.18, -0.28, 0);
     }
 
     return g;
