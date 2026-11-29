@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import { Chakra_Petch, VT323 } from 'next/font/google';
 import { UI_COPY } from '@/lib/guests';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const chakraPetch = Chakra_Petch({
     variable: '--font-sans',
     subsets: ['latin', 'vietnamese'],
     weight: ['400', '500', '600', '700'],
 });
 
-const fraunces = Fraunces({
+const vt323 = VT323({
     variable: '--font-display',
     subsets: ['latin', 'vietnamese'],
-    weight: ['400', '500', '600'],
+    weight: '400',
 });
 
 export const metadata: Metadata = {
@@ -22,10 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
-        <html
-            lang="vi"
-            className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}
-        >
+        <html lang="vi" className={`${chakraPetch.variable} ${vt323.variable} h-full antialiased`}>
             <body className="min-h-full font-sans">{children}</body>
         </html>
     );

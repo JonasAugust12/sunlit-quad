@@ -2,7 +2,7 @@
 
 @theme inline {
     --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-    --font-serif: var(--font-display), Georgia, serif;
+    --font-serif: var(--font-display), monospace;
 }
 
 :root {
@@ -53,6 +53,16 @@ body {
     50% {
         opacity: 0.96;
         transform: scale(1.03);
+    }
+}
+
+@keyframes eqBar {
+    0%,
+    100% {
+        transform: scaleY(0.35);
+    }
+    50% {
+        transform: scaleY(1);
     }
 }
 

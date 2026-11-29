@@ -1,16 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-    Calendar,
-    Clock,
-    MailOpen,
-    MapPin,
-    Navigation,
-    Phone,
-    Volume2,
-    VolumeX,
-} from 'lucide-react';
+import { Calendar, Clock, MailOpen, MapPin, Navigation, Phone } from 'lucide-react';
 import { ClayCountdown } from '@/components/clay-countdown';
 import { ClayEnvelope3D } from '@/components/clay-envelope-3d';
 import { ClayParkingDrawer } from '@/components/clay-parking-drawer';
@@ -58,6 +49,81 @@ function PixelSparkle({ delay = '0s' }: { delay?: string }) {
             <rect x="0" y="2" width="6" height="2" fill="#D99B26" />
             <rect x="2" y="2" width="2" height="2" fill="#FFF4C2" />
         </svg>
+    );
+}
+
+function PixelSpeakerButton({
+    playing,
+    onToggle,
+    className = '',
+}: {
+    playing: boolean;
+    onToggle: () => void;
+    className?: string;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+            className={`inline-flex min-h-[38px] cursor-pointer touch-manipulation items-center gap-2 rounded-[8px] border-2 px-3 py-1.5 text-[12px] font-bold tracking-wide transition-all active:translate-x-[1px] active:translate-y-[1px] ${
+                playing
+                    ? 'border-[#0B58C8] bg-[#EEF4FD] text-[#0B58C8] shadow-[3px_3px_0_#0B58C8]'
+                    : 'border-[#1B222C]/70 bg-[#FAF6EE]/92 text-[#525D6D] shadow-[3px_3px_0_rgba(27,34,44,0.22)] hover:border-[#0B58C8] hover:text-[#0B58C8]'
+            } ${className}`}
+        >
+            <svg
+                width="18"
+                height="16"
+                viewBox="0 0 18 16"
+                fill="none"
+                className="shrink-0"
+                aria-hidden="true"
+            >
+                <rect x="1" y="5" width="3" height="6" fill={playing ? '#0B58C8' : '#525D6D'} />
+                <rect x="4" y="3" width="2" height="10" fill={playing ? '#0B58C8' : '#525D6D'} />
+                <rect x="6" y="1" width="2" height="14" fill={playing ? '#1B222C' : '#525D6D'} />
+                {playing ? (
+                    <>
+                        <rect
+                            x="10"
+                            y="5"
+                            width="2"
+                            height="6"
+                            fill="#D99B26"
+                            className="origin-center animate-[eqBar_0.65s_steps(2)_infinite]"
+                        />
+                        <rect
+                            x="13"
+                            y="3"
+                            width="2"
+                            height="10"
+                            fill="#0B58C8"
+                            style={{ animationDelay: '0.18s' }}
+                            className="origin-center animate-[eqBar_0.65s_steps(2)_infinite]"
+                        />
+                        <rect
+                            x="16"
+                            y="2"
+                            width="2"
+                            height="12"
+                            fill="#D99B26"
+                            style={{ animationDelay: '0.35s' }}
+                            className="origin-center animate-[eqBar_0.65s_steps(2)_infinite]"
+                        />
+                    </>
+                ) : (
+                    <>
+                        <rect x="11" y="5" width="2" height="2" fill="#B9292F" />
+                        <rect x="15" y="5" width="2" height="2" fill="#B9292F" />
+                        <rect x="13" y="7" width="2" height="2" fill="#B9292F" />
+                        <rect x="11" y="9" width="2" height="2" fill="#B9292F" />
+                        <rect x="15" y="9" width="2" height="2" fill="#B9292F" />
+                    </>
+                )}
+            </svg>
+            <span>{playing ? 'BGM ON' : 'BGM OFF'}</span>
+        </button>
     );
 }
 
@@ -213,19 +279,11 @@ export function GraduationInvitation({
 
             {!showContent ? (
                 <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center">
-                    <button
-                        type="button"
-                        onClick={toggleAudio}
-                        aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-                        className="pixel-surface fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8] sm:right-6 sm:top-6"
-                    >
-                        {playing ? (
-                            <Volume2 className="h-3.5 w-3.5 text-[#0B58C8]" />
-                        ) : (
-                            <VolumeX className="h-3.5 w-3.5 text-[#525D6D]" />
-                        )}
-                        <span>{playing ? 'Lofi On' : 'Lofi Off'}</span>
-                    </button>
+                    <PixelSpeakerButton
+                        playing={playing}
+                        onToggle={toggleAudio}
+                        className="fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 sm:right-6 sm:top-6"
+                    />
 
                     <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-semibold text-[#1B222C]">
                         <span className="h-2 w-2 rounded-xs bg-[#0B58C8]" aria-hidden="true" />
@@ -313,19 +371,7 @@ export function GraduationInvitation({
                             <span className="hidden rounded-md bg-[#0B58C8]/10 px-2.5 py-1 text-[12px] font-semibold text-[#0B58C8] sm:inline">
                                 {EVENT_INFO.dateLabel}
                             </span>
-                            <button
-                                type="button"
-                                onClick={toggleAudio}
-                                aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-                                className="pixel-surface inline-flex min-h-[36px] cursor-pointer touch-manipulation items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-[#1B222C] transition hover:border-[#0B58C8] hover:text-[#0B58C8]"
-                            >
-                                {playing ? (
-                                    <Volume2 className="h-3.5 w-3.5 text-[#0B58C8]" />
-                                ) : (
-                                    <VolumeX className="h-3.5 w-3.5 text-[#525D6D]" />
-                                )}
-                                <span>{playing ? 'Đang phát' : 'Phát nhạc'}</span>
-                            </button>
+                            <PixelSpeakerButton playing={playing} onToggle={toggleAudio} />
                         </div>
                     </header>
 
