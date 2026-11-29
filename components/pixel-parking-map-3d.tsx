@@ -265,76 +265,77 @@ export function PixelParkingMap3D() {
         });
         mapGroup.add(overpassGroup);
 
-        const lhpPad = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.04, 1.9), blockMat);
-        lhpPad.position.set(-2.35, 0.01, -3.05);
+        const lhpPad = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.04, 2.55), blockMat);
+        lhpPad.position.set(-1.65, 0.01, -2.95);
         mapGroup.add(lhpPad);
 
         const lhpGroup = new THREE.Group();
-        lhpGroup.position.set(-2.35, 0, -3.05);
-        const lhpMain = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.48, 0.62), lhpYellowMat);
-        lhpMain.position.y = 0.24;
+        lhpGroup.position.set(-1.65, 0, -2.95);
+        lhpGroup.rotation.y = 0.17;
+        const lhpMain = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.48, 2.2), lhpYellowMat);
+        lhpMain.position.set(-0.22, 0.24, 0);
         lhpMain.castShadow = true;
         lhpGroup.add(lhpMain);
-        const lhpMainRoof = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.16, 0.72), lhpRoofMat);
-        lhpMainRoof.position.y = 0.56;
+        const lhpMainRoof = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 2.3), lhpRoofMat);
+        lhpMainRoof.position.set(-0.22, 0.56, 0);
         lhpMainRoof.castShadow = true;
         lhpGroup.add(lhpMainRoof);
-        [-0.86, 0.86].forEach((wx) => {
-            const wing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.72), lhpYellowMat);
-            wing.position.set(wx, 0.22, 0.36);
+        [-0.88, 0.88].forEach((wz) => {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.44, 0.42), lhpYellowMat);
+            wing.position.set(0.14, 0.22, wz);
             wing.castShadow = true;
             lhpGroup.add(wing);
-            const wingRoof = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.14, 0.78), lhpRoofMat);
-            wingRoof.position.set(wx, 0.51, 0.36);
+            const wingRoof = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.14, 0.48), lhpRoofMat);
+            wingRoof.position.set(0.14, 0.51, wz);
             lhpGroup.add(wingRoof);
         });
         const lhpTower = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 0.42), lhpYellowMat);
-        lhpTower.position.set(0, 0.78, 0.1);
+        lhpTower.position.set(-0.12, 0.78, 0);
         lhpGroup.add(lhpTower);
         const lhpClock = new THREE.Mesh(
             new THREE.CylinderGeometry(0.11, 0.11, 0.04, 14),
             pureWhiteMat,
         );
-        lhpClock.rotation.x = Math.PI / 2;
-        lhpClock.position.set(0, 0.84, 0.32);
+        lhpClock.rotation.z = Math.PI / 2;
+        lhpClock.position.set(0.1, 0.84, 0);
         lhpGroup.add(lhpClock);
         const lhpCap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.26, 4), lhpRoofMat);
         lhpCap.rotation.y = Math.PI / 4;
-        lhpCap.position.set(0, 1.14, 0.1);
+        lhpCap.position.set(-0.12, 1.14, 0);
         lhpGroup.add(lhpCap);
         mapGroup.add(lhpGroup);
 
-        const hcmusPad = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.04, 2.1), blockMat);
+        const hcmusPad = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.04, 2.65), blockMat);
         hcmusPad.position.set(-1.1, 0.01, -0.35);
         mapGroup.add(hcmusPad);
 
         const hcmusGroup = new THREE.Group();
         hcmusGroup.position.set(-1.1, 0, -0.35);
         hcmusGroup.rotation.y = 0.17;
-        const hcmusHall = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.72, 1.55), creamMat);
-        hcmusHall.position.set(-0.2, 0.36, 0);
+        const hcmusHall = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.72, 2.25), creamMat);
+        hcmusHall.position.set(-0.22, 0.36, 0);
         hcmusHall.castShadow = true;
         hcmusGroup.add(hcmusHall);
-        const hcmusUpper = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.42, 1.35), pureWhiteMat);
-        hcmusUpper.position.set(-0.4, 0.92, -0.05);
+        const hcmusUpper = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 1.65), pureWhiteMat);
+        hcmusUpper.position.set(-0.34, 0.92, -0.05);
         hcmusUpper.castShadow = true;
         hcmusGroup.add(hcmusUpper);
-        [-0.45, -0.15, 0.15, 0.45].forEach((wz) => {
-            const win = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.28, 0.16), shutterMat);
-            win.position.set(0.66, 0.42, wz);
+        [-0.75, -0.38, 0, 0.38, 0.75].forEach((wz) => {
+            const win = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.28, 0.18), shutterMat);
+            win.position.set(0.26, 0.42, wz);
             hcmusGroup.add(win);
         });
-        const fence = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.26, 1.75), ironMat);
-        fence.position.set(0.95, 0.13, 0);
+        const fence = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.26, 2.4), ironMat);
+        fence.position.set(0.62, 0.13, 0);
         hcmusGroup.add(fence);
 
-        const signWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 0.92), pureWhiteMat);
-        signWall.position.set(1.06, 0.22, 0.22);
+        const signWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 1.02), pureWhiteMat);
+        signWall.position.set(0.74, 0.22, 0.22);
         signWall.castShadow = true;
         hcmusGroup.add(signWall);
 
         const signFaceMat = new THREE.MeshBasicMaterial({ map: hcmusSignTex });
-        const signFace = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.36, 0.84), [
+        const signFace = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.36, 0.92), [
             signFaceMat,
             blueMat,
             blueMat,
@@ -342,7 +343,7 @@ export function PixelParkingMap3D() {
             blueMat,
             blueMat,
         ]);
-        signFace.position.set(1.16, 0.22, 0.22);
+        signFace.position.set(0.84, 0.22, 0.22);
         hcmusGroup.add(signFace);
         mapGroup.add(hcmusGroup);
 
@@ -409,17 +410,17 @@ export function PixelParkingMap3D() {
         mapGroup.add(hcmueGroup);
 
         const nzGroup = new THREE.Group();
-        nzGroup.position.set(2.55, 0, -2.45);
+        nzGroup.position.set(2.45, 0, -2.55);
         nzGroup.rotation.y = 0.17;
-        const nzTower = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.55, 1.25), concreteMat);
+        const nzTower = new THREE.Mesh(new THREE.BoxGeometry(0.98, 1.55, 2.05), concreteMat);
         nzTower.position.y = 0.775;
         nzTower.castShadow = true;
         nzGroup.add(nzTower);
-        const nzGlass = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.25, 0.95), mallGlassMat);
-        nzGlass.position.set(-0.56, 0.72, 0);
+        const nzGlass = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.25, 1.65), mallGlassMat);
+        nzGlass.position.set(-0.48, 0.72, 0);
         nzGroup.add(nzGlass);
         const nzSignMat = new THREE.MeshBasicMaterial({ map: nowzoneSignTex });
-        const nzSign = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.32, 0.86), [
+        const nzSign = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.36, 1.25), [
             concreteMat,
             nzSignMat,
             concreteMat,
@@ -427,10 +428,10 @@ export function PixelParkingMap3D() {
             concreteMat,
             concreteMat,
         ]);
-        nzSign.position.set(-0.62, 1.15, 0);
+        nzSign.position.set(-0.54, 1.15, 0);
         nzGroup.add(nzSign);
-        const nzCanopy = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.72), pureWhiteMat);
-        nzCanopy.position.set(-0.72, 0.07, 0.1);
+        const nzCanopy = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 1.05), pureWhiteMat);
+        nzCanopy.position.set(-0.62, 0.07, 0.1);
         nzGroup.add(nzCanopy);
         mapGroup.add(nzGroup);
 
@@ -524,7 +525,7 @@ export function PixelParkingMap3D() {
                     '#d99b26',
                     2.75,
                 ),
-                pos: [-2.35, 1.85, -3.05] as [number, number, number],
+                pos: [-1.65, 1.85, -2.95] as [number, number, number],
             },
             {
                 ...createCrispLabel(
