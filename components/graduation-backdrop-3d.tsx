@@ -277,37 +277,91 @@ export function GraduationBackdrop3D() {
                 skinColor: 0xf4cfb4,
                 hairColor: 0x1e1a18,
                 mirrorWave: false,
-                desktopPos: new THREE.Vector3(-2.8, -1.5, -2.1),
-                mobilePos: new THREE.Vector3(-1.45, -1.52, -2.0),
-                yaw: 0.22,
+                desktopPos: new THREE.Vector3(-4.0, -1.5, -2.05),
+                mobilePos: new THREE.Vector3(-1.7, -1.52, -1.9),
+                yaw: 0.28,
                 phase: 0.0,
+                mobileVisible: true,
             },
             {
                 skinColor: 0xedc2a3,
                 hairColor: 0x2c221e,
                 mirrorWave: true,
-                desktopPos: new THREE.Vector3(-1.75, -1.5, -2.35),
-                mobilePos: new THREE.Vector3(-0.65, -1.52, -2.15),
-                yaw: 0.12,
-                phase: 0.9,
+                desktopPos: new THREE.Vector3(-3.1, -1.5, -2.4),
+                mobilePos: new THREE.Vector3(-1.05, -1.52, -2.2),
+                yaw: 0.2,
+                phase: 0.65,
+                mobileVisible: true,
             },
             {
                 skinColor: 0xf6d5bd,
                 hairColor: 0x161414,
                 mirrorWave: false,
-                desktopPos: new THREE.Vector3(-0.7, -1.5, -2.2),
-                mobilePos: new THREE.Vector3(0.15, -1.52, -1.95),
-                yaw: -0.08,
-                phase: 1.7,
+                desktopPos: new THREE.Vector3(-2.2, -1.5, -2.0),
+                mobilePos: new THREE.Vector3(-0.35, -1.52, -1.85),
+                yaw: 0.12,
+                phase: 1.3,
+                mobileVisible: true,
             },
             {
                 skinColor: 0xe6b898,
                 hairColor: 0x241c18,
                 mirrorWave: true,
-                desktopPos: new THREE.Vector3(0.25, -1.5, -2.05),
-                mobilePos: new THREE.Vector3(1.0, -1.52, -1.85),
-                yaw: -0.2,
-                phase: 2.5,
+                desktopPos: new THREE.Vector3(-1.35, -1.5, -2.5),
+                mobilePos: new THREE.Vector3(0.3, -1.52, -2.15),
+                yaw: 0.05,
+                phase: 1.95,
+                mobileVisible: true,
+            },
+            {
+                skinColor: 0xf4cfb4,
+                hairColor: 0x1e1a18,
+                mirrorWave: false,
+                desktopPos: new THREE.Vector3(-0.5, -1.5, -2.05),
+                mobilePos: new THREE.Vector3(0.9, -1.52, -1.8),
+                yaw: -0.05,
+                phase: 2.6,
+                mobileVisible: true,
+            },
+            {
+                skinColor: 0xedc2a3,
+                hairColor: 0x2a1f1a,
+                mirrorWave: true,
+                desktopPos: new THREE.Vector3(0.35, -1.5, -2.45),
+                mobilePos: new THREE.Vector3(1.5, -1.52, -2.05),
+                yaw: -0.12,
+                phase: 3.25,
+                mobileVisible: true,
+            },
+            {
+                skinColor: 0xf6d5bd,
+                hairColor: 0x181515,
+                mirrorWave: false,
+                desktopPos: new THREE.Vector3(1.2, -1.5, -1.95),
+                mobilePos: new THREE.Vector3(0, -1.52, -2.1),
+                yaw: -0.18,
+                phase: 0.4,
+                mobileVisible: false,
+            },
+            {
+                skinColor: 0xe6b898,
+                hairColor: 0x221a16,
+                mirrorWave: true,
+                desktopPos: new THREE.Vector3(2.2, -1.5, -2.15),
+                mobilePos: new THREE.Vector3(0, -1.52, -2.1),
+                yaw: -0.22,
+                phase: 1.5,
+                mobileVisible: false,
+            },
+            {
+                skinColor: 0xf4cfb4,
+                hairColor: 0x1c1816,
+                mirrorWave: false,
+                desktopPos: new THREE.Vector3(3.15, -1.5, -2.35),
+                mobilePos: new THREE.Vector3(0, -1.52, -2.1),
+                yaw: -0.26,
+                phase: 2.8,
+                mobileVisible: false,
             },
         ];
 
@@ -430,8 +484,9 @@ export function GraduationBackdrop3D() {
                     bb.mesh.scale.setScalar(0.72);
                 });
                 students.forEach((st) => {
+                    st.group.visible = st.mobileVisible;
                     st.group.position.copy(st.mobilePos);
-                    st.group.scale.setScalar(0.86);
+                    st.group.scale.setScalar(0.84);
                 });
                 itBadge.mesh.position.set(-0.65, -0.15, -2.05);
                 itBadge.mesh.scale.setScalar(0.75);
@@ -461,6 +516,7 @@ export function GraduationBackdrop3D() {
                     bb.mesh.scale.setScalar(0.88);
                 });
                 students.forEach((st) => {
+                    st.group.visible = true;
                     st.group.position.copy(st.desktopPos);
                     st.group.scale.setScalar(0.96);
                 });
@@ -492,6 +548,7 @@ export function GraduationBackdrop3D() {
                     bb.mesh.scale.setScalar(1);
                 });
                 students.forEach((st) => {
+                    st.group.visible = true;
                     st.group.position.copy(st.desktopPos);
                     st.group.scale.setScalar(1.05);
                 });
@@ -678,9 +735,19 @@ export function GraduationBackdrop3D() {
                 });
 
                 students.forEach((st) => {
+                    if (!st.group.visible) return;
                     st.waveArmPivot.rotation.z =
-                        st.side * (2.52 + Math.sin(elapsed * 2.8 + st.phase) * 0.22);
-                    st.headPivot.rotation.x = -0.34 + Math.sin(elapsed * 1.1 + st.phase) * 0.045;
+                        st.side * (2.56 + Math.sin(elapsed * 2.9 + st.phase) * 0.22);
+                    st.headPivot.rotation.x = -0.38 + Math.sin(elapsed * 1.1 + st.phase) * 0.045;
+                    const tossCycle = (elapsed * 0.45 + st.phase) % 4.0;
+                    if (tossCycle < 1.55) {
+                        const lift = 3.8 * tossCycle - 2.45 * tossCycle * tossCycle;
+                        st.capPivot.position.y = 0.94 + Math.max(0, lift);
+                        st.capPivot.rotation.set(tossCycle * 4.2, tossCycle * 3.1, tossCycle * 1.6);
+                    } else {
+                        st.capPivot.position.y = 0.94;
+                        st.capPivot.rotation.set(0, 0, 0);
+                    }
                 });
 
                 itBadge.mesh.position.y =

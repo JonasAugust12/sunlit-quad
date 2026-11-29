@@ -252,7 +252,7 @@ export function GraduationInvitation({
                         >
                             <PixelSparkle delay="1.1s" />
                         </div>
-                        <div className="relative z-10 drop-shadow-[0_22px_32px_rgba(11,88,200,0.42)]">
+                        <div className="relative z-10 flex w-full justify-center drop-shadow-[0_22px_32px_rgba(11,88,200,0.42)]">
                             <ClayEnvelope3D
                                 guestName={guestName}
                                 isOpen={opened}

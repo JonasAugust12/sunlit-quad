@@ -741,8 +741,8 @@ export function createGradStudent(options: {
         roughness: 0.7,
         flatShading: true,
     });
-    const itBlueMat = new THREE.MeshStandardMaterial({
-        color: 0x0b58c8,
+    const redStoleMat = new THREE.MeshStandardMaterial({
+        color: 0xb9292f,
         roughness: 0.55,
         flatShading: true,
     });
@@ -762,6 +762,10 @@ export function createGradStudent(options: {
     torso.castShadow = true;
     student.add(torso);
 
+    const collar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.09, 0.22), redStoleMat);
+    collar.position.y = 0.61;
+    student.add(collar);
+
     const legL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.22, 0.12), gownMat);
     legL.position.set(-0.08, 0.11, 0);
     student.add(legL);
@@ -769,23 +773,23 @@ export function createGradStudent(options: {
     legR.position.set(0.08, 0.11, 0);
     student.add(legR);
 
-    const stoleL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.22), itBlueMat);
+    const stoleL = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.45, 0.22), redStoleMat);
     stoleL.position.set(-0.085, 0.42, 0.005);
     student.add(stoleL);
-    const stoleR = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.22), itBlueMat);
+    const stoleR = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.45, 0.22), redStoleMat);
     stoleR.position.set(0.085, 0.42, 0.005);
     student.add(stoleR);
 
-    const trimL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.23), goldMat);
-    trimL.position.set(-0.085, 0.24, 0.005);
+    const trimL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.055, 0.23), goldMat);
+    trimL.position.set(-0.085, 0.23, 0.005);
     student.add(trimL);
-    const trimR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.23), goldMat);
-    trimR.position.set(0.085, 0.24, 0.005);
+    const trimR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.055, 0.23), goldMat);
+    trimR.position.set(0.085, 0.23, 0.005);
     student.add(trimR);
 
     const headPivot = new THREE.Group();
     headPivot.position.set(0, 0.66, 0);
-    headPivot.rotation.x = -0.34;
+    headPivot.rotation.x = -0.38;
     student.add(headPivot);
 
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), skinMat);
@@ -808,14 +812,22 @@ export function createGradStudent(options: {
     eyeR.position.set(0.055, 0.13, 0.122);
     headPivot.add(eyeR);
 
-    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.035, 0.32), gownMat);
-    capBoard.position.set(0, 0.28, 0);
-    capBoard.rotation.y = Math.PI / 4;
-    headPivot.add(capBoard);
+    const capPivot = new THREE.Group();
+    capPivot.position.set(0, 0.94, 0.05);
+    student.add(capPivot);
 
-    const capTassel = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.1, 0.035), goldMat);
-    capTassel.position.set(0.14, 0.22, 0.12);
-    headPivot.add(capTassel);
+    const capCrown = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.2), gownMat);
+    capCrown.position.y = -0.02;
+    capPivot.add(capCrown);
+
+    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.035, 0.32), gownMat);
+    capBoard.position.y = 0.03;
+    capBoard.rotation.y = Math.PI / 4;
+    capPivot.add(capBoard);
+
+    const capTassel = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.11, 0.035), goldMat);
+    capTassel.position.set(0.14, -0.03, 0.12);
+    capPivot.add(capTassel);
 
     const side = options.mirrorWave ? -1 : 1;
     const waveArmPivot = new THREE.Group();
@@ -827,6 +839,10 @@ export function createGradStudent(options: {
     const waveSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.32, 0.11), gownMat);
     waveSleeve.position.y = -0.14;
     waveArmPivot.add(waveSleeve);
+
+    const waveCuff = new THREE.Mesh(new THREE.BoxGeometry(0.108, 0.06, 0.118), redStoleMat);
+    waveCuff.position.y = -0.24;
+    waveArmPivot.add(waveCuff);
 
     const waveHand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), skinMat);
     waveHand.position.y = -0.32;
@@ -842,7 +858,7 @@ export function createGradStudent(options: {
     student.add(restHand);
 
     student.scale.setScalar(options.scale ?? 1);
-    return { group: student, waveArmPivot, headPivot, side };
+    return { group: student, waveArmPivot, headPivot, capPivot, side };
 }
 
 export function createItCodeBadge(scale = 1) {
