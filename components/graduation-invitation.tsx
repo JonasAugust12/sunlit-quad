@@ -244,11 +244,11 @@ export function GraduationInvitation({
         setTimeout(() => {
             setInterlude(true);
             window.dispatchEvent(new CustomEvent('hcmus-celebration-burst'));
-        }, 1750);
+        }, 2650);
         setTimeout(() => {
             setInterlude(false);
             setShowContent(true);
-        }, 4450);
+        }, 5350);
     };
 
     const toggleAudio = () => {
@@ -274,8 +274,6 @@ export function GraduationInvitation({
             }
         }, 900);
     };
-
-    const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
         <main className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip bg-transparent px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
@@ -382,28 +380,40 @@ export function GraduationInvitation({
                     </div>
 
                     <div
-                        className={`envelope-glass relative mx-auto mt-1 w-[94%] space-y-2.5 px-5 py-4 transition-all duration-500 sm:w-full sm:px-6 sm:py-5 ${
+                        className={`mt-2 flex flex-col items-center gap-1.5 transition-all duration-500 ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <h1 className="font-serif text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] drop-shadow-[0_1px_4px_rgba(255,255,255,0.95)] sm:text-[36px]">
-                            <BlurText text={envelopeHeading} />
-                        </h1>
-                        <p className="text-[14px] font-semibold text-[#1B222C]/90 drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] sm:text-base">
-                            {UI_COPY.ehi}
-                        </p>
+                        <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#1B222C] motion-reduce:hidden">
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                className="shrink-0 animate-[spin_5s_linear_infinite] text-[#0B58C8]"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M20 12a8 8 0 0 0-13.66-5.66L4 8.68"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="square"
+                                />
+                                <path d="M4 4v5h5" stroke="currentColor" strokeWidth="2.2" />
+                                <path
+                                    d="M4 12a8 8 0 0 0 13.66 5.66L20 15.32"
+                                    stroke="#D99B26"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="square"
+                                />
+                                <path d="M20 20v-5h-5" stroke="#D99B26" strokeWidth="2.2" />
+                            </svg>
+                            <span>Xoay bao thư để mở nơ</span>
+                        </div>
 
-                        <div className="pt-1">
-                            <Magnet>
-                                <button
-                                    type="button"
-                                    onClick={handleOpen}
-                                    className="pixel-btn-primary inline-flex min-h-[46px] cursor-pointer touch-manipulation items-center gap-2.5 px-7 py-2.5 text-[15px] font-semibold"
-                                >
-                                    <ThreePixelIcon name="mail-open" size={18} />
-                                    <span>{UI_COPY.ob}</span>
-                                </button>
-                            </Magnet>
+                        <div className="pixel-surface hidden items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#1B222C] motion-reduce:inline-flex">
+                            <ThreePixelIcon name="mail-open" size={16} />
+                            <span>Chạm vào bao thư để mở</span>
                         </div>
                     </div>
                 </section>

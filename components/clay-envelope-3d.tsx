@@ -275,14 +275,130 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         sealGem.position.z = 0.03;
         sealGroup.add(sealGem);
 
+        const ribbonMat = new THREE.MeshPhysicalMaterial({
+            color: 0xb9292f,
+            roughness: 0.48,
+            sheen: 0.3,
+            sheenColor: new THREE.Color(0xffd6d6),
+            transparent: true,
+            opacity: 1,
+        });
+        const ribbonGoldMat = new THREE.MeshPhysicalMaterial({
+            color: 0xf4bd3e,
+            roughness: 0.38,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 1,
+        });
+
+        const ribbonGroup = new THREE.Group();
+        root.add(ribbonGroup);
+
+        const ribbonH = new THREE.Mesh(new THREE.BoxGeometry(3.04, 0.16, 0.36), ribbonMat);
+        ribbonH.position.set(0, -0.02, 0.04);
+        ribbonGroup.add(ribbonH);
+
+        const ribbonV = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.02, 0.38), ribbonMat);
+        ribbonV.position.set(0, 0, 0.04);
+        ribbonGroup.add(ribbonV);
+
+        const bowGroup = new THREE.Group();
+        bowGroup.position.set(0, -0.02, 0.25);
+        ribbonGroup.add(bowGroup);
+
+        const bowKnot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.14), ribbonMat);
+        bowGroup.add(bowKnot);
+
+        const bowGoldRing = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.06, 0.16), ribbonGoldMat);
+        bowGroup.add(bowGoldRing);
+
+        const loopGeo = new THREE.TorusGeometry(0.16, 0.055, 8, 16);
+        const loopL = new THREE.Mesh(loopGeo, ribbonMat);
+        loopL.position.set(-0.2, 0.06, 0);
+        loopL.rotation.set(0.2, 0.2, 0.45);
+        bowGroup.add(loopL);
+
+        const loopR = new THREE.Mesh(loopGeo, ribbonMat);
+        loopR.position.set(0.2, 0.06, 0);
+        loopR.rotation.set(0.2, -0.2, -0.45);
+        bowGroup.add(loopR);
+
+        const tailGeo = new THREE.BoxGeometry(0.1, 0.34, 0.04);
+        const tailL = new THREE.Mesh(tailGeo, ribbonMat);
+        tailL.position.set(-0.12, -0.22, -0.01);
+        tailL.rotation.z = -0.35;
+        bowGroup.add(tailL);
+
+        const tailR = new THREE.Mesh(tailGeo, ribbonMat);
+        tailR.position.set(0.12, -0.22, -0.01);
+        tailR.rotation.z = 0.35;
+        bowGroup.add(tailR);
+
         const pointerTarget = { x: 0, y: 0 };
         const pointerCurr = { x: 0, y: 0 };
-        const onPointerMove = (e: PointerEvent) => {
+        let isDragging = false;
+        let dragDistance = 0;
+        let lastClientX = 0;
+        let lastClientY = 0;
+        let targetUserYaw = 0;
+        let targetUserPitch = 0;
+        let currentUserYaw = 0;
+        let currentUserPitch = 0;
+        let accumulatedSpin = 0;
+
+        const onWindowPointerMove = (e: PointerEvent) => {
             const rect = container.getBoundingClientRect();
             pointerTarget.x = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
             pointerTarget.y = -((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
         };
-        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
+
+        const onContainerPointerDown = (e: PointerEvent) => {
+            if (openRef.current) return;
+            if (noMotion) {
+                onOpenRef.current();
+                return;
+            }
+            isDragging = true;
+            dragDistance = 0;
+            lastClientX = e.clientX;
+            lastClientY = e.clientY;
+            try {
+                container.setPointerCapture(e.pointerId);
+            } catch {}
+        };
+
+        const onContainerPointerMove = (e: PointerEvent) => {
+            if (!isDragging || openRef.current) return;
+            const dx = e.clientX - lastClientX;
+            const dy = e.clientY - lastClientY;
+            lastClientX = e.clientX;
+            lastClientY = e.clientY;
+            const step = Math.hypot(dx, dy);
+            dragDistance += step;
+            targetUserYaw += dx * 0.014;
+            targetUserPitch = THREE.MathUtils.clamp(targetUserPitch + dy * 0.008, -0.48, 0.48);
+            accumulatedSpin += step * 0.011;
+        };
+
+        const onContainerPointerUp = (e: PointerEvent) => {
+            if (!isDragging) return;
+            isDragging = false;
+            try {
+                if (container.hasPointerCapture(e.pointerId)) {
+                    container.releasePointerCapture(e.pointerId);
+                }
+            } catch {}
+            if (dragDistance < 8 && !openRef.current) {
+                targetUserYaw += 0.72;
+                accumulatedSpin += 0.45;
+            }
+        };
+
+        container.addEventListener('pointerdown', onContainerPointerDown);
+        container.addEventListener('pointermove', onContainerPointerMove);
+        container.addEventListener('pointerup', onContainerPointerUp);
+        container.addEventListener('pointercancel', onContainerPointerUp);
 
         const onResize = () => {
             if (!container) return;
@@ -297,6 +413,7 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         window.addEventListener('resize', onResize, { passive: true });
 
         let openProgress = openRef.current ? 1 : 0;
+        let unwrapProgress = openRef.current ? 1 : 0;
         let lastTime = performance.now();
         let elapsed = 0;
         let raf = 0;
@@ -312,8 +429,26 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
                 pointerCurr.y += (pointerTarget.y - pointerCurr.y) * 0.07;
             }
 
+            const targetUnwrap = openRef.current ? 1 : Math.min(1, accumulatedSpin / 1.45);
+            unwrapProgress += (targetUnwrap - unwrapProgress) * Math.min(1, dt * 6.5);
+
+            if (!openRef.current && unwrapProgress >= 0.96) {
+                onOpenRef.current();
+            }
+
+            const ribbonFade = Math.max(0, 1 - Math.max(0, (unwrapProgress - 0.55) / 0.45));
+            ribbonMat.opacity = ribbonFade;
+            ribbonGoldMat.opacity = ribbonFade;
+            ribbonGroup.visible = ribbonFade > 0.02;
+
+            bowGroup.scale.setScalar(1 + unwrapProgress * 0.28);
+            bowGroup.position.z = 0.25 + unwrapProgress * 0.38;
+            bowGroup.rotation.z = unwrapProgress * 0.65;
+            ribbonH.position.y = -0.02 - unwrapProgress * 0.28;
+            ribbonV.position.x = unwrapProgress * 0.25;
+
             const targetOpen = openRef.current ? 1 : 0;
-            openProgress += (targetOpen - openProgress) * Math.min(1, dt * 4.8);
+            openProgress += (targetOpen - openProgress) * Math.min(1, dt * 4.4);
 
             const flapEase = Math.min(1, openProgress * 1.45);
             flapPivot.rotation.x = flapEase * (Math.PI * 0.92);
@@ -326,10 +461,21 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
             cardMesh.position.z = 0.04 + smoothCard * 0.45;
             cardMesh.rotation.x = -smoothCard * 0.12;
 
+            if (openRef.current) {
+                const nearestZero = Math.round(targetUserYaw / (Math.PI * 2)) * (Math.PI * 2);
+                targetUserYaw += (nearestZero - targetUserYaw) * Math.min(1, dt * 5.5);
+                targetUserPitch += (0 - targetUserPitch) * Math.min(1, dt * 5.5);
+            } else if (!isDragging) {
+                targetUserPitch *= 0.96;
+            }
+            currentUserYaw += (targetUserYaw - currentUserYaw) * Math.min(1, dt * 9);
+            currentUserPitch += (targetUserPitch - currentUserPitch) * Math.min(1, dt * 9);
+
             const floatY = noMotion ? 0 : Math.sin(elapsed * 1.4) * 0.05;
             root.position.y = floatY - smoothCard * 0.25;
-            root.rotation.y = pointerCurr.x * 0.16 + Math.sin(elapsed * 0.65) * 0.035;
-            root.rotation.x = -pointerCurr.y * 0.09 + 0.07;
+            root.rotation.y =
+                currentUserYaw + pointerCurr.x * 0.14 + Math.sin(elapsed * 0.65) * 0.03;
+            root.rotation.x = currentUserPitch - pointerCurr.y * 0.08 + 0.07;
 
             renderer.render(scene, camera);
         };
@@ -338,13 +484,21 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
         return () => {
             cancelAnimationFrame(raf);
             mq.removeEventListener('change', onMq);
-            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointermove', onWindowPointerMove);
+            container.removeEventListener('pointerdown', onContainerPointerDown);
+            container.removeEventListener('pointermove', onContainerPointerMove);
+            container.removeEventListener('pointerup', onContainerPointerUp);
+            container.removeEventListener('pointercancel', onContainerPointerUp);
             window.removeEventListener('resize', onResize);
             cardTex.dispose();
             backGeo.dispose();
             frontGeo.dispose();
             cardGeo.dispose();
             flapGeo.dispose();
+            loopGeo.dispose();
+            tailGeo.dispose();
+            ribbonMat.dispose();
+            ribbonGoldMat.dispose();
             renderer.dispose();
             renderer.domElement.remove();
         };
@@ -353,9 +507,6 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
     return (
         <div
             ref={mountRef}
-            onClick={() => {
-                if (!isOpen) onOpenRef.current();
-            }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
@@ -364,8 +515,8 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
                     onOpen();
                 }
             }}
-            aria-label="Chạm để mở phong bì"
-            className="relative h-[290px] w-full max-w-[460px] cursor-pointer touch-manipulation select-none outline-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-[#B4532A] sm:h-[340px] lg:h-[410px] lg:max-w-[560px] xl:h-[460px] xl:max-w-[640px] 2xl:h-[500px] 2xl:max-w-[700px]"
+            aria-label="Xoay hoặc chạm để mở nơ phong bì"
+            className="relative h-[300px] w-full max-w-[460px] cursor-grab touch-none select-none outline-none active:cursor-grabbing focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-[#0B58C8] sm:h-[360px] lg:h-[430px] lg:max-w-[560px] xl:h-[480px] xl:max-w-[640px] 2xl:h-[520px] 2xl:max-w-[700px]"
         />
     );
 }
