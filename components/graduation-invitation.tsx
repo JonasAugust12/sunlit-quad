@@ -278,14 +278,14 @@ export function GraduationInvitation({
             />
 
             {!showContent ? (
-                <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center">
+                <section className="relative z-10 flex w-full max-w-[520px] flex-col items-center text-center lg:max-w-[620px] xl:max-w-[700px] 2xl:max-w-[760px]">
                     <PixelSpeakerButton
                         playing={playing}
                         onToggle={toggleAudio}
                         className="fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 sm:right-6 sm:top-6"
                     />
 
-                    <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-semibold text-[#1B222C]">
+                    <div className="pixel-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-semibold text-[#1B222C] xl:px-4 xl:py-1.5 xl:text-[14px]">
                         <span className="h-2 w-2 rounded-xs bg-[#0B58C8]" aria-hidden="true" />
                         <span>{UI_COPY.ee}</span>
                         <PixelSparkle />
@@ -293,7 +293,7 @@ export function GraduationInvitation({
 
                     <div className="relative my-1 flex w-full justify-center">
                         <div
-                            className="envelope-halo pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl sm:h-[340px] sm:w-[400px]"
+                            className="envelope-halo pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl sm:h-[340px] sm:w-[400px] lg:h-[420px] lg:w-[500px] xl:h-[470px] xl:w-[560px] 2xl:h-[510px] 2xl:w-[620px]"
                             aria-hidden="true"
                         />
                         <div

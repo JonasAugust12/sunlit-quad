@@ -365,7 +365,7 @@ export function ClayEnvelope3D({ guestName, isOpen, onOpen }: ClayEnvelope3DProp
                 }
             }}
             aria-label="Chạm để mở phong bì"
-            className="relative h-[290px] w-full max-w-[460px] cursor-pointer touch-manipulation select-none outline-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-[#B4532A] sm:h-[340px]"
+            className="relative h-[290px] w-full max-w-[460px] cursor-pointer touch-manipulation select-none outline-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-[#B4532A] sm:h-[340px] lg:h-[410px] lg:max-w-[560px] xl:h-[460px] xl:max-w-[640px] 2xl:h-[500px] 2xl:max-w-[700px]"
         />
     );
 }
