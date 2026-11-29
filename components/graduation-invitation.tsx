@@ -141,9 +141,11 @@ function buildGoogleCalendarUrl() {
 export function GraduationInvitation({
     guestName = UI_COPY.dg,
     isGroup = false,
+    selfPronoun = 'Mình',
 }: {
     guestName?: string;
     isGroup?: boolean;
+    selfPronoun?: string;
 }) {
     const [opened, setOpened] = useState(false);
     const [showContent, setShowContent] = useState(false);
@@ -453,7 +455,7 @@ export function GraduationInvitation({
                                     </h1>
 
                                     <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.65] text-[#525D6D] sm:text-[17px] lg:mx-0">
-                                        {UI_COPY.lb}
+                                        {UI_COPY.lb.replace('Mình', selfPronoun)}
                                         <strong className="font-semibold text-[#1B222C]">
                                             {guestName}
                                         </strong>

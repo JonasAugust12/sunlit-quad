@@ -33,5 +33,11 @@ export default async function GuestInvitationPage({
     if (!guest) {
         notFound();
     }
-    return <GraduationInvitation guestName={guest.name} isGroup={guest.isGroup} />;
+    return (
+        <GraduationInvitation
+            guestName={guest.name}
+            isGroup={guest.isGroup}
+            selfPronoun={guest.self}
+        />
+    );
 }
