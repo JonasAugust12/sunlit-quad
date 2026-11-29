@@ -94,7 +94,7 @@ export function ClayParkingDrawer() {
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="h-2.5 w-2.5 rounded-xs bg-[#FB7185]" />
-                                <span>Từ Nowzone (Sang đường Nguyễn Văn Cừ)</span>
+                                <span>Từ Nowzone (Qua cầu vượt đi bộ)</span>
                             </span>
                         </div>
                     </div>
