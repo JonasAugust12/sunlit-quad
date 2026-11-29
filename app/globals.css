@@ -15,11 +15,16 @@
     --sm-line: rgb(11 88 200 / 16%);
 }
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+}
+
 body {
     background: #6bb7f5;
     color: var(--sm-ink);
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -93,15 +98,15 @@ body {
 }
 
 .envelope-glass {
-    background: rgb(250 246 238 / 32%);
-    backdrop-filter: blur(7px) saturate(135%);
-    -webkit-backdrop-filter: blur(7px) saturate(135%);
-    border: 2px solid rgb(11 88 200 / 45%);
+    background: rgb(250 246 238 / 44%);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    border: 2px solid rgb(11 88 200 / 50%);
     border-radius: 16px;
     box-shadow:
-        0 18px 40px -14px rgb(11 88 200 / 18%),
-        4px 4px 0 rgb(11 88 200 / 10%),
-        inset 0 1px 0 rgb(255 255 255 / 68%);
+        0 18px 40px -14px rgb(11 88 200 / 20%),
+        4px 4px 0 rgb(11 88 200 / 12%),
+        inset 0 1px 0 rgb(255 255 255 / 76%);
 }
 
 @media (min-width: 640px) {

@@ -854,7 +854,7 @@ export function GraduationBackdrop3D() {
     return (
         <div
             ref={mountRef}
-            className="pointer-events-none fixed inset-0 z-0 h-[100lvh] w-full overflow-hidden touch-pan-y"
+            className="pointer-events-none fixed inset-0 z-0 h-full w-full overflow-hidden touch-pan-y"
             aria-hidden="true"
         />
     );

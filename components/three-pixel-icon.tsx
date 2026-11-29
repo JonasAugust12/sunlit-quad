@@ -281,25 +281,26 @@ function buildIconMesh(name: ThreeIconName): THREE.Group {
         g.add(coin);
         g.rotation.set(0.36, -0.45, 0);
     } else if (name === 'qr-bank') {
-        const card = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 0.16), cream);
-        g.add(card);
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.1), blue);
-        g.add(frame);
-        const qrCoords: [number, number][] = [
-            [-0.28, 0.28],
-            [0.28, 0.28],
-            [-0.28, -0.28],
-            [0.05, 0.05],
-            [0.28, -0.22],
-            [0.0, 0.28],
-            [-0.04, -0.28],
+        const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.32, 0.16), blue);
+        g.add(phoneBody);
+        const screen = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.02, 0.18), cream);
+        screen.position.y = 0.03;
+        g.add(screen);
+        const qrBoxes: [number, number][] = [
+            [-0.17, 0.24],
+            [0.17, 0.24],
+            [-0.17, -0.14],
+            [0.14, -0.12],
         ];
-        qrCoords.forEach(([qx, qy]) => {
-            const cell = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.18), dark);
-            cell.position.set(qx, qy, 0.06);
-            g.add(cell);
+        qrBoxes.forEach(([qx, qy]) => {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.2), dark);
+            m.position.set(qx, qy, 0.02);
+            g.add(m);
         });
-        g.rotation.set(0.18, -0.28, 0);
+        const laser = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.08, 0.22), gold);
+        laser.position.set(0, 0.05, 0.04);
+        g.add(laser);
+        g.rotation.set(0.16, -0.28, -0.06);
     }
 
     return g;

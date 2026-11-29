@@ -270,7 +270,7 @@ export function GraduationInvitation({
     const envelopeHeading = `${UI_COPY.eh}${guestName}`;
 
     return (
-        <main className="relative flex min-h-svh flex-col items-center justify-center bg-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
+        <main className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip bg-transparent px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#211C17] sm:px-8 sm:py-8">
             <audio ref={audioRef} src="/audio/bgm.mp3" loop preload="auto" />
             <GraduationBackdrop3D />
 
@@ -332,14 +332,14 @@ export function GraduationInvitation({
                     </div>
 
                     <div
-                        className={`envelope-glass relative mt-1 w-full space-y-2.5 px-5 py-4 transition-all duration-500 sm:px-6 sm:py-5 ${
+                        className={`envelope-glass relative mx-auto mt-1 w-[94%] space-y-2.5 px-5 py-4 transition-all duration-500 sm:w-full sm:px-6 sm:py-5 ${
                             opened ? 'translate-y-2 opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <h1 className="font-serif text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] sm:text-[36px]">
+                        <h1 className="font-serif text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-[#1B222C] drop-shadow-[0_1px_4px_rgba(255,255,255,0.95)] sm:text-[36px]">
                             <BlurText text={envelopeHeading} />
                         </h1>
-                        <p className="text-[14px] font-medium text-[#1B222C]/85 drop-shadow-[0_1px_2px_rgba(255,255,255,0.75)] sm:text-base">
+                        <p className="text-[14px] font-semibold text-[#1B222C]/90 drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] sm:text-base">
                             {UI_COPY.ehi}
                         </p>
 
