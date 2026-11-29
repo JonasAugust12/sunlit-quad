@@ -79,23 +79,24 @@ body {
 
 .sm-card,
 .pixel-card {
-    background: rgb(250 246 238 / 88%);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 2px solid rgb(11 88 200 / 62%);
-    border-radius: 14px;
+    background: rgb(250 246 238 / 58%);
+    backdrop-filter: blur(18px) saturate(155%);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+    border: 2px solid rgb(11 88 200 / 52%);
+    border-radius: 16px;
     box-shadow:
-        0 22px 50px -14px rgb(11 88 200 / 24%),
-        6px 6px 0 rgb(11 88 200 / 14%),
-        inset 0 0 0 1px rgb(217 155 38 / 45%);
+        0 22px 50px -14px rgb(11 88 200 / 22%),
+        6px 6px 0 rgb(11 88 200 / 12%),
+        inset 0 1px 0 rgb(255 255 255 / 78%),
+        inset 0 0 0 1px rgb(217 155 38 / 38%);
 }
 
 .sm-surface,
 .pixel-surface {
-    background: rgb(243 237 224 / 86%);
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
-    border: 1.5px solid rgb(11 88 200 / 24%);
+    background: rgb(243 237 224 / 60%);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1.5px solid rgb(11 88 200 / 26%);
     border-radius: 10px;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%);
 }

@@ -274,22 +274,23 @@ export function GraduationBackdrop3D() {
 
         const skinPalette = [0xf4cfb4, 0xedc2a3, 0xf6d5bd, 0xe6b898];
         const hairPalette = [0x1e1a18, 0x2c221e, 0x161414, 0x241c18];
-        const rowZDesktop = [-1.7, -2.35, -3.0];
-        const rowZMobile = [-1.65, -2.15, -2.65];
-        const desktopPerRow = 12;
-        const mobileCols = [3, 4, 5, 6, 7];
+        const rowZDesktop = [-1.55, -2.0, -2.45, -2.9, -3.35];
+        const rowZMobile = [-1.55, -1.9, -2.25, -2.6, -2.95];
+        const desktopRows = 5;
+        const desktopPerRow = 14;
+        const mobileCols = [4, 5, 6, 7, 8, 9];
 
         let cumulativeTossDelay = 0;
-        const studentConfigs = Array.from({ length: 3 * desktopPerRow }, (_, idx) => {
+        const studentConfigs = Array.from({ length: desktopRows * desktopPerRow }, (_, idx) => {
             const row = Math.floor(idx / desktopPerRow);
             const col = idx % desktopPerRow;
-            const xDesktop = -5.4 + col * 0.96 + (row % 2) * 0.42 + (Math.random() - 0.5) * 0.18;
-            const zDesktop = rowZDesktop[row] + (Math.random() - 0.5) * 0.16;
+            const xDesktop = -6.0 + col * 0.88 + (row % 2) * 0.36 + (Math.random() - 0.5) * 0.16;
+            const zDesktop = rowZDesktop[row] + (Math.random() - 0.5) * 0.14;
 
             const mColIdx = mobileCols.indexOf(col);
             const mobileVisible = mColIdx !== -1;
             const xMobile = mobileVisible
-                ? -1.85 + mColIdx * 0.92 + (row % 2) * 0.28 + (Math.random() - 0.5) * 0.1
+                ? -2.15 + mColIdx * 0.82 + (row % 2) * 0.24 + (Math.random() - 0.5) * 0.1
                 : 0;
             const zMobile = rowZMobile[row] + (Math.random() - 0.5) * 0.1;
 
@@ -301,9 +302,9 @@ export function GraduationBackdrop3D() {
                 mirrorWave: (idx + row) % 2 === 1,
                 desktopPos: new THREE.Vector3(xDesktop, -1.5, zDesktop),
                 mobilePos: new THREE.Vector3(xMobile, -1.52, zMobile),
-                yaw: (Math.random() - 0.5) * 0.7,
-                headYaw: (Math.random() - 0.5) * 1.1,
-                phase: idx * 0.47,
+                yaw: (Math.random() - 0.5) * 0.75,
+                headYaw: (Math.random() - 0.5) * 1.15,
+                phase: idx * 0.39,
                 tossDelay: cumulativeTossDelay,
                 tossPeriod: 3.1 + Math.random() * 1.5,
                 mobileVisible,

@@ -407,7 +407,7 @@ export function GraduationInvitation({
                                     </div>
 
                                     {isGroup ? (
-                                        <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE] p-2">
+                                        <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 p-2 backdrop-blur-sm">
                                             <img
                                                 src="/mascots/archery-squad.webp"
                                                 alt={guestName}
@@ -415,7 +415,7 @@ export function GraduationInvitation({
                                             />
                                         </div>
                                     ) : (
-                                        <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE] px-3.5 py-2.5 sm:px-4 sm:py-3">
+                                        <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3">
                                             <div className="flex items-center gap-3 text-left">
                                                 <img
                                                     src="/images/hcmus-logo.png"

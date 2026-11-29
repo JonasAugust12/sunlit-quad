@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { GraduationInvitation } from '@/components/graduation-invitation';
 import { GUESTS, UI_COPY, getGuestBySlug } from '@/lib/guests';
@@ -23,11 +24,7 @@ export async function generateMetadata({
     };
 }
 
-export default async function GuestInvitationPage({
-    params,
-}: {
-    params: Promise<{ slug: string }>;
-}) {
+async function GuestContent({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const guest = getGuestBySlug(slug);
     if (!guest) {
@@ -39,5 +36,13 @@ export default async function GuestInvitationPage({
             isGroup={guest.isGroup}
             selfPronoun={guest.self}
         />
+    );
+}
+
+export default function GuestInvitationPage({ params }: { params: Promise<{ slug: string }> }) {
+    return (
+        <Suspense fallback={<main className="min-h-svh" />}>
+            <GuestContent params={params} />
+        </Suspense>
     );
 }
