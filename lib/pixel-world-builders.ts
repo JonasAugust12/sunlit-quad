@@ -549,3 +549,172 @@ export function createAcademicBooks(scale = 1) {
     group.scale.setScalar(scale);
     return group;
 }
+
+export function createGradBear(scale = 1) {
+    const bear = new THREE.Group();
+    const furMat = new THREE.MeshStandardMaterial({
+        color: 0xc99262,
+        roughness: 0.78,
+        flatShading: true,
+    });
+    const muzzleMat = new THREE.MeshStandardMaterial({
+        color: 0xf6e4ce,
+        roughness: 0.75,
+        flatShading: true,
+    });
+    const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x1b1e26,
+        roughness: 0.6,
+        flatShading: true,
+    });
+    const sashMat = new THREE.MeshStandardMaterial({
+        color: 0x0b58c8,
+        roughness: 0.55,
+        flatShading: true,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4bd3e,
+        roughness: 0.45,
+        flatShading: true,
+    });
+
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.38), furMat);
+    head.position.y = 0.22;
+    bear.add(head);
+
+    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
+    earL.position.set(-0.2, 0.42, 0);
+    bear.add(earL);
+
+    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.12), furMat);
+    earR.position.set(0.2, 0.42, 0);
+    bear.add(earR);
+
+    const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.1), muzzleMat);
+    muzzle.position.set(0, 0.16, 0.21);
+    bear.add(muzzle);
+
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.06), darkMat);
+    nose.position.set(0, 0.19, 0.26);
+    bear.add(nose);
+
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
+    eyeL.position.set(-0.1, 0.25, 0.2);
+    bear.add(eyeL);
+
+    const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.04), darkMat);
+    eyeR.position.set(0.1, 0.25, 0.2);
+    bear.add(eyeR);
+
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.3), darkMat);
+    body.position.y = -0.14;
+    bear.add(body);
+
+    const sash = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.36, 0.32), sashMat);
+    sash.position.set(0.04, -0.14, 0.01);
+    sash.rotation.z = -0.3;
+    bear.add(sash);
+
+    const capBoard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), darkMat);
+    capBoard.position.set(0, 0.43, 0);
+    capBoard.rotation.y = Math.PI / 4;
+    bear.add(capBoard);
+
+    const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.06), goldMat);
+    tassel.position.set(0.18, 0.34, 0.14);
+    bear.add(tassel);
+
+    bear.scale.setScalar(scale);
+    return bear;
+}
+
+export function createGradBouquet(scale = 1) {
+    const bouquet = new THREE.Group();
+    const wrapMat = new THREE.MeshStandardMaterial({
+        color: 0xe6c79c,
+        roughness: 0.78,
+        flatShading: true,
+    });
+    const ribbonMat = new THREE.MeshStandardMaterial({
+        color: 0x0b58c8,
+        roughness: 0.55,
+        flatShading: true,
+    });
+    const leafMat = new THREE.MeshStandardMaterial({
+        color: 0x459449,
+        roughness: 0.75,
+        flatShading: true,
+    });
+    const flowerColors = [0xf4bd3e, 0xe86858, 0xfff3d6, 0xf59e42];
+
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.62, 8), wrapMat);
+    cone.rotation.x = Math.PI;
+    cone.position.y = -0.18;
+    bouquet.add(cone);
+
+    const tie = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.08, 8), ribbonMat);
+    tie.position.y = -0.22;
+    bouquet.add(tie);
+
+    const flowerOffsets: [number, number, number][] = [
+        [0, 0.24, 0],
+        [-0.16, 0.16, 0.08],
+        [0.16, 0.18, 0.06],
+        [0.02, 0.14, -0.14],
+    ];
+    flowerOffsets.forEach(([x, y, z], idx) => {
+        const fMat = new THREE.MeshStandardMaterial({
+            color: flowerColors[idx % flowerColors.length],
+            roughness: 0.6,
+            flatShading: true,
+        });
+        const blossom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12, 0), fMat);
+        blossom.position.set(x, y, z);
+        bouquet.add(blossom);
+    });
+
+    const leafOffsets: [number, number, number][] = [
+        [-0.2, 0.08, -0.05],
+        [0.2, 0.08, 0.05],
+        [0, 0.12, 0.18],
+    ];
+    leafOffsets.forEach(([x, y, z]) => {
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.04), leafMat);
+        leaf.position.set(x, y, z);
+        leaf.rotation.z = x * 2;
+        bouquet.add(leaf);
+    });
+
+    bouquet.scale.setScalar(scale);
+    return bouquet;
+}
+
+export function createBubbleOrb(radius = 0.24, tint = 0xdff2ff) {
+    const bubble = new THREE.Group();
+    const shellMat = new THREE.MeshStandardMaterial({
+        color: tint,
+        emissive: 0x8cc9ff,
+        emissiveIntensity: 0.22,
+        roughness: 0.15,
+        metalness: 0.1,
+        transparent: true,
+        opacity: 0.42,
+    });
+    const highlightMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.85,
+    });
+
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 12), shellMat);
+    bubble.add(sphere);
+
+    const glint = new THREE.Mesh(
+        new THREE.BoxGeometry(radius * 0.28, radius * 0.28, radius * 0.28),
+        highlightMat,
+    );
+    glint.position.set(-radius * 0.42, radius * 0.42, radius * 0.55);
+    bubble.add(glint);
+
+    return bubble;
+}

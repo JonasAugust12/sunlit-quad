@@ -7,12 +7,15 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPixelatedPass } from 'three/examples/jsm/postprocessing/RenderPixelatedPass.js';
 import {
     createAcademicBooks,
+    createBubbleOrb,
     createCloudCluster,
     createDaySkyTexture,
     createDiplomaRoll,
     createFacadeTileTexture,
     createFacadeTitleTexture,
     createGradBalloon,
+    createGradBear,
+    createGradBouquet,
     createGradCap,
     createGroundTexture,
     createHcmusCampusGroup,
@@ -211,6 +214,62 @@ export function GraduationBackdrop3D() {
         ];
         bookItems.forEach((bk) => worldGroup.add(bk.mesh));
 
+        const bears = [
+            {
+                mesh: createGradBear(0.95),
+                desktopPos: new THREE.Vector3(-5.9, 1.7, -0.3),
+                mobilePos: new THREE.Vector3(-1.65, 2.2, -0.3),
+                phase: 0.5,
+                speed: 0.52,
+            },
+            {
+                mesh: createGradBear(0.88),
+                desktopPos: new THREE.Vector3(5.8, 1.4, -0.4),
+                mobilePos: new THREE.Vector3(1.7, 2.0, -0.3),
+                phase: 2.1,
+                speed: 0.48,
+            },
+        ];
+        bears.forEach((br) => worldGroup.add(br.mesh));
+
+        const bouquets = [
+            {
+                mesh: createGradBouquet(0.95),
+                desktopPos: new THREE.Vector3(-3.3, -1.5, 1.5),
+                mobilePos: new THREE.Vector3(-1.15, -2.35, 1.4),
+                phase: 1.1,
+                speed: 0.5,
+            },
+            {
+                mesh: createGradBouquet(0.9),
+                desktopPos: new THREE.Vector3(3.5, -1.45, 1.4),
+                mobilePos: new THREE.Vector3(1.2, -2.3, 1.3),
+                phase: 2.7,
+                speed: 0.46,
+            },
+        ];
+        bouquets.forEach((bq) => worldGroup.add(bq.mesh));
+
+        const bubbleTints = [0xdff2ff, 0xffe8cc, 0xd4e8ff, 0xfff5d6];
+        const BUBBLE_MAX = 20;
+        const bubbles = Array.from({ length: BUBBLE_MAX }, (_, idx) => {
+            const radius = 0.14 + (idx % 4) * 0.05;
+            const mesh = createBubbleOrb(radius, bubbleTints[idx % bubbleTints.length]);
+            const baseX = (Math.random() - 0.5) * 13;
+            const y = -3.0 + Math.random() * 7.6;
+            const z = -0.8 + Math.random() * 2.6;
+            mesh.position.set(baseX, y, z);
+            worldGroup.add(mesh);
+            return {
+                mesh,
+                baseX,
+                y,
+                z,
+                riseSpeed: 0.35 + (idx % 5) * 0.1,
+                phase: idx * 0.85,
+            };
+        });
+
         const tossCaps = Array.from({ length: 4 }, (_, idx) => {
             const cap = createGradCap(0.72);
             cap.group.visible = false;
@@ -304,6 +363,16 @@ export function GraduationBackdrop3D() {
                 confettiMesh.count = 45;
                 starMesh.count = 20;
                 leafMesh.count = 12;
+                caps.forEach((c) => c.group.scale.setScalar(0.66));
+                diplomas.forEach((d) => d.mesh.scale.setScalar(0.68));
+                balloons.forEach((b) => b.mesh.scale.setScalar(0.68));
+                bookItems.forEach((bk) => bk.mesh.scale.setScalar(0.65));
+                bears.forEach((br) => br.mesh.scale.setScalar(0.68));
+                bouquets.forEach((bq) => bq.mesh.scale.setScalar(0.68));
+                bubbles.forEach((bb, idx) => {
+                    bb.mesh.visible = idx < 8;
+                    bb.mesh.scale.setScalar(0.72);
+                });
             } else if (nextMode === 'tablet') {
                 camera.fov = 44;
                 camera.position.set(0, 1.35, 10.8);
@@ -319,6 +388,16 @@ export function GraduationBackdrop3D() {
                 confettiMesh.count = 75;
                 starMesh.count = 30;
                 leafMesh.count = 18;
+                caps.forEach((c) => c.group.scale.setScalar(0.84));
+                diplomas.forEach((d) => d.mesh.scale.setScalar(0.84));
+                balloons.forEach((b) => b.mesh.scale.setScalar(0.84));
+                bookItems.forEach((bk) => bk.mesh.scale.setScalar(0.82));
+                bears.forEach((br) => br.mesh.scale.setScalar(0.84));
+                bouquets.forEach((bq) => bq.mesh.scale.setScalar(0.84));
+                bubbles.forEach((bb, idx) => {
+                    bb.mesh.visible = idx < 14;
+                    bb.mesh.scale.setScalar(0.88);
+                });
             } else {
                 camera.fov = 40;
                 camera.position.set(0, 1.35, 11.2);
@@ -334,6 +413,16 @@ export function GraduationBackdrop3D() {
                 confettiMesh.count = CONFETTI_MAX;
                 starMesh.count = STAR_MAX;
                 leafMesh.count = LEAF_MAX;
+                caps.forEach((c) => c.group.scale.setScalar(1));
+                diplomas.forEach((d) => d.mesh.scale.setScalar(1));
+                balloons.forEach((b) => b.mesh.scale.setScalar(1));
+                bookItems.forEach((bk) => bk.mesh.scale.setScalar(1));
+                bears.forEach((br) => br.mesh.scale.setScalar(1));
+                bouquets.forEach((bq) => bq.mesh.scale.setScalar(1));
+                bubbles.forEach((bb) => {
+                    bb.mesh.visible = true;
+                    bb.mesh.scale.setScalar(1);
+                });
             }
 
             camera.updateProjectionMatrix();
@@ -476,6 +565,42 @@ export function GraduationBackdrop3D() {
                         anchor.z,
                     );
                     bk.mesh.rotation.y = Math.sin(elapsed * 0.3 + bk.phase) * 0.25;
+                });
+
+                bears.forEach((br) => {
+                    const anchor = mode === 'mobile' ? br.mobilePos : br.desktopPos;
+                    br.mesh.position.set(
+                        anchor.x + Math.sin(elapsed * br.speed * 0.6 + br.phase) * 0.14,
+                        anchor.y + Math.sin(elapsed * br.speed + br.phase) * 0.22,
+                        anchor.z,
+                    );
+                    br.mesh.rotation.y = Math.sin(elapsed * 0.5 + br.phase) * 0.32;
+                    br.mesh.rotation.z = Math.cos(elapsed * 0.4 + br.phase) * 0.08;
+                });
+
+                bouquets.forEach((bq) => {
+                    const anchor = mode === 'mobile' ? bq.mobilePos : bq.desktopPos;
+                    bq.mesh.position.set(
+                        anchor.x + Math.cos(elapsed * bq.speed * 0.65 + bq.phase) * 0.12,
+                        anchor.y + Math.sin(elapsed * bq.speed + bq.phase) * 0.2,
+                        anchor.z,
+                    );
+                    bq.mesh.rotation.y = elapsed * 0.3 + bq.phase;
+                    bq.mesh.rotation.z = Math.sin(elapsed * 0.55 + bq.phase) * 0.12;
+                });
+
+                bubbles.forEach((bb) => {
+                    if (!bb.mesh.visible) return;
+                    bb.y += bb.riseSpeed * dt;
+                    if (bb.y > 4.6) {
+                        bb.y = -3.1;
+                    }
+                    bb.mesh.position.set(
+                        bb.baseX + Math.sin(elapsed * 0.75 + bb.phase) * 0.35,
+                        bb.y,
+                        bb.z,
+                    );
+                    bb.mesh.rotation.y = elapsed * 0.25 + bb.phase;
                 });
 
                 tossTimer -= dt;

@@ -233,14 +233,38 @@ export function GraduationInvitation({
                         <PixelSparkle />
                     </div>
 
-                    <div className="relative flex w-full justify-center">
-                        <ClayEnvelope3D guestName={guestName} isOpen={opened} onOpen={handleOpen} />
+                    <div className="relative my-1 flex w-full justify-center">
+                        <div
+                            className="envelope-halo pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl sm:h-[340px] sm:w-[400px]"
+                            aria-hidden="true"
+                        />
+                        <div
+                            className={`pointer-events-none absolute left-4 top-6 z-10 transition-opacity duration-500 sm:left-10 ${
+                                opened ? 'opacity-0' : 'opacity-100'
+                            }`}
+                        >
+                            <PixelSparkle delay="0.2s" />
+                        </div>
+                        <div
+                            className={`pointer-events-none absolute bottom-6 left-8 z-10 transition-opacity duration-500 sm:left-14 ${
+                                opened ? 'opacity-0' : 'opacity-100'
+                            }`}
+                        >
+                            <PixelSparkle delay="1.1s" />
+                        </div>
+                        <div className="relative z-10 drop-shadow-[0_22px_32px_rgba(11,88,200,0.42)]">
+                            <ClayEnvelope3D
+                                guestName={guestName}
+                                isOpen={opened}
+                                onOpen={handleOpen}
+                            />
+                        </div>
                         <div
                             className={`pointer-events-auto absolute right-2 top-2 z-20 transition-all duration-500 sm:right-4 sm:top-3 ${
                                 opened ? 'scale-75 opacity-0' : 'opacity-100'
                             }`}
                         >
-                            <div className="pixel-surface rounded-full p-1.5">
+                            <div className="pixel-surface rounded-full p-1.5 shadow-md">
                                 <GraduateMascot size={78} variant="casual" />
                             </div>
                         </div>
