@@ -18,9 +18,33 @@ export async function generateMetadata({
     if (!guest) {
         return { title: UI_COPY.nf };
     }
+    const title = `${UI_COPY.eh}${guest.name}${UI_COPY.mt}`;
+    const description = `${UI_COPY.md1}${guest.name}${UI_COPY.md2}`;
     return {
-        title: `${UI_COPY.eh}${guest.name}${UI_COPY.mt}`,
-        description: `${UI_COPY.md1}${guest.name}${UI_COPY.md2}`,
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            url: `https://sunlit-quad.vercel.app/${guest.slug}`,
+            siteName: UI_COPY.ht,
+            locale: 'vi_VN',
+            type: 'website',
+            images: [
+                {
+                    url: '/images/campus.jpg',
+                    width: 1200,
+                    height: 630,
+                    alt: title,
+                },
+            ],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: ['/images/campus.jpg'],
+        },
     };
 }
 

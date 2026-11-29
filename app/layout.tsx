@@ -16,8 +16,36 @@ const vt323 = VT323({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL('https://sunlit-quad.vercel.app'),
     title: UI_COPY.rt,
     description: UI_COPY.rd,
+    icons: {
+        icon: '/icon.png',
+        shortcut: '/icon.png',
+        apple: '/icon.png',
+    },
+    openGraph: {
+        title: UI_COPY.rt,
+        description: UI_COPY.rd,
+        url: 'https://sunlit-quad.vercel.app',
+        siteName: UI_COPY.ht,
+        locale: 'vi_VN',
+        type: 'website',
+        images: [
+            {
+                url: '/images/campus.jpg',
+                width: 1200,
+                height: 630,
+                alt: UI_COPY.rt,
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: UI_COPY.rt,
+        description: UI_COPY.rd,
+        images: ['/images/campus.jpg'],
+    },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
