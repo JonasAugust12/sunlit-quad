@@ -480,6 +480,11 @@ export function GraduationInvitation({
                                     </li>
                                 </ul>
 
+                                <div className="flex items-center gap-2.5 rounded-[10px] border border-[#D99B26]/55 bg-[#FFF7E0]/75 px-3.5 py-2.5 text-left text-[13px] font-medium text-[#1B222C] backdrop-blur-sm">
+                                    <ThreePixelIcon name="star-medal" size={18} />
+                                    <span>{UI_COPY.tn}</span>
+                                </div>
+
                                 <ClayCountdown />
 
                                 <div className="space-y-2.5">
