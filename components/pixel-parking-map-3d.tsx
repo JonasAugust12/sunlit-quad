@@ -901,9 +901,10 @@ export function PixelParkingMap3D() {
                     st === 'green' ? (tl.axis === 'nvc' ? nvcGreenMat : advGreenMat) : greenLampOff;
             });
 
+            const mod = (n: number, m: number) => ((n % m) + m) % m;
             vehicles.forEach((v) => {
                 if (v.road === 'nvc') {
-                    const s = ((v.pos + t * v.speed * v.dir + 5.0) % 10.0) - 5.0;
+                    const s = mod(v.pos + t * v.speed * v.dir + 4.9, 9.8) - 4.9;
                     const sinA = Math.sin(0.17);
                     const cosA = Math.cos(0.17);
                     v.mesh.position.set(
@@ -913,7 +914,7 @@ export function PixelParkingMap3D() {
                     );
                     v.mesh.rotation.y = v.dir === 1 ? 0.17 : 0.17 + Math.PI;
                 } else {
-                    const s = ((v.pos + t * v.speed * v.dir + 6.8) % 13.6) - 6.8;
+                    const s = mod(v.pos + t * v.speed * v.dir + 6.8, 13.6) - 6.8;
                     const sinA = Math.sin(0.14);
                     const cosA = Math.cos(0.14);
                     v.mesh.position.set(

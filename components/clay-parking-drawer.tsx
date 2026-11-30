@@ -108,7 +108,7 @@ export function ClayParkingDrawer() {
                                     href={spot.mapsUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`group flex flex-col overflow-hidden rounded-[10px] border-2 bg-[#FAF6EE]/75 backdrop-blur-sm transition hover:-translate-y-0.5 ${
+                                    className={`group flex flex-col overflow-hidden rounded-[10px] border-2 bg-[#FAF6EE]/92 transition hover:-translate-y-0.5 ${
                                         meta.recommended
                                             ? 'border-[#D99B26] shadow-[3px_3px_0_rgba(217,155,38,0.28)] hover:border-[#0B58C8]'
                                             : 'border-[#0B58C8]/22 hover:border-[#0B58C8]'

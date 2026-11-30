@@ -377,7 +377,7 @@ export function GraduationInvitation({
                                 opened ? 'scale-75 opacity-0' : 'opacity-100'
                             }`}
                         >
-                            <div className="relative rounded-full border-2 border-[#0B58C8]/45 bg-[#FAF6EE]/88 p-2 shadow-[0_10px_24px_rgba(11,88,200,0.22)] backdrop-blur-md">
+                            <div className="relative rounded-full border-2 border-[#0B58C8]/45 bg-[#FAF6EE]/95 p-2 shadow-[0_10px_24px_rgba(11,88,200,0.22)] [transform:translateZ(0)]">
                                 <GraduateMascot size={74} variant="casual" />
                                 <span
                                     className="pointer-events-none absolute -bottom-2 left-2.5 h-3.5 w-3.5 rounded-full border-2 border-[#0B58C8]/45 bg-[#FAF6EE]/92 shadow-sm"
@@ -457,7 +457,7 @@ export function GraduationInvitation({
                                     <PixelDecCalendar />
 
                                     {isGroup ? (
-                                        <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 p-2 backdrop-blur-sm">
+                                        <div className="overflow-hidden rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/92 p-2">
                                             <img
                                                 src="/mascots/archery-squad.webp"
                                                 alt={guestName}
@@ -465,7 +465,7 @@ export function GraduationInvitation({
                                             />
                                         </div>
                                     ) : (
-                                        <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/68 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3">
+                                        <div className="flex items-center justify-between rounded-[8px] border-2 border-[#0B58C8]/20 bg-[#FAF6EE]/92 px-3.5 py-2.5 sm:px-4 sm:py-3">
                                             <div className="flex items-center gap-3 text-left">
                                                 <img
                                                     src="/images/hcmus-logo.png"
@@ -534,7 +534,7 @@ export function GraduationInvitation({
                                     </li>
                                 </ul>
 
-                                <div className="flex items-center gap-2.5 rounded-[10px] border border-[#D99B26]/55 bg-[#FFF7E0]/75 px-3.5 py-2.5 text-left text-[13px] font-medium text-[#1B222C] backdrop-blur-sm">
+                                <div className="flex items-center gap-2.5 rounded-[10px] border border-[#D99B26]/55 bg-[#FFF7E0]/92 px-3.5 py-2.5 text-left text-[13px] font-medium text-[#1B222C]">
                                     <ThreePixelIcon name="star-medal" size={18} />
                                     <span>{UI_COPY.tn}</span>
                                 </div>
@@ -617,8 +617,8 @@ export function GraduationInvitation({
 
             <style>{`
                 @keyframes saltmarshEnter {
-                    from { opacity: 0; transform: translateY(14px); }
-                    to   { opacity: 1; transform: translateY(0); }
+                    from { opacity: 0; }
+                    to   { opacity: 1; }
                 }
                 @keyframes mascotFloat {
                     0%, 100% { transform: translateY(0); }
